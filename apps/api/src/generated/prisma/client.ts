@@ -47,20 +47,15 @@ export { Prisma }
  */
 export type EstruturaCurricular = Prisma.EstruturaCurricularModel
 /**
+ * Model Curso
+ * 
+ */
+export type Curso = Prisma.CursoModel
+/**
  * Model Aluno
  * 
  */
 export type Aluno = Prisma.AlunoModel
-/**
- * Model Credencial
- * 
- */
-export type Credencial = Prisma.CredencialModel
-/**
- * Model SessaoRefresh
- * 
- */
-export type SessaoRefresh = Prisma.SessaoRefreshModel
 /**
  * Model Enfase
  * 

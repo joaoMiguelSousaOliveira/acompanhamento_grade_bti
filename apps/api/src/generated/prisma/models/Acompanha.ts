@@ -409,6 +409,10 @@ export type AcompanhaUncheckedUpdateManyWithoutEnfaseNestedInput = {
   deleteMany?: Prisma.AcompanhaScalarWhereInput | Prisma.AcompanhaScalarWhereInput[]
 }
 
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
+}
+
 export type AcompanhaCreateWithoutAlunoInput = {
   dataInicio?: Date | string
   enfase: Prisma.EnfaseCreateNestedOneWithoutAcompanhamentosInput

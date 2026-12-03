@@ -20,6 +20,8 @@ model EstruturaCurricular {
   semestreConclusaoIdeal Int?    @map("semestre_conclusao_ideal")
   chTotalMinima          Int     @map("ch_total_minima")
   chOptativasMinima      Int     @map("ch_optativas_minima")
+  idCurso                BigInt? @map("id_curso")
+  nomeCurso              String? @map("nome_curso") @db.VarChar(255)
 
   alunos Aluno[]
 
@@ -35,34 +37,8 @@ model Aluno {
   estrutura       EstruturaCurricular @relation(fields: [idEstrutura], references: [idEstrutura])
   concluidos      Concluiu[]
   acompanhamentos Acompanha[]
-  credencial      Credencial?
-  sessoes         SessaoRefresh[]
 
   @@map("aluno")
-}
-
-model Credencial {
-  matricula    String   @id @db.Char(11)
-  senhaHash    String   @map("senha_hash")
-  atualizadoEm DateTime @updatedAt @map("atualizado_em")
-
-  aluno Aluno @relation(fields: [matricula], references: [matricula], onDelete: Cascade)
-
-  @@map("credencial")
-}
-
-model SessaoRefresh {
-  id         String    @id @default(uuid()) @db.Uuid
-  matricula  String    @db.Char(11)
-  tokenHash  String    @unique @map("token_hash")
-  criadoEm   DateTime  @default(now()) @map("criado_em")
-  expiraEm   DateTime  @map("expira_em")
-  revogadoEm DateTime? @map("revogado_em")
-
-  aluno Aluno @relation(fields: [matricula], references: [matricula], onDelete: Cascade)
-
-  @@index([matricula])
-  @@map("sessao_refresh")
 }
 
 model Enfase {
