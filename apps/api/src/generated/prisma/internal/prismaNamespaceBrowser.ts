@@ -52,9 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   EstruturaCurricular: 'EstruturaCurricular',
+  Curso: 'Curso',
   Aluno: 'Aluno',
-  Credencial: 'Credencial',
-  SessaoRefresh: 'SessaoRefresh',
   Enfase: 'Enfase',
   Componente: 'Componente',
   Compoe: 'Compoe',
@@ -87,10 +86,20 @@ export const EstruturaCurricularScalarFieldEnum = {
   anoEntradaVigor: 'anoEntradaVigor',
   semestreConclusaoIdeal: 'semestreConclusaoIdeal',
   chTotalMinima: 'chTotalMinima',
-  chOptativasMinima: 'chOptativasMinima'
+  chOptativasMinima: 'chOptativasMinima',
+  idCurso: 'idCurso',
+  nomeCurso: 'nomeCurso'
 } as const
 
 export type EstruturaCurricularScalarFieldEnum = (typeof EstruturaCurricularScalarFieldEnum)[keyof typeof EstruturaCurricularScalarFieldEnum]
+
+
+export const CursoScalarFieldEnum = {
+  idCurso: 'idCurso',
+  nomeCurso: 'nomeCurso'
+} as const
+
+export type CursoScalarFieldEnum = (typeof CursoScalarFieldEnum)[keyof typeof CursoScalarFieldEnum]
 
 
 export const AlunoScalarFieldEnum = {
@@ -101,27 +110,6 @@ export const AlunoScalarFieldEnum = {
 } as const
 
 export type AlunoScalarFieldEnum = (typeof AlunoScalarFieldEnum)[keyof typeof AlunoScalarFieldEnum]
-
-
-export const CredencialScalarFieldEnum = {
-  matricula: 'matricula',
-  senhaHash: 'senhaHash',
-  atualizadoEm: 'atualizadoEm'
-} as const
-
-export type CredencialScalarFieldEnum = (typeof CredencialScalarFieldEnum)[keyof typeof CredencialScalarFieldEnum]
-
-
-export const SessaoRefreshScalarFieldEnum = {
-  id: 'id',
-  matricula: 'matricula',
-  tokenHash: 'tokenHash',
-  criadoEm: 'criadoEm',
-  expiraEm: 'expiraEm',
-  revogadoEm: 'revogadoEm'
-} as const
-
-export type SessaoRefreshScalarFieldEnum = (typeof SessaoRefreshScalarFieldEnum)[keyof typeof SessaoRefreshScalarFieldEnum]
 
 
 export const EnfaseScalarFieldEnum = {
