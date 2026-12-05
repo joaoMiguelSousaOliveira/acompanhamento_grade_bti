@@ -1,11 +1,11 @@
-import 'dotenv/config';
-import { PrismaClient } from '../src/generated/prisma/client.js';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { Pool } from 'pg';
-import { createReadStream } from 'node:fs';
 import { parse } from 'csv-parse';
-import { fileURLToPath } from 'node:url';
+import 'dotenv/config';
+import { createReadStream } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Pool } from 'pg';
+import { PrismaClient } from '../src/generated/prisma/client.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -23,6 +23,7 @@ const BATCH_SIZE = 5000;
 interface ComponenteRow {
   id_componente: string;
   codigo: string;
+  nivel: string;
   nome: string;
   ch_total: string;
   modalidade: string;
@@ -51,9 +52,9 @@ function parseRelationField(raw: string): string[][] {
   const cleaned = raw.trim();
   if (!cleaned) return [];
 
-  const grupos = cleaned.split('OU').map(g => g.trim());
+  const grupos = cleaned.split(/\s+OU\s+/).map(g => g.trim());
   return grupos.map(grupo => {
-    const codigos = grupo.split('E').map(c => cleanCode(c)).filter(c => c);
+    const codigos = grupo.split(/\s+E\s+/).map(c => cleanCode(c)).filter(c => c);
     return codigos;
   });
 }
@@ -120,8 +121,11 @@ async function seedComponentes() {
     readCsv(join(__dirname, '../../../seed/componentes-curriculares-ead.csv')) as Promise<ComponenteRow[]>,
   ]);
 
-  const allRows = [...presenciais, ...ead];
-  console.log(`   Total de linhas: ${allRows.length}`);
+  // só graduação (nivel = G): fora dela o mesmo código se repete em
+  // outros níveis e o pré-requisito poderia apontar para o componente errado
+  const todas = [...presenciais, ...ead];
+  const allRows = todas.filter(row => row.nivel?.trim() === 'G');
+  console.log(`   Total de linhas: ${todas.length} (graduação: ${allRows.length})`);
 
   console.log('🔧 Preparando dados...');
   const componentesData = allRows.map(row => ({
@@ -158,6 +162,24 @@ function buildCodigoMap(rows: ComponenteRow[]): Map<string, bigint> {
   return map;
 }
 
+let gruposDescartados = 0;
+
+// Converte a expressão em grupos de ids. Se algum código do grupo não existir
+// (ou for o próprio componente), descarta o GRUPO inteiro: ignorar só o termo
+// faria a F04 liberar o componente indevidamente (relatório 4.3b).
+function resolverGrupos(raw: string, codigoMap: Map<string, bigint>, idComponente: bigint): bigint[][] {
+  const resolvidos: bigint[][] = [];
+  for (const grupo of parseRelationField(raw)) {
+    const ids = grupo.map(codigo => codigoMap.get(codigo));
+    if (ids.length === 0 || ids.some(id => id === undefined || id === idComponente)) {
+      gruposDescartados++;
+      continue;
+    }
+    resolvidos.push(ids as bigint[]);
+  }
+  return resolvidos;
+}
+
 async function seedPreRequisitos(codigoMap: Map<string, bigint>, rows: ComponenteRow[]) {
   console.log('🔗 Inserindo pré-requisitos...');
   let count = 0;
@@ -165,16 +187,13 @@ async function seedPreRequisitos(codigoMap: Map<string, bigint>, rows: Component
 
   for (const row of rows) {
     const idComponente = BigInt(row.id_componente);
-    const grupos = parseRelationField(row.pre_requisito);
+    const grupos = resolverGrupos(row.pre_requisito, codigoMap, idComponente);
 
     for (let g = 0; g < grupos.length; g++) {
       const grupoAlternativa = g + 1;
-      for (const codigoExigido of grupos[g]) {
-        const idExigido = codigoMap.get(codigoExigido);
-        if (idExigido && idExigido !== idComponente) {
-          batch.push({ idComponente, idExigido, grupoAlternativa });
-          count++;
-        }
+      for (const idExigido of grupos[g]) {
+        batch.push({ idComponente, idExigido, grupoAlternativa });
+        count++;
       }
     }
 
@@ -197,16 +216,13 @@ async function seedEquivalencias(codigoMap: Map<string, bigint>, rows: Component
 
   for (const row of rows) {
     const idComponente = BigInt(row.id_componente);
-    const grupos = parseRelationField(row.equivalencia);
+    const grupos = resolverGrupos(row.equivalencia, codigoMap, idComponente);
 
     for (let g = 0; g < grupos.length; g++) {
       const grupoAlternativa = g + 1;
-      for (const codigoEquiv of grupos[g]) {
-        const idEquivalente = codigoMap.get(codigoEquiv);
-        if (idEquivalente && idEquivalente !== idComponente) {
-          batch.push({ idComponente, idEquivalente, grupoAlternativa });
-          count++;
-        }
+      for (const idEquivalente of grupos[g]) {
+        batch.push({ idComponente, idEquivalente, grupoAlternativa });
+        count++;
       }
     }
 
@@ -222,38 +238,6 @@ async function seedEquivalencias(codigoMap: Map<string, bigint>, rows: Component
   console.log(`✅ Equivalências inseridas: ${count}`);
 }
 
-async function seedCoRequisitos(codigoMap: Map<string, bigint>, rows: ComponenteRow[]) {
-  console.log('🤝 Inserindo co-requisitos...');
-  let count = 0;
-  const batch: Array<{ idComponente: bigint; idExigido: bigint; grupoAlternativa: number }> = [];
-
-  for (const row of rows) {
-    const idComponente = BigInt(row.id_componente);
-    const grupos = parseRelationField(row.co_requisito);
-
-    for (let g = 0; g < grupos.length; g++) {
-      const grupoAlternativa = g + 1;
-      for (const codigoCo of grupos[g]) {
-        const idCo = codigoMap.get(codigoCo);
-        if (idCo && idCo !== idComponente) {
-          batch.push({ idComponente, idExigido: idCo, grupoAlternativa });
-          count++;
-        }
-      }
-    }
-
-    if (batch.length >= BATCH_SIZE) {
-      await prisma.preRequisito.createMany({ data: batch, skipDuplicates: true });
-      batch.length = 0;
-    }
-  }
-
-  if (batch.length > 0) {
-    await prisma.preRequisito.createMany({ data: batch, skipDuplicates: true });
-  }
-  console.log(`✅ Co-requisitos inseridos (na tabela pre_requisito): ${count}`);
-}
-
 async function main() {
   try {
     await seedEstruturas();
@@ -264,7 +248,8 @@ async function main() {
 
     await seedPreRequisitos(codigoMap, allRows);
     await seedEquivalencias(codigoMap, allRows);
-    await seedCoRequisitos(codigoMap, allRows);
+    // co-requisitos ficam fora do escopo (relatório 2.1d)
+    console.log(`⚠️ Grupos descartados por código inexistente: ${gruposDescartados}`);
 
     console.log('🎉 Seed completo!');
   } catch (e) {
