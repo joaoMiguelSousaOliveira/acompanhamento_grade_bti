@@ -128,3 +128,17 @@ model Equivalencia {
   @@id([idComponente, idEquivalente, grupoAlternativa])
   @@map("equivalencia")
 }
+
+model EstruturaCurricularComponente {
+  idEstruturaCurricularComponente BigInt   @id @map("id_estrutura_curricular_componente")
+  idEstruturaCurricular           BigInt   @map("id_estrutura_curricular")
+  idComponente          BigInt   @map("id_componente")
+  semestreOferta        Int      @map("semestre_oferta")
+  tipoVinculo           String   @map("tipo_vinculo_componente") @db.VarChar(11)
+  nivelEnsino           String   @map("nivel_ensino") @db.VarChar(20)
+
+  curriculo  EstruturaCurricular @relation(fields: [idEstruturaCurricular], references: [idEstrutura])
+  componente Componente         @relation(fields: [idComponente], references: [idComponente])
+
+  @@map("curriculo_componente")
+}
