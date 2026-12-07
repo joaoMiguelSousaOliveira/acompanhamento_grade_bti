@@ -52,9 +52,7 @@ let AlunoService = class AlunoService {
             include: {
                 estrutura: true,
                 concluidos: { include: { componente: true } },
-                acompanhamentos: { include: { enfase: true } },
-                credencial: true,
-                sessoes: true,
+                acompanhamentos: { include: { estrutura: true } },
             },
         });
         if (!aluno) {
@@ -85,6 +83,33 @@ let AlunoService = class AlunoService {
     async remove(matricula) {
         await this.findOne(matricula);
         return this.prisma.aluno.delete({ where: { matricula } });
+    }
+    async upsertAluno(data) {
+        return this.prisma.aluno.upsert({
+            where: { matricula: data.matricula },
+            update: {
+                nome: data.nome,
+                email: data.email,
+                idEstrutura: data.idEstrutura,
+            },
+            create: {
+                matricula: data.matricula,
+                nome: data.nome,
+                email: data.email,
+                idEstrutura: data.idEstrutura,
+            },
+        });
+    }
+    async createConcluiuBulk(matricula, concluidos) {
+        const data = concluidos.map(c => ({
+            matricula,
+            idComponente: c.idComponente,
+            semestreConclusao: c.semestreConclusao,
+        }));
+        return this.prisma.concluiu.createMany({
+            data,
+            skipDuplicates: true,
+        });
     }
 };
 AlunoService = __decorate([

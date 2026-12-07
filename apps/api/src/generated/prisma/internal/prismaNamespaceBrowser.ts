@@ -52,15 +52,13 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   EstruturaCurricular: 'EstruturaCurricular',
-  Curso: 'Curso',
   Aluno: 'Aluno',
-  Enfase: 'Enfase',
   Componente: 'Componente',
-  Compoe: 'Compoe',
   Concluiu: 'Concluiu',
   Acompanha: 'Acompanha',
   PreRequisito: 'PreRequisito',
-  Equivalencia: 'Equivalencia'
+  Equivalencia: 'Equivalencia',
+  EstruturaComponente: 'EstruturaComponente'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -94,14 +92,6 @@ export const EstruturaCurricularScalarFieldEnum = {
 export type EstruturaCurricularScalarFieldEnum = (typeof EstruturaCurricularScalarFieldEnum)[keyof typeof EstruturaCurricularScalarFieldEnum]
 
 
-export const CursoScalarFieldEnum = {
-  idCurso: 'idCurso',
-  nomeCurso: 'nomeCurso'
-} as const
-
-export type CursoScalarFieldEnum = (typeof CursoScalarFieldEnum)[keyof typeof CursoScalarFieldEnum]
-
-
 export const AlunoScalarFieldEnum = {
   matricula: 'matricula',
   nome: 'nome',
@@ -110,14 +100,6 @@ export const AlunoScalarFieldEnum = {
 } as const
 
 export type AlunoScalarFieldEnum = (typeof AlunoScalarFieldEnum)[keyof typeof AlunoScalarFieldEnum]
-
-
-export const EnfaseScalarFieldEnum = {
-  idEnfase: 'idEnfase',
-  nome: 'nome'
-} as const
-
-export type EnfaseScalarFieldEnum = (typeof EnfaseScalarFieldEnum)[keyof typeof EnfaseScalarFieldEnum]
 
 
 export const ComponenteScalarFieldEnum = {
@@ -132,15 +114,6 @@ export const ComponenteScalarFieldEnum = {
 export type ComponenteScalarFieldEnum = (typeof ComponenteScalarFieldEnum)[keyof typeof ComponenteScalarFieldEnum]
 
 
-export const CompoeScalarFieldEnum = {
-  idEnfase: 'idEnfase',
-  idComponente: 'idComponente',
-  tipo: 'tipo'
-} as const
-
-export type CompoeScalarFieldEnum = (typeof CompoeScalarFieldEnum)[keyof typeof CompoeScalarFieldEnum]
-
-
 export const ConcluiuScalarFieldEnum = {
   matricula: 'matricula',
   idComponente: 'idComponente',
@@ -152,8 +125,9 @@ export type ConcluiuScalarFieldEnum = (typeof ConcluiuScalarFieldEnum)[keyof typ
 
 export const AcompanhaScalarFieldEnum = {
   matricula: 'matricula',
-  idEnfase: 'idEnfase',
-  dataInicio: 'dataInicio'
+  idEstrutura: 'idEstrutura',
+  dataInicio: 'dataInicio',
+  dataFim: 'dataFim'
 } as const
 
 export type AcompanhaScalarFieldEnum = (typeof AcompanhaScalarFieldEnum)[keyof typeof AcompanhaScalarFieldEnum]
@@ -175,6 +149,16 @@ export const EquivalenciaScalarFieldEnum = {
 } as const
 
 export type EquivalenciaScalarFieldEnum = (typeof EquivalenciaScalarFieldEnum)[keyof typeof EquivalenciaScalarFieldEnum]
+
+
+export const EstruturaComponenteScalarFieldEnum = {
+  idEstrutura: 'idEstrutura',
+  idComponente: 'idComponente',
+  semestreOferta: 'semestreOferta',
+  tipoVinculo: 'tipoVinculo'
+} as const
+
+export type EstruturaComponenteScalarFieldEnum = (typeof EstruturaComponenteScalarFieldEnum)[keyof typeof EstruturaComponenteScalarFieldEnum]
 
 
 export const SortOrder = {

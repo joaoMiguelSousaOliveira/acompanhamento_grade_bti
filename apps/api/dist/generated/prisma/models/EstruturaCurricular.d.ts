@@ -14,6 +14,7 @@ export type EstruturaCurricularAvgAggregateOutputType = {
     semestreConclusaoIdeal: number | null;
     chTotalMinima: number | null;
     chOptativasMinima: number | null;
+    idCurso: number | null;
 };
 export type EstruturaCurricularSumAggregateOutputType = {
     idEstrutura: bigint | null;
@@ -21,6 +22,7 @@ export type EstruturaCurricularSumAggregateOutputType = {
     semestreConclusaoIdeal: number | null;
     chTotalMinima: number | null;
     chOptativasMinima: number | null;
+    idCurso: bigint | null;
 };
 export type EstruturaCurricularMinAggregateOutputType = {
     idEstrutura: bigint | null;
@@ -30,6 +32,8 @@ export type EstruturaCurricularMinAggregateOutputType = {
     semestreConclusaoIdeal: number | null;
     chTotalMinima: number | null;
     chOptativasMinima: number | null;
+    idCurso: bigint | null;
+    nomeCurso: string | null;
 };
 export type EstruturaCurricularMaxAggregateOutputType = {
     idEstrutura: bigint | null;
@@ -39,6 +43,8 @@ export type EstruturaCurricularMaxAggregateOutputType = {
     semestreConclusaoIdeal: number | null;
     chTotalMinima: number | null;
     chOptativasMinima: number | null;
+    idCurso: bigint | null;
+    nomeCurso: string | null;
 };
 export type EstruturaCurricularCountAggregateOutputType = {
     idEstrutura: number;
@@ -48,6 +54,8 @@ export type EstruturaCurricularCountAggregateOutputType = {
     semestreConclusaoIdeal: number;
     chTotalMinima: number;
     chOptativasMinima: number;
+    idCurso: number;
+    nomeCurso: number;
     _all: number;
 };
 export type EstruturaCurricularAvgAggregateInputType = {
@@ -56,6 +64,7 @@ export type EstruturaCurricularAvgAggregateInputType = {
     semestreConclusaoIdeal?: true;
     chTotalMinima?: true;
     chOptativasMinima?: true;
+    idCurso?: true;
 };
 export type EstruturaCurricularSumAggregateInputType = {
     idEstrutura?: true;
@@ -63,6 +72,7 @@ export type EstruturaCurricularSumAggregateInputType = {
     semestreConclusaoIdeal?: true;
     chTotalMinima?: true;
     chOptativasMinima?: true;
+    idCurso?: true;
 };
 export type EstruturaCurricularMinAggregateInputType = {
     idEstrutura?: true;
@@ -72,6 +82,8 @@ export type EstruturaCurricularMinAggregateInputType = {
     semestreConclusaoIdeal?: true;
     chTotalMinima?: true;
     chOptativasMinima?: true;
+    idCurso?: true;
+    nomeCurso?: true;
 };
 export type EstruturaCurricularMaxAggregateInputType = {
     idEstrutura?: true;
@@ -81,6 +93,8 @@ export type EstruturaCurricularMaxAggregateInputType = {
     semestreConclusaoIdeal?: true;
     chTotalMinima?: true;
     chOptativasMinima?: true;
+    idCurso?: true;
+    nomeCurso?: true;
 };
 export type EstruturaCurricularCountAggregateInputType = {
     idEstrutura?: true;
@@ -90,6 +104,8 @@ export type EstruturaCurricularCountAggregateInputType = {
     semestreConclusaoIdeal?: true;
     chTotalMinima?: true;
     chOptativasMinima?: true;
+    idCurso?: true;
+    nomeCurso?: true;
     _all?: true;
 };
 export type EstruturaCurricularAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -128,6 +144,8 @@ export type EstruturaCurricularGroupByOutputType = {
     semestreConclusaoIdeal: number | null;
     chTotalMinima: number;
     chOptativasMinima: number;
+    idCurso: bigint | null;
+    nomeCurso: string | null;
     _count: EstruturaCurricularCountAggregateOutputType | null;
     _avg: EstruturaCurricularAvgAggregateOutputType | null;
     _sum: EstruturaCurricularSumAggregateOutputType | null;
@@ -148,7 +166,11 @@ export type EstruturaCurricularWhereInput = {
     semestreConclusaoIdeal?: Prisma.IntNullableFilter<"EstruturaCurricular"> | number | null;
     chTotalMinima?: Prisma.IntFilter<"EstruturaCurricular"> | number;
     chOptativasMinima?: Prisma.IntFilter<"EstruturaCurricular"> | number;
+    idCurso?: Prisma.BigIntNullableFilter<"EstruturaCurricular"> | bigint | number | null;
+    nomeCurso?: Prisma.StringNullableFilter<"EstruturaCurricular"> | string | null;
     alunos?: Prisma.AlunoListRelationFilter;
+    estruturaComponentes?: Prisma.EstruturaComponenteListRelationFilter;
+    acompanhamentos?: Prisma.AcompanhaListRelationFilter;
 };
 export type EstruturaCurricularOrderByWithRelationInput = {
     idEstrutura?: Prisma.SortOrder;
@@ -158,7 +180,11 @@ export type EstruturaCurricularOrderByWithRelationInput = {
     semestreConclusaoIdeal?: Prisma.SortOrderInput | Prisma.SortOrder;
     chTotalMinima?: Prisma.SortOrder;
     chOptativasMinima?: Prisma.SortOrder;
+    idCurso?: Prisma.SortOrderInput | Prisma.SortOrder;
+    nomeCurso?: Prisma.SortOrderInput | Prisma.SortOrder;
     alunos?: Prisma.AlunoOrderByRelationAggregateInput;
+    estruturaComponentes?: Prisma.EstruturaComponenteOrderByRelationAggregateInput;
+    acompanhamentos?: Prisma.AcompanhaOrderByRelationAggregateInput;
 };
 export type EstruturaCurricularWhereUniqueInput = Prisma.AtLeast<{
     idEstrutura?: bigint | number;
@@ -171,7 +197,11 @@ export type EstruturaCurricularWhereUniqueInput = Prisma.AtLeast<{
     semestreConclusaoIdeal?: Prisma.IntNullableFilter<"EstruturaCurricular"> | number | null;
     chTotalMinima?: Prisma.IntFilter<"EstruturaCurricular"> | number;
     chOptativasMinima?: Prisma.IntFilter<"EstruturaCurricular"> | number;
+    idCurso?: Prisma.BigIntNullableFilter<"EstruturaCurricular"> | bigint | number | null;
+    nomeCurso?: Prisma.StringNullableFilter<"EstruturaCurricular"> | string | null;
     alunos?: Prisma.AlunoListRelationFilter;
+    estruturaComponentes?: Prisma.EstruturaComponenteListRelationFilter;
+    acompanhamentos?: Prisma.AcompanhaListRelationFilter;
 }, "idEstrutura">;
 export type EstruturaCurricularOrderByWithAggregationInput = {
     idEstrutura?: Prisma.SortOrder;
@@ -181,6 +211,8 @@ export type EstruturaCurricularOrderByWithAggregationInput = {
     semestreConclusaoIdeal?: Prisma.SortOrderInput | Prisma.SortOrder;
     chTotalMinima?: Prisma.SortOrder;
     chOptativasMinima?: Prisma.SortOrder;
+    idCurso?: Prisma.SortOrderInput | Prisma.SortOrder;
+    nomeCurso?: Prisma.SortOrderInput | Prisma.SortOrder;
     _count?: Prisma.EstruturaCurricularCountOrderByAggregateInput;
     _avg?: Prisma.EstruturaCurricularAvgOrderByAggregateInput;
     _max?: Prisma.EstruturaCurricularMaxOrderByAggregateInput;
@@ -198,6 +230,8 @@ export type EstruturaCurricularScalarWhereWithAggregatesInput = {
     semestreConclusaoIdeal?: Prisma.IntNullableWithAggregatesFilter<"EstruturaCurricular"> | number | null;
     chTotalMinima?: Prisma.IntWithAggregatesFilter<"EstruturaCurricular"> | number;
     chOptativasMinima?: Prisma.IntWithAggregatesFilter<"EstruturaCurricular"> | number;
+    idCurso?: Prisma.BigIntNullableWithAggregatesFilter<"EstruturaCurricular"> | bigint | number | null;
+    nomeCurso?: Prisma.StringNullableWithAggregatesFilter<"EstruturaCurricular"> | string | null;
 };
 export type EstruturaCurricularCreateInput = {
     idEstrutura: bigint | number;
@@ -207,7 +241,11 @@ export type EstruturaCurricularCreateInput = {
     semestreConclusaoIdeal?: number | null;
     chTotalMinima: number;
     chOptativasMinima: number;
+    idCurso?: bigint | number | null;
+    nomeCurso?: string | null;
     alunos?: Prisma.AlunoCreateNestedManyWithoutEstruturaInput;
+    estruturaComponentes?: Prisma.EstruturaComponenteCreateNestedManyWithoutEstruturaInput;
+    acompanhamentos?: Prisma.AcompanhaCreateNestedManyWithoutEstruturaInput;
 };
 export type EstruturaCurricularUncheckedCreateInput = {
     idEstrutura: bigint | number;
@@ -217,7 +255,11 @@ export type EstruturaCurricularUncheckedCreateInput = {
     semestreConclusaoIdeal?: number | null;
     chTotalMinima: number;
     chOptativasMinima: number;
+    idCurso?: bigint | number | null;
+    nomeCurso?: string | null;
     alunos?: Prisma.AlunoUncheckedCreateNestedManyWithoutEstruturaInput;
+    estruturaComponentes?: Prisma.EstruturaComponenteUncheckedCreateNestedManyWithoutEstruturaInput;
+    acompanhamentos?: Prisma.AcompanhaUncheckedCreateNestedManyWithoutEstruturaInput;
 };
 export type EstruturaCurricularUpdateInput = {
     idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
@@ -227,7 +269,11 @@ export type EstruturaCurricularUpdateInput = {
     semestreConclusaoIdeal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
     chTotalMinima?: Prisma.IntFieldUpdateOperationsInput | number;
     chOptativasMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    idCurso?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null;
+    nomeCurso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     alunos?: Prisma.AlunoUpdateManyWithoutEstruturaNestedInput;
+    estruturaComponentes?: Prisma.EstruturaComponenteUpdateManyWithoutEstruturaNestedInput;
+    acompanhamentos?: Prisma.AcompanhaUpdateManyWithoutEstruturaNestedInput;
 };
 export type EstruturaCurricularUncheckedUpdateInput = {
     idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
@@ -237,7 +283,11 @@ export type EstruturaCurricularUncheckedUpdateInput = {
     semestreConclusaoIdeal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
     chTotalMinima?: Prisma.IntFieldUpdateOperationsInput | number;
     chOptativasMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    idCurso?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null;
+    nomeCurso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
     alunos?: Prisma.AlunoUncheckedUpdateManyWithoutEstruturaNestedInput;
+    estruturaComponentes?: Prisma.EstruturaComponenteUncheckedUpdateManyWithoutEstruturaNestedInput;
+    acompanhamentos?: Prisma.AcompanhaUncheckedUpdateManyWithoutEstruturaNestedInput;
 };
 export type EstruturaCurricularCreateManyInput = {
     idEstrutura: bigint | number;
@@ -247,6 +297,8 @@ export type EstruturaCurricularCreateManyInput = {
     semestreConclusaoIdeal?: number | null;
     chTotalMinima: number;
     chOptativasMinima: number;
+    idCurso?: bigint | number | null;
+    nomeCurso?: string | null;
 };
 export type EstruturaCurricularUpdateManyMutationInput = {
     idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
@@ -256,6 +308,8 @@ export type EstruturaCurricularUpdateManyMutationInput = {
     semestreConclusaoIdeal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
     chTotalMinima?: Prisma.IntFieldUpdateOperationsInput | number;
     chOptativasMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    idCurso?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null;
+    nomeCurso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 export type EstruturaCurricularUncheckedUpdateManyInput = {
     idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
@@ -265,6 +319,8 @@ export type EstruturaCurricularUncheckedUpdateManyInput = {
     semestreConclusaoIdeal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
     chTotalMinima?: Prisma.IntFieldUpdateOperationsInput | number;
     chOptativasMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    idCurso?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null;
+    nomeCurso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
 };
 export type EstruturaCurricularCountOrderByAggregateInput = {
     idEstrutura?: Prisma.SortOrder;
@@ -274,6 +330,8 @@ export type EstruturaCurricularCountOrderByAggregateInput = {
     semestreConclusaoIdeal?: Prisma.SortOrder;
     chTotalMinima?: Prisma.SortOrder;
     chOptativasMinima?: Prisma.SortOrder;
+    idCurso?: Prisma.SortOrder;
+    nomeCurso?: Prisma.SortOrder;
 };
 export type EstruturaCurricularAvgOrderByAggregateInput = {
     idEstrutura?: Prisma.SortOrder;
@@ -281,6 +339,7 @@ export type EstruturaCurricularAvgOrderByAggregateInput = {
     semestreConclusaoIdeal?: Prisma.SortOrder;
     chTotalMinima?: Prisma.SortOrder;
     chOptativasMinima?: Prisma.SortOrder;
+    idCurso?: Prisma.SortOrder;
 };
 export type EstruturaCurricularMaxOrderByAggregateInput = {
     idEstrutura?: Prisma.SortOrder;
@@ -290,6 +349,8 @@ export type EstruturaCurricularMaxOrderByAggregateInput = {
     semestreConclusaoIdeal?: Prisma.SortOrder;
     chTotalMinima?: Prisma.SortOrder;
     chOptativasMinima?: Prisma.SortOrder;
+    idCurso?: Prisma.SortOrder;
+    nomeCurso?: Prisma.SortOrder;
 };
 export type EstruturaCurricularMinOrderByAggregateInput = {
     idEstrutura?: Prisma.SortOrder;
@@ -299,6 +360,8 @@ export type EstruturaCurricularMinOrderByAggregateInput = {
     semestreConclusaoIdeal?: Prisma.SortOrder;
     chTotalMinima?: Prisma.SortOrder;
     chOptativasMinima?: Prisma.SortOrder;
+    idCurso?: Prisma.SortOrder;
+    nomeCurso?: Prisma.SortOrder;
 };
 export type EstruturaCurricularSumOrderByAggregateInput = {
     idEstrutura?: Prisma.SortOrder;
@@ -306,6 +369,7 @@ export type EstruturaCurricularSumOrderByAggregateInput = {
     semestreConclusaoIdeal?: Prisma.SortOrder;
     chTotalMinima?: Prisma.SortOrder;
     chOptativasMinima?: Prisma.SortOrder;
+    idCurso?: Prisma.SortOrder;
 };
 export type EstruturaCurricularScalarRelationFilter = {
     is?: Prisma.EstruturaCurricularWhereInput;
@@ -338,6 +402,13 @@ export type IntFieldUpdateOperationsInput = {
     multiply?: number;
     divide?: number;
 };
+export type NullableBigIntFieldUpdateOperationsInput = {
+    set?: bigint | number | null;
+    increment?: bigint | number;
+    decrement?: bigint | number;
+    multiply?: bigint | number;
+    divide?: bigint | number;
+};
 export type EstruturaCurricularCreateNestedOneWithoutAlunosInput = {
     create?: Prisma.XOR<Prisma.EstruturaCurricularCreateWithoutAlunosInput, Prisma.EstruturaCurricularUncheckedCreateWithoutAlunosInput>;
     connectOrCreate?: Prisma.EstruturaCurricularCreateOrConnectWithoutAlunosInput;
@@ -350,6 +421,30 @@ export type EstruturaCurricularUpdateOneRequiredWithoutAlunosNestedInput = {
     connect?: Prisma.EstruturaCurricularWhereUniqueInput;
     update?: Prisma.XOR<Prisma.XOR<Prisma.EstruturaCurricularUpdateToOneWithWhereWithoutAlunosInput, Prisma.EstruturaCurricularUpdateWithoutAlunosInput>, Prisma.EstruturaCurricularUncheckedUpdateWithoutAlunosInput>;
 };
+export type EstruturaCurricularCreateNestedOneWithoutAcompanhamentosInput = {
+    create?: Prisma.XOR<Prisma.EstruturaCurricularCreateWithoutAcompanhamentosInput, Prisma.EstruturaCurricularUncheckedCreateWithoutAcompanhamentosInput>;
+    connectOrCreate?: Prisma.EstruturaCurricularCreateOrConnectWithoutAcompanhamentosInput;
+    connect?: Prisma.EstruturaCurricularWhereUniqueInput;
+};
+export type EstruturaCurricularUpdateOneRequiredWithoutAcompanhamentosNestedInput = {
+    create?: Prisma.XOR<Prisma.EstruturaCurricularCreateWithoutAcompanhamentosInput, Prisma.EstruturaCurricularUncheckedCreateWithoutAcompanhamentosInput>;
+    connectOrCreate?: Prisma.EstruturaCurricularCreateOrConnectWithoutAcompanhamentosInput;
+    upsert?: Prisma.EstruturaCurricularUpsertWithoutAcompanhamentosInput;
+    connect?: Prisma.EstruturaCurricularWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.EstruturaCurricularUpdateToOneWithWhereWithoutAcompanhamentosInput, Prisma.EstruturaCurricularUpdateWithoutAcompanhamentosInput>, Prisma.EstruturaCurricularUncheckedUpdateWithoutAcompanhamentosInput>;
+};
+export type EstruturaCurricularCreateNestedOneWithoutEstruturaComponentesInput = {
+    create?: Prisma.XOR<Prisma.EstruturaCurricularCreateWithoutEstruturaComponentesInput, Prisma.EstruturaCurricularUncheckedCreateWithoutEstruturaComponentesInput>;
+    connectOrCreate?: Prisma.EstruturaCurricularCreateOrConnectWithoutEstruturaComponentesInput;
+    connect?: Prisma.EstruturaCurricularWhereUniqueInput;
+};
+export type EstruturaCurricularUpdateOneRequiredWithoutEstruturaComponentesNestedInput = {
+    create?: Prisma.XOR<Prisma.EstruturaCurricularCreateWithoutEstruturaComponentesInput, Prisma.EstruturaCurricularUncheckedCreateWithoutEstruturaComponentesInput>;
+    connectOrCreate?: Prisma.EstruturaCurricularCreateOrConnectWithoutEstruturaComponentesInput;
+    upsert?: Prisma.EstruturaCurricularUpsertWithoutEstruturaComponentesInput;
+    connect?: Prisma.EstruturaCurricularWhereUniqueInput;
+    update?: Prisma.XOR<Prisma.XOR<Prisma.EstruturaCurricularUpdateToOneWithWhereWithoutEstruturaComponentesInput, Prisma.EstruturaCurricularUpdateWithoutEstruturaComponentesInput>, Prisma.EstruturaCurricularUncheckedUpdateWithoutEstruturaComponentesInput>;
+};
 export type EstruturaCurricularCreateWithoutAlunosInput = {
     idEstrutura: bigint | number;
     codigo?: string | null;
@@ -358,6 +453,10 @@ export type EstruturaCurricularCreateWithoutAlunosInput = {
     semestreConclusaoIdeal?: number | null;
     chTotalMinima: number;
     chOptativasMinima: number;
+    idCurso?: bigint | number | null;
+    nomeCurso?: string | null;
+    estruturaComponentes?: Prisma.EstruturaComponenteCreateNestedManyWithoutEstruturaInput;
+    acompanhamentos?: Prisma.AcompanhaCreateNestedManyWithoutEstruturaInput;
 };
 export type EstruturaCurricularUncheckedCreateWithoutAlunosInput = {
     idEstrutura: bigint | number;
@@ -367,6 +466,10 @@ export type EstruturaCurricularUncheckedCreateWithoutAlunosInput = {
     semestreConclusaoIdeal?: number | null;
     chTotalMinima: number;
     chOptativasMinima: number;
+    idCurso?: bigint | number | null;
+    nomeCurso?: string | null;
+    estruturaComponentes?: Prisma.EstruturaComponenteUncheckedCreateNestedManyWithoutEstruturaInput;
+    acompanhamentos?: Prisma.AcompanhaUncheckedCreateNestedManyWithoutEstruturaInput;
 };
 export type EstruturaCurricularCreateOrConnectWithoutAlunosInput = {
     where: Prisma.EstruturaCurricularWhereUniqueInput;
@@ -389,6 +492,10 @@ export type EstruturaCurricularUpdateWithoutAlunosInput = {
     semestreConclusaoIdeal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
     chTotalMinima?: Prisma.IntFieldUpdateOperationsInput | number;
     chOptativasMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    idCurso?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null;
+    nomeCurso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    estruturaComponentes?: Prisma.EstruturaComponenteUpdateManyWithoutEstruturaNestedInput;
+    acompanhamentos?: Prisma.AcompanhaUpdateManyWithoutEstruturaNestedInput;
 };
 export type EstruturaCurricularUncheckedUpdateWithoutAlunosInput = {
     idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
@@ -398,18 +505,162 @@ export type EstruturaCurricularUncheckedUpdateWithoutAlunosInput = {
     semestreConclusaoIdeal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
     chTotalMinima?: Prisma.IntFieldUpdateOperationsInput | number;
     chOptativasMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    idCurso?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null;
+    nomeCurso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    estruturaComponentes?: Prisma.EstruturaComponenteUncheckedUpdateManyWithoutEstruturaNestedInput;
+    acompanhamentos?: Prisma.AcompanhaUncheckedUpdateManyWithoutEstruturaNestedInput;
+};
+export type EstruturaCurricularCreateWithoutAcompanhamentosInput = {
+    idEstrutura: bigint | number;
+    codigo?: string | null;
+    nomeMatriz: string;
+    anoEntradaVigor?: number | null;
+    semestreConclusaoIdeal?: number | null;
+    chTotalMinima: number;
+    chOptativasMinima: number;
+    idCurso?: bigint | number | null;
+    nomeCurso?: string | null;
+    alunos?: Prisma.AlunoCreateNestedManyWithoutEstruturaInput;
+    estruturaComponentes?: Prisma.EstruturaComponenteCreateNestedManyWithoutEstruturaInput;
+};
+export type EstruturaCurricularUncheckedCreateWithoutAcompanhamentosInput = {
+    idEstrutura: bigint | number;
+    codigo?: string | null;
+    nomeMatriz: string;
+    anoEntradaVigor?: number | null;
+    semestreConclusaoIdeal?: number | null;
+    chTotalMinima: number;
+    chOptativasMinima: number;
+    idCurso?: bigint | number | null;
+    nomeCurso?: string | null;
+    alunos?: Prisma.AlunoUncheckedCreateNestedManyWithoutEstruturaInput;
+    estruturaComponentes?: Prisma.EstruturaComponenteUncheckedCreateNestedManyWithoutEstruturaInput;
+};
+export type EstruturaCurricularCreateOrConnectWithoutAcompanhamentosInput = {
+    where: Prisma.EstruturaCurricularWhereUniqueInput;
+    create: Prisma.XOR<Prisma.EstruturaCurricularCreateWithoutAcompanhamentosInput, Prisma.EstruturaCurricularUncheckedCreateWithoutAcompanhamentosInput>;
+};
+export type EstruturaCurricularUpsertWithoutAcompanhamentosInput = {
+    update: Prisma.XOR<Prisma.EstruturaCurricularUpdateWithoutAcompanhamentosInput, Prisma.EstruturaCurricularUncheckedUpdateWithoutAcompanhamentosInput>;
+    create: Prisma.XOR<Prisma.EstruturaCurricularCreateWithoutAcompanhamentosInput, Prisma.EstruturaCurricularUncheckedCreateWithoutAcompanhamentosInput>;
+    where?: Prisma.EstruturaCurricularWhereInput;
+};
+export type EstruturaCurricularUpdateToOneWithWhereWithoutAcompanhamentosInput = {
+    where?: Prisma.EstruturaCurricularWhereInput;
+    data: Prisma.XOR<Prisma.EstruturaCurricularUpdateWithoutAcompanhamentosInput, Prisma.EstruturaCurricularUncheckedUpdateWithoutAcompanhamentosInput>;
+};
+export type EstruturaCurricularUpdateWithoutAcompanhamentosInput = {
+    idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
+    codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    nomeMatriz?: Prisma.StringFieldUpdateOperationsInput | string;
+    anoEntradaVigor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    semestreConclusaoIdeal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    chTotalMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    chOptativasMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    idCurso?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null;
+    nomeCurso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    alunos?: Prisma.AlunoUpdateManyWithoutEstruturaNestedInput;
+    estruturaComponentes?: Prisma.EstruturaComponenteUpdateManyWithoutEstruturaNestedInput;
+};
+export type EstruturaCurricularUncheckedUpdateWithoutAcompanhamentosInput = {
+    idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
+    codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    nomeMatriz?: Prisma.StringFieldUpdateOperationsInput | string;
+    anoEntradaVigor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    semestreConclusaoIdeal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    chTotalMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    chOptativasMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    idCurso?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null;
+    nomeCurso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    alunos?: Prisma.AlunoUncheckedUpdateManyWithoutEstruturaNestedInput;
+    estruturaComponentes?: Prisma.EstruturaComponenteUncheckedUpdateManyWithoutEstruturaNestedInput;
+};
+export type EstruturaCurricularCreateWithoutEstruturaComponentesInput = {
+    idEstrutura: bigint | number;
+    codigo?: string | null;
+    nomeMatriz: string;
+    anoEntradaVigor?: number | null;
+    semestreConclusaoIdeal?: number | null;
+    chTotalMinima: number;
+    chOptativasMinima: number;
+    idCurso?: bigint | number | null;
+    nomeCurso?: string | null;
+    alunos?: Prisma.AlunoCreateNestedManyWithoutEstruturaInput;
+    acompanhamentos?: Prisma.AcompanhaCreateNestedManyWithoutEstruturaInput;
+};
+export type EstruturaCurricularUncheckedCreateWithoutEstruturaComponentesInput = {
+    idEstrutura: bigint | number;
+    codigo?: string | null;
+    nomeMatriz: string;
+    anoEntradaVigor?: number | null;
+    semestreConclusaoIdeal?: number | null;
+    chTotalMinima: number;
+    chOptativasMinima: number;
+    idCurso?: bigint | number | null;
+    nomeCurso?: string | null;
+    alunos?: Prisma.AlunoUncheckedCreateNestedManyWithoutEstruturaInput;
+    acompanhamentos?: Prisma.AcompanhaUncheckedCreateNestedManyWithoutEstruturaInput;
+};
+export type EstruturaCurricularCreateOrConnectWithoutEstruturaComponentesInput = {
+    where: Prisma.EstruturaCurricularWhereUniqueInput;
+    create: Prisma.XOR<Prisma.EstruturaCurricularCreateWithoutEstruturaComponentesInput, Prisma.EstruturaCurricularUncheckedCreateWithoutEstruturaComponentesInput>;
+};
+export type EstruturaCurricularUpsertWithoutEstruturaComponentesInput = {
+    update: Prisma.XOR<Prisma.EstruturaCurricularUpdateWithoutEstruturaComponentesInput, Prisma.EstruturaCurricularUncheckedUpdateWithoutEstruturaComponentesInput>;
+    create: Prisma.XOR<Prisma.EstruturaCurricularCreateWithoutEstruturaComponentesInput, Prisma.EstruturaCurricularUncheckedCreateWithoutEstruturaComponentesInput>;
+    where?: Prisma.EstruturaCurricularWhereInput;
+};
+export type EstruturaCurricularUpdateToOneWithWhereWithoutEstruturaComponentesInput = {
+    where?: Prisma.EstruturaCurricularWhereInput;
+    data: Prisma.XOR<Prisma.EstruturaCurricularUpdateWithoutEstruturaComponentesInput, Prisma.EstruturaCurricularUncheckedUpdateWithoutEstruturaComponentesInput>;
+};
+export type EstruturaCurricularUpdateWithoutEstruturaComponentesInput = {
+    idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
+    codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    nomeMatriz?: Prisma.StringFieldUpdateOperationsInput | string;
+    anoEntradaVigor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    semestreConclusaoIdeal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    chTotalMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    chOptativasMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    idCurso?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null;
+    nomeCurso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    alunos?: Prisma.AlunoUpdateManyWithoutEstruturaNestedInput;
+    acompanhamentos?: Prisma.AcompanhaUpdateManyWithoutEstruturaNestedInput;
+};
+export type EstruturaCurricularUncheckedUpdateWithoutEstruturaComponentesInput = {
+    idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
+    codigo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    nomeMatriz?: Prisma.StringFieldUpdateOperationsInput | string;
+    anoEntradaVigor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    semestreConclusaoIdeal?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+    chTotalMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    chOptativasMinima?: Prisma.IntFieldUpdateOperationsInput | number;
+    idCurso?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null;
+    nomeCurso?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+    alunos?: Prisma.AlunoUncheckedUpdateManyWithoutEstruturaNestedInput;
+    acompanhamentos?: Prisma.AcompanhaUncheckedUpdateManyWithoutEstruturaNestedInput;
 };
 export type EstruturaCurricularCountOutputType = {
     alunos: number;
+    estruturaComponentes: number;
+    acompanhamentos: number;
 };
 export type EstruturaCurricularCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     alunos?: boolean | EstruturaCurricularCountOutputTypeCountAlunosArgs;
+    estruturaComponentes?: boolean | EstruturaCurricularCountOutputTypeCountEstruturaComponentesArgs;
+    acompanhamentos?: boolean | EstruturaCurricularCountOutputTypeCountAcompanhamentosArgs;
 };
 export type EstruturaCurricularCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.EstruturaCurricularCountOutputTypeSelect<ExtArgs> | null;
 };
 export type EstruturaCurricularCountOutputTypeCountAlunosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.AlunoWhereInput;
+};
+export type EstruturaCurricularCountOutputTypeCountEstruturaComponentesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.EstruturaComponenteWhereInput;
+};
+export type EstruturaCurricularCountOutputTypeCountAcompanhamentosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    where?: Prisma.AcompanhaWhereInput;
 };
 export type EstruturaCurricularSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     idEstrutura?: boolean;
@@ -419,7 +670,11 @@ export type EstruturaCurricularSelect<ExtArgs extends runtime.Types.Extensions.I
     semestreConclusaoIdeal?: boolean;
     chTotalMinima?: boolean;
     chOptativasMinima?: boolean;
+    idCurso?: boolean;
+    nomeCurso?: boolean;
     alunos?: boolean | Prisma.EstruturaCurricular$alunosArgs<ExtArgs>;
+    estruturaComponentes?: boolean | Prisma.EstruturaCurricular$estruturaComponentesArgs<ExtArgs>;
+    acompanhamentos?: boolean | Prisma.EstruturaCurricular$acompanhamentosArgs<ExtArgs>;
     _count?: boolean | Prisma.EstruturaCurricularCountOutputTypeDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["estruturaCurricular"]>;
 export type EstruturaCurricularSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -430,6 +685,8 @@ export type EstruturaCurricularSelectCreateManyAndReturn<ExtArgs extends runtime
     semestreConclusaoIdeal?: boolean;
     chTotalMinima?: boolean;
     chOptativasMinima?: boolean;
+    idCurso?: boolean;
+    nomeCurso?: boolean;
 }, ExtArgs["result"]["estruturaCurricular"]>;
 export type EstruturaCurricularSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     idEstrutura?: boolean;
@@ -439,6 +696,8 @@ export type EstruturaCurricularSelectUpdateManyAndReturn<ExtArgs extends runtime
     semestreConclusaoIdeal?: boolean;
     chTotalMinima?: boolean;
     chOptativasMinima?: boolean;
+    idCurso?: boolean;
+    nomeCurso?: boolean;
 }, ExtArgs["result"]["estruturaCurricular"]>;
 export type EstruturaCurricularSelectScalar = {
     idEstrutura?: boolean;
@@ -448,10 +707,14 @@ export type EstruturaCurricularSelectScalar = {
     semestreConclusaoIdeal?: boolean;
     chTotalMinima?: boolean;
     chOptativasMinima?: boolean;
+    idCurso?: boolean;
+    nomeCurso?: boolean;
 };
-export type EstruturaCurricularOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idEstrutura" | "codigo" | "nomeMatriz" | "anoEntradaVigor" | "semestreConclusaoIdeal" | "chTotalMinima" | "chOptativasMinima", ExtArgs["result"]["estruturaCurricular"]>;
+export type EstruturaCurricularOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idEstrutura" | "codigo" | "nomeMatriz" | "anoEntradaVigor" | "semestreConclusaoIdeal" | "chTotalMinima" | "chOptativasMinima" | "idCurso" | "nomeCurso", ExtArgs["result"]["estruturaCurricular"]>;
 export type EstruturaCurricularInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     alunos?: boolean | Prisma.EstruturaCurricular$alunosArgs<ExtArgs>;
+    estruturaComponentes?: boolean | Prisma.EstruturaCurricular$estruturaComponentesArgs<ExtArgs>;
+    acompanhamentos?: boolean | Prisma.EstruturaCurricular$acompanhamentosArgs<ExtArgs>;
     _count?: boolean | Prisma.EstruturaCurricularCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type EstruturaCurricularIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {};
@@ -460,6 +723,8 @@ export type $EstruturaCurricularPayload<ExtArgs extends runtime.Types.Extensions
     name: "EstruturaCurricular";
     objects: {
         alunos: Prisma.$AlunoPayload<ExtArgs>[];
+        estruturaComponentes: Prisma.$EstruturaComponentePayload<ExtArgs>[];
+        acompanhamentos: Prisma.$AcompanhaPayload<ExtArgs>[];
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         idEstrutura: bigint;
@@ -469,6 +734,8 @@ export type $EstruturaCurricularPayload<ExtArgs extends runtime.Types.Extensions
         semestreConclusaoIdeal: number | null;
         chTotalMinima: number;
         chOptativasMinima: number;
+        idCurso: bigint | null;
+        nomeCurso: string | null;
     }, ExtArgs["result"]["estruturaCurricular"]>;
     composites: {};
 };
@@ -522,6 +789,8 @@ export interface EstruturaCurricularDelegate<ExtArgs extends runtime.Types.Exten
 export interface Prisma__EstruturaCurricularClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise";
     alunos<T extends Prisma.EstruturaCurricular$alunosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EstruturaCurricular$alunosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlunoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
+    estruturaComponentes<T extends Prisma.EstruturaCurricular$estruturaComponentesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EstruturaCurricular$estruturaComponentesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EstruturaComponentePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
+    acompanhamentos<T extends Prisma.EstruturaCurricular$acompanhamentosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EstruturaCurricular$acompanhamentosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcompanhaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): runtime.Types.Utils.JsPromise<TResult1 | TResult2>;
     catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): runtime.Types.Utils.JsPromise<T | TResult>;
     finally(onfinally?: (() => void) | undefined | null): runtime.Types.Utils.JsPromise<T>;
@@ -534,6 +803,8 @@ export interface EstruturaCurricularFieldRefs {
     readonly semestreConclusaoIdeal: Prisma.FieldRef<"EstruturaCurricular", 'Int'>;
     readonly chTotalMinima: Prisma.FieldRef<"EstruturaCurricular", 'Int'>;
     readonly chOptativasMinima: Prisma.FieldRef<"EstruturaCurricular", 'Int'>;
+    readonly idCurso: Prisma.FieldRef<"EstruturaCurricular", 'BigInt'>;
+    readonly nomeCurso: Prisma.FieldRef<"EstruturaCurricular", 'String'>;
 }
 export type EstruturaCurricularFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.EstruturaCurricularSelect<ExtArgs> | null;
@@ -643,6 +914,28 @@ export type EstruturaCurricular$alunosArgs<ExtArgs extends runtime.Types.Extensi
     take?: number;
     skip?: number;
     distinct?: Prisma.AlunoScalarFieldEnum | Prisma.AlunoScalarFieldEnum[];
+};
+export type EstruturaCurricular$estruturaComponentesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    select?: Prisma.EstruturaComponenteSelect<ExtArgs> | null;
+    omit?: Prisma.EstruturaComponenteOmit<ExtArgs> | null;
+    include?: Prisma.EstruturaComponenteInclude<ExtArgs> | null;
+    where?: Prisma.EstruturaComponenteWhereInput;
+    orderBy?: Prisma.EstruturaComponenteOrderByWithRelationInput | Prisma.EstruturaComponenteOrderByWithRelationInput[];
+    cursor?: Prisma.EstruturaComponenteWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.EstruturaComponenteScalarFieldEnum | Prisma.EstruturaComponenteScalarFieldEnum[];
+};
+export type EstruturaCurricular$acompanhamentosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+    select?: Prisma.AcompanhaSelect<ExtArgs> | null;
+    omit?: Prisma.AcompanhaOmit<ExtArgs> | null;
+    include?: Prisma.AcompanhaInclude<ExtArgs> | null;
+    where?: Prisma.AcompanhaWhereInput;
+    orderBy?: Prisma.AcompanhaOrderByWithRelationInput | Prisma.AcompanhaOrderByWithRelationInput[];
+    cursor?: Prisma.AcompanhaWhereUniqueInput;
+    take?: number;
+    skip?: number;
+    distinct?: Prisma.AcompanhaScalarFieldEnum | Prisma.AcompanhaScalarFieldEnum[];
 };
 export type EstruturaCurricularDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.EstruturaCurricularSelect<ExtArgs> | null;

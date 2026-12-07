@@ -27,57 +27,63 @@ export type AggregateAcompanha = {
 }
 
 export type AcompanhaAvgAggregateOutputType = {
-  idEnfase: number | null
+  idEstrutura: number | null
 }
 
 export type AcompanhaSumAggregateOutputType = {
-  idEnfase: number | null
+  idEstrutura: bigint | null
 }
 
 export type AcompanhaMinAggregateOutputType = {
   matricula: string | null
-  idEnfase: number | null
+  idEstrutura: bigint | null
   dataInicio: Date | null
+  dataFim: Date | null
 }
 
 export type AcompanhaMaxAggregateOutputType = {
   matricula: string | null
-  idEnfase: number | null
+  idEstrutura: bigint | null
   dataInicio: Date | null
+  dataFim: Date | null
 }
 
 export type AcompanhaCountAggregateOutputType = {
   matricula: number
-  idEnfase: number
+  idEstrutura: number
   dataInicio: number
+  dataFim: number
   _all: number
 }
 
 
 export type AcompanhaAvgAggregateInputType = {
-  idEnfase?: true
+  idEstrutura?: true
 }
 
 export type AcompanhaSumAggregateInputType = {
-  idEnfase?: true
+  idEstrutura?: true
 }
 
 export type AcompanhaMinAggregateInputType = {
   matricula?: true
-  idEnfase?: true
+  idEstrutura?: true
   dataInicio?: true
+  dataFim?: true
 }
 
 export type AcompanhaMaxAggregateInputType = {
   matricula?: true
-  idEnfase?: true
+  idEstrutura?: true
   dataInicio?: true
+  dataFim?: true
 }
 
 export type AcompanhaCountAggregateInputType = {
   matricula?: true
-  idEnfase?: true
+  idEstrutura?: true
   dataInicio?: true
+  dataFim?: true
   _all?: true
 }
 
@@ -169,8 +175,9 @@ export type AcompanhaGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 
 export type AcompanhaGroupByOutputType = {
   matricula: string
-  idEnfase: number
+  idEstrutura: bigint
   dataInicio: Date
+  dataFim: Date | null
   _count: AcompanhaCountAggregateOutputType | null
   _avg: AcompanhaAvgAggregateOutputType | null
   _sum: AcompanhaSumAggregateOutputType | null
@@ -198,36 +205,40 @@ export type AcompanhaWhereInput = {
   OR?: Prisma.AcompanhaWhereInput[]
   NOT?: Prisma.AcompanhaWhereInput | Prisma.AcompanhaWhereInput[]
   matricula?: Prisma.StringFilter<"Acompanha"> | string
-  idEnfase?: Prisma.IntFilter<"Acompanha"> | number
+  idEstrutura?: Prisma.BigIntFilter<"Acompanha"> | bigint | number
   dataInicio?: Prisma.DateTimeFilter<"Acompanha"> | Date | string
+  dataFim?: Prisma.DateTimeNullableFilter<"Acompanha"> | Date | string | null
   aluno?: Prisma.XOR<Prisma.AlunoScalarRelationFilter, Prisma.AlunoWhereInput>
-  enfase?: Prisma.XOR<Prisma.EnfaseScalarRelationFilter, Prisma.EnfaseWhereInput>
+  estrutura?: Prisma.XOR<Prisma.EstruturaCurricularScalarRelationFilter, Prisma.EstruturaCurricularWhereInput>
 }
 
 export type AcompanhaOrderByWithRelationInput = {
   matricula?: Prisma.SortOrder
-  idEnfase?: Prisma.SortOrder
+  idEstrutura?: Prisma.SortOrder
   dataInicio?: Prisma.SortOrder
+  dataFim?: Prisma.SortOrderInput | Prisma.SortOrder
   aluno?: Prisma.AlunoOrderByWithRelationInput
-  enfase?: Prisma.EnfaseOrderByWithRelationInput
+  estrutura?: Prisma.EstruturaCurricularOrderByWithRelationInput
 }
 
 export type AcompanhaWhereUniqueInput = Prisma.AtLeast<{
-  matricula_idEnfase?: Prisma.AcompanhaMatriculaIdEnfaseCompoundUniqueInput
+  matricula_idEstrutura_dataInicio?: Prisma.AcompanhaMatriculaIdEstruturaDataInicioCompoundUniqueInput
   AND?: Prisma.AcompanhaWhereInput | Prisma.AcompanhaWhereInput[]
   OR?: Prisma.AcompanhaWhereInput[]
   NOT?: Prisma.AcompanhaWhereInput | Prisma.AcompanhaWhereInput[]
   matricula?: Prisma.StringFilter<"Acompanha"> | string
-  idEnfase?: Prisma.IntFilter<"Acompanha"> | number
+  idEstrutura?: Prisma.BigIntFilter<"Acompanha"> | bigint | number
   dataInicio?: Prisma.DateTimeFilter<"Acompanha"> | Date | string
+  dataFim?: Prisma.DateTimeNullableFilter<"Acompanha"> | Date | string | null
   aluno?: Prisma.XOR<Prisma.AlunoScalarRelationFilter, Prisma.AlunoWhereInput>
-  enfase?: Prisma.XOR<Prisma.EnfaseScalarRelationFilter, Prisma.EnfaseWhereInput>
-}, "matricula_idEnfase">
+  estrutura?: Prisma.XOR<Prisma.EstruturaCurricularScalarRelationFilter, Prisma.EstruturaCurricularWhereInput>
+}, "matricula_idEstrutura_dataInicio">
 
 export type AcompanhaOrderByWithAggregationInput = {
   matricula?: Prisma.SortOrder
-  idEnfase?: Prisma.SortOrder
+  idEstrutura?: Prisma.SortOrder
   dataInicio?: Prisma.SortOrder
+  dataFim?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AcompanhaCountOrderByAggregateInput
   _avg?: Prisma.AcompanhaAvgOrderByAggregateInput
   _max?: Prisma.AcompanhaMaxOrderByAggregateInput
@@ -240,48 +251,56 @@ export type AcompanhaScalarWhereWithAggregatesInput = {
   OR?: Prisma.AcompanhaScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AcompanhaScalarWhereWithAggregatesInput | Prisma.AcompanhaScalarWhereWithAggregatesInput[]
   matricula?: Prisma.StringWithAggregatesFilter<"Acompanha"> | string
-  idEnfase?: Prisma.IntWithAggregatesFilter<"Acompanha"> | number
+  idEstrutura?: Prisma.BigIntWithAggregatesFilter<"Acompanha"> | bigint | number
   dataInicio?: Prisma.DateTimeWithAggregatesFilter<"Acompanha"> | Date | string
+  dataFim?: Prisma.DateTimeNullableWithAggregatesFilter<"Acompanha"> | Date | string | null
 }
 
 export type AcompanhaCreateInput = {
   dataInicio?: Date | string
+  dataFim?: Date | string | null
   aluno: Prisma.AlunoCreateNestedOneWithoutAcompanhamentosInput
-  enfase: Prisma.EnfaseCreateNestedOneWithoutAcompanhamentosInput
+  estrutura: Prisma.EstruturaCurricularCreateNestedOneWithoutAcompanhamentosInput
 }
 
 export type AcompanhaUncheckedCreateInput = {
   matricula: string
-  idEnfase: number
+  idEstrutura: bigint | number
   dataInicio?: Date | string
+  dataFim?: Date | string | null
 }
 
 export type AcompanhaUpdateInput = {
   dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFim?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   aluno?: Prisma.AlunoUpdateOneRequiredWithoutAcompanhamentosNestedInput
-  enfase?: Prisma.EnfaseUpdateOneRequiredWithoutAcompanhamentosNestedInput
+  estrutura?: Prisma.EstruturaCurricularUpdateOneRequiredWithoutAcompanhamentosNestedInput
 }
 
 export type AcompanhaUncheckedUpdateInput = {
   matricula?: Prisma.StringFieldUpdateOperationsInput | string
-  idEnfase?: Prisma.IntFieldUpdateOperationsInput | number
+  idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFim?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AcompanhaCreateManyInput = {
   matricula: string
-  idEnfase: number
+  idEstrutura: bigint | number
   dataInicio?: Date | string
+  dataFim?: Date | string | null
 }
 
 export type AcompanhaUpdateManyMutationInput = {
   dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFim?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AcompanhaUncheckedUpdateManyInput = {
   matricula?: Prisma.StringFieldUpdateOperationsInput | string
-  idEnfase?: Prisma.IntFieldUpdateOperationsInput | number
+  idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFim?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AcompanhaListRelationFilter = {
@@ -294,35 +313,81 @@ export type AcompanhaOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type AcompanhaMatriculaIdEnfaseCompoundUniqueInput = {
+export type AcompanhaMatriculaIdEstruturaDataInicioCompoundUniqueInput = {
   matricula: string
-  idEnfase: number
+  idEstrutura: bigint | number
+  dataInicio: Date | string
 }
 
 export type AcompanhaCountOrderByAggregateInput = {
   matricula?: Prisma.SortOrder
-  idEnfase?: Prisma.SortOrder
+  idEstrutura?: Prisma.SortOrder
   dataInicio?: Prisma.SortOrder
+  dataFim?: Prisma.SortOrder
 }
 
 export type AcompanhaAvgOrderByAggregateInput = {
-  idEnfase?: Prisma.SortOrder
+  idEstrutura?: Prisma.SortOrder
 }
 
 export type AcompanhaMaxOrderByAggregateInput = {
   matricula?: Prisma.SortOrder
-  idEnfase?: Prisma.SortOrder
+  idEstrutura?: Prisma.SortOrder
   dataInicio?: Prisma.SortOrder
+  dataFim?: Prisma.SortOrder
 }
 
 export type AcompanhaMinOrderByAggregateInput = {
   matricula?: Prisma.SortOrder
-  idEnfase?: Prisma.SortOrder
+  idEstrutura?: Prisma.SortOrder
   dataInicio?: Prisma.SortOrder
+  dataFim?: Prisma.SortOrder
 }
 
 export type AcompanhaSumOrderByAggregateInput = {
-  idEnfase?: Prisma.SortOrder
+  idEstrutura?: Prisma.SortOrder
+}
+
+export type AcompanhaCreateNestedManyWithoutEstruturaInput = {
+  create?: Prisma.XOR<Prisma.AcompanhaCreateWithoutEstruturaInput, Prisma.AcompanhaUncheckedCreateWithoutEstruturaInput> | Prisma.AcompanhaCreateWithoutEstruturaInput[] | Prisma.AcompanhaUncheckedCreateWithoutEstruturaInput[]
+  connectOrCreate?: Prisma.AcompanhaCreateOrConnectWithoutEstruturaInput | Prisma.AcompanhaCreateOrConnectWithoutEstruturaInput[]
+  createMany?: Prisma.AcompanhaCreateManyEstruturaInputEnvelope
+  connect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
+}
+
+export type AcompanhaUncheckedCreateNestedManyWithoutEstruturaInput = {
+  create?: Prisma.XOR<Prisma.AcompanhaCreateWithoutEstruturaInput, Prisma.AcompanhaUncheckedCreateWithoutEstruturaInput> | Prisma.AcompanhaCreateWithoutEstruturaInput[] | Prisma.AcompanhaUncheckedCreateWithoutEstruturaInput[]
+  connectOrCreate?: Prisma.AcompanhaCreateOrConnectWithoutEstruturaInput | Prisma.AcompanhaCreateOrConnectWithoutEstruturaInput[]
+  createMany?: Prisma.AcompanhaCreateManyEstruturaInputEnvelope
+  connect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
+}
+
+export type AcompanhaUpdateManyWithoutEstruturaNestedInput = {
+  create?: Prisma.XOR<Prisma.AcompanhaCreateWithoutEstruturaInput, Prisma.AcompanhaUncheckedCreateWithoutEstruturaInput> | Prisma.AcompanhaCreateWithoutEstruturaInput[] | Prisma.AcompanhaUncheckedCreateWithoutEstruturaInput[]
+  connectOrCreate?: Prisma.AcompanhaCreateOrConnectWithoutEstruturaInput | Prisma.AcompanhaCreateOrConnectWithoutEstruturaInput[]
+  upsert?: Prisma.AcompanhaUpsertWithWhereUniqueWithoutEstruturaInput | Prisma.AcompanhaUpsertWithWhereUniqueWithoutEstruturaInput[]
+  createMany?: Prisma.AcompanhaCreateManyEstruturaInputEnvelope
+  set?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
+  disconnect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
+  delete?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
+  connect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
+  update?: Prisma.AcompanhaUpdateWithWhereUniqueWithoutEstruturaInput | Prisma.AcompanhaUpdateWithWhereUniqueWithoutEstruturaInput[]
+  updateMany?: Prisma.AcompanhaUpdateManyWithWhereWithoutEstruturaInput | Prisma.AcompanhaUpdateManyWithWhereWithoutEstruturaInput[]
+  deleteMany?: Prisma.AcompanhaScalarWhereInput | Prisma.AcompanhaScalarWhereInput[]
+}
+
+export type AcompanhaUncheckedUpdateManyWithoutEstruturaNestedInput = {
+  create?: Prisma.XOR<Prisma.AcompanhaCreateWithoutEstruturaInput, Prisma.AcompanhaUncheckedCreateWithoutEstruturaInput> | Prisma.AcompanhaCreateWithoutEstruturaInput[] | Prisma.AcompanhaUncheckedCreateWithoutEstruturaInput[]
+  connectOrCreate?: Prisma.AcompanhaCreateOrConnectWithoutEstruturaInput | Prisma.AcompanhaCreateOrConnectWithoutEstruturaInput[]
+  upsert?: Prisma.AcompanhaUpsertWithWhereUniqueWithoutEstruturaInput | Prisma.AcompanhaUpsertWithWhereUniqueWithoutEstruturaInput[]
+  createMany?: Prisma.AcompanhaCreateManyEstruturaInputEnvelope
+  set?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
+  disconnect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
+  delete?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
+  connect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
+  update?: Prisma.AcompanhaUpdateWithWhereUniqueWithoutEstruturaInput | Prisma.AcompanhaUpdateWithWhereUniqueWithoutEstruturaInput[]
+  updateMany?: Prisma.AcompanhaUpdateManyWithWhereWithoutEstruturaInput | Prisma.AcompanhaUpdateManyWithWhereWithoutEstruturaInput[]
+  deleteMany?: Prisma.AcompanhaScalarWhereInput | Prisma.AcompanhaScalarWhereInput[]
 }
 
 export type AcompanhaCreateNestedManyWithoutAlunoInput = {
@@ -367,60 +432,72 @@ export type AcompanhaUncheckedUpdateManyWithoutAlunoNestedInput = {
   deleteMany?: Prisma.AcompanhaScalarWhereInput | Prisma.AcompanhaScalarWhereInput[]
 }
 
-export type AcompanhaCreateNestedManyWithoutEnfaseInput = {
-  create?: Prisma.XOR<Prisma.AcompanhaCreateWithoutEnfaseInput, Prisma.AcompanhaUncheckedCreateWithoutEnfaseInput> | Prisma.AcompanhaCreateWithoutEnfaseInput[] | Prisma.AcompanhaUncheckedCreateWithoutEnfaseInput[]
-  connectOrCreate?: Prisma.AcompanhaCreateOrConnectWithoutEnfaseInput | Prisma.AcompanhaCreateOrConnectWithoutEnfaseInput[]
-  createMany?: Prisma.AcompanhaCreateManyEnfaseInputEnvelope
-  connect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
-}
-
-export type AcompanhaUncheckedCreateNestedManyWithoutEnfaseInput = {
-  create?: Prisma.XOR<Prisma.AcompanhaCreateWithoutEnfaseInput, Prisma.AcompanhaUncheckedCreateWithoutEnfaseInput> | Prisma.AcompanhaCreateWithoutEnfaseInput[] | Prisma.AcompanhaUncheckedCreateWithoutEnfaseInput[]
-  connectOrCreate?: Prisma.AcompanhaCreateOrConnectWithoutEnfaseInput | Prisma.AcompanhaCreateOrConnectWithoutEnfaseInput[]
-  createMany?: Prisma.AcompanhaCreateManyEnfaseInputEnvelope
-  connect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
-}
-
-export type AcompanhaUpdateManyWithoutEnfaseNestedInput = {
-  create?: Prisma.XOR<Prisma.AcompanhaCreateWithoutEnfaseInput, Prisma.AcompanhaUncheckedCreateWithoutEnfaseInput> | Prisma.AcompanhaCreateWithoutEnfaseInput[] | Prisma.AcompanhaUncheckedCreateWithoutEnfaseInput[]
-  connectOrCreate?: Prisma.AcompanhaCreateOrConnectWithoutEnfaseInput | Prisma.AcompanhaCreateOrConnectWithoutEnfaseInput[]
-  upsert?: Prisma.AcompanhaUpsertWithWhereUniqueWithoutEnfaseInput | Prisma.AcompanhaUpsertWithWhereUniqueWithoutEnfaseInput[]
-  createMany?: Prisma.AcompanhaCreateManyEnfaseInputEnvelope
-  set?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
-  disconnect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
-  delete?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
-  connect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
-  update?: Prisma.AcompanhaUpdateWithWhereUniqueWithoutEnfaseInput | Prisma.AcompanhaUpdateWithWhereUniqueWithoutEnfaseInput[]
-  updateMany?: Prisma.AcompanhaUpdateManyWithWhereWithoutEnfaseInput | Prisma.AcompanhaUpdateManyWithWhereWithoutEnfaseInput[]
-  deleteMany?: Prisma.AcompanhaScalarWhereInput | Prisma.AcompanhaScalarWhereInput[]
-}
-
-export type AcompanhaUncheckedUpdateManyWithoutEnfaseNestedInput = {
-  create?: Prisma.XOR<Prisma.AcompanhaCreateWithoutEnfaseInput, Prisma.AcompanhaUncheckedCreateWithoutEnfaseInput> | Prisma.AcompanhaCreateWithoutEnfaseInput[] | Prisma.AcompanhaUncheckedCreateWithoutEnfaseInput[]
-  connectOrCreate?: Prisma.AcompanhaCreateOrConnectWithoutEnfaseInput | Prisma.AcompanhaCreateOrConnectWithoutEnfaseInput[]
-  upsert?: Prisma.AcompanhaUpsertWithWhereUniqueWithoutEnfaseInput | Prisma.AcompanhaUpsertWithWhereUniqueWithoutEnfaseInput[]
-  createMany?: Prisma.AcompanhaCreateManyEnfaseInputEnvelope
-  set?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
-  disconnect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
-  delete?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
-  connect?: Prisma.AcompanhaWhereUniqueInput | Prisma.AcompanhaWhereUniqueInput[]
-  update?: Prisma.AcompanhaUpdateWithWhereUniqueWithoutEnfaseInput | Prisma.AcompanhaUpdateWithWhereUniqueWithoutEnfaseInput[]
-  updateMany?: Prisma.AcompanhaUpdateManyWithWhereWithoutEnfaseInput | Prisma.AcompanhaUpdateManyWithWhereWithoutEnfaseInput[]
-  deleteMany?: Prisma.AcompanhaScalarWhereInput | Prisma.AcompanhaScalarWhereInput[]
-}
-
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type AcompanhaCreateWithoutEstruturaInput = {
+  dataInicio?: Date | string
+  dataFim?: Date | string | null
+  aluno: Prisma.AlunoCreateNestedOneWithoutAcompanhamentosInput
+}
+
+export type AcompanhaUncheckedCreateWithoutEstruturaInput = {
+  matricula: string
+  dataInicio?: Date | string
+  dataFim?: Date | string | null
+}
+
+export type AcompanhaCreateOrConnectWithoutEstruturaInput = {
+  where: Prisma.AcompanhaWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcompanhaCreateWithoutEstruturaInput, Prisma.AcompanhaUncheckedCreateWithoutEstruturaInput>
+}
+
+export type AcompanhaCreateManyEstruturaInputEnvelope = {
+  data: Prisma.AcompanhaCreateManyEstruturaInput | Prisma.AcompanhaCreateManyEstruturaInput[]
+  skipDuplicates?: boolean
+}
+
+export type AcompanhaUpsertWithWhereUniqueWithoutEstruturaInput = {
+  where: Prisma.AcompanhaWhereUniqueInput
+  update: Prisma.XOR<Prisma.AcompanhaUpdateWithoutEstruturaInput, Prisma.AcompanhaUncheckedUpdateWithoutEstruturaInput>
+  create: Prisma.XOR<Prisma.AcompanhaCreateWithoutEstruturaInput, Prisma.AcompanhaUncheckedCreateWithoutEstruturaInput>
+}
+
+export type AcompanhaUpdateWithWhereUniqueWithoutEstruturaInput = {
+  where: Prisma.AcompanhaWhereUniqueInput
+  data: Prisma.XOR<Prisma.AcompanhaUpdateWithoutEstruturaInput, Prisma.AcompanhaUncheckedUpdateWithoutEstruturaInput>
+}
+
+export type AcompanhaUpdateManyWithWhereWithoutEstruturaInput = {
+  where: Prisma.AcompanhaScalarWhereInput
+  data: Prisma.XOR<Prisma.AcompanhaUpdateManyMutationInput, Prisma.AcompanhaUncheckedUpdateManyWithoutEstruturaInput>
+}
+
+export type AcompanhaScalarWhereInput = {
+  AND?: Prisma.AcompanhaScalarWhereInput | Prisma.AcompanhaScalarWhereInput[]
+  OR?: Prisma.AcompanhaScalarWhereInput[]
+  NOT?: Prisma.AcompanhaScalarWhereInput | Prisma.AcompanhaScalarWhereInput[]
+  matricula?: Prisma.StringFilter<"Acompanha"> | string
+  idEstrutura?: Prisma.BigIntFilter<"Acompanha"> | bigint | number
+  dataInicio?: Prisma.DateTimeFilter<"Acompanha"> | Date | string
+  dataFim?: Prisma.DateTimeNullableFilter<"Acompanha"> | Date | string | null
+}
+
 export type AcompanhaCreateWithoutAlunoInput = {
   dataInicio?: Date | string
-  enfase: Prisma.EnfaseCreateNestedOneWithoutAcompanhamentosInput
+  dataFim?: Date | string | null
+  estrutura: Prisma.EstruturaCurricularCreateNestedOneWithoutAcompanhamentosInput
 }
 
 export type AcompanhaUncheckedCreateWithoutAlunoInput = {
-  idEnfase: number
+  idEstrutura: bigint | number
   dataInicio?: Date | string
+  dataFim?: Date | string | null
 }
 
 export type AcompanhaCreateOrConnectWithoutAlunoInput = {
@@ -449,147 +526,115 @@ export type AcompanhaUpdateManyWithWhereWithoutAlunoInput = {
   data: Prisma.XOR<Prisma.AcompanhaUpdateManyMutationInput, Prisma.AcompanhaUncheckedUpdateManyWithoutAlunoInput>
 }
 
-export type AcompanhaScalarWhereInput = {
-  AND?: Prisma.AcompanhaScalarWhereInput | Prisma.AcompanhaScalarWhereInput[]
-  OR?: Prisma.AcompanhaScalarWhereInput[]
-  NOT?: Prisma.AcompanhaScalarWhereInput | Prisma.AcompanhaScalarWhereInput[]
-  matricula?: Prisma.StringFilter<"Acompanha"> | string
-  idEnfase?: Prisma.IntFilter<"Acompanha"> | number
-  dataInicio?: Prisma.DateTimeFilter<"Acompanha"> | Date | string
-}
-
-export type AcompanhaCreateWithoutEnfaseInput = {
-  dataInicio?: Date | string
-  aluno: Prisma.AlunoCreateNestedOneWithoutAcompanhamentosInput
-}
-
-export type AcompanhaUncheckedCreateWithoutEnfaseInput = {
+export type AcompanhaCreateManyEstruturaInput = {
   matricula: string
   dataInicio?: Date | string
+  dataFim?: Date | string | null
 }
 
-export type AcompanhaCreateOrConnectWithoutEnfaseInput = {
-  where: Prisma.AcompanhaWhereUniqueInput
-  create: Prisma.XOR<Prisma.AcompanhaCreateWithoutEnfaseInput, Prisma.AcompanhaUncheckedCreateWithoutEnfaseInput>
+export type AcompanhaUpdateWithoutEstruturaInput = {
+  dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFim?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aluno?: Prisma.AlunoUpdateOneRequiredWithoutAcompanhamentosNestedInput
 }
 
-export type AcompanhaCreateManyEnfaseInputEnvelope = {
-  data: Prisma.AcompanhaCreateManyEnfaseInput | Prisma.AcompanhaCreateManyEnfaseInput[]
-  skipDuplicates?: boolean
+export type AcompanhaUncheckedUpdateWithoutEstruturaInput = {
+  matricula?: Prisma.StringFieldUpdateOperationsInput | string
+  dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFim?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
-export type AcompanhaUpsertWithWhereUniqueWithoutEnfaseInput = {
-  where: Prisma.AcompanhaWhereUniqueInput
-  update: Prisma.XOR<Prisma.AcompanhaUpdateWithoutEnfaseInput, Prisma.AcompanhaUncheckedUpdateWithoutEnfaseInput>
-  create: Prisma.XOR<Prisma.AcompanhaCreateWithoutEnfaseInput, Prisma.AcompanhaUncheckedCreateWithoutEnfaseInput>
-}
-
-export type AcompanhaUpdateWithWhereUniqueWithoutEnfaseInput = {
-  where: Prisma.AcompanhaWhereUniqueInput
-  data: Prisma.XOR<Prisma.AcompanhaUpdateWithoutEnfaseInput, Prisma.AcompanhaUncheckedUpdateWithoutEnfaseInput>
-}
-
-export type AcompanhaUpdateManyWithWhereWithoutEnfaseInput = {
-  where: Prisma.AcompanhaScalarWhereInput
-  data: Prisma.XOR<Prisma.AcompanhaUpdateManyMutationInput, Prisma.AcompanhaUncheckedUpdateManyWithoutEnfaseInput>
+export type AcompanhaUncheckedUpdateManyWithoutEstruturaInput = {
+  matricula?: Prisma.StringFieldUpdateOperationsInput | string
+  dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFim?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AcompanhaCreateManyAlunoInput = {
-  idEnfase: number
+  idEstrutura: bigint | number
   dataInicio?: Date | string
+  dataFim?: Date | string | null
 }
 
 export type AcompanhaUpdateWithoutAlunoInput = {
   dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  enfase?: Prisma.EnfaseUpdateOneRequiredWithoutAcompanhamentosNestedInput
+  dataFim?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  estrutura?: Prisma.EstruturaCurricularUpdateOneRequiredWithoutAcompanhamentosNestedInput
 }
 
 export type AcompanhaUncheckedUpdateWithoutAlunoInput = {
-  idEnfase?: Prisma.IntFieldUpdateOperationsInput | number
+  idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFim?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type AcompanhaUncheckedUpdateManyWithoutAlunoInput = {
-  idEnfase?: Prisma.IntFieldUpdateOperationsInput | number
+  idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type AcompanhaCreateManyEnfaseInput = {
-  matricula: string
-  dataInicio?: Date | string
-}
-
-export type AcompanhaUpdateWithoutEnfaseInput = {
-  dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  aluno?: Prisma.AlunoUpdateOneRequiredWithoutAcompanhamentosNestedInput
-}
-
-export type AcompanhaUncheckedUpdateWithoutEnfaseInput = {
-  matricula?: Prisma.StringFieldUpdateOperationsInput | string
-  dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type AcompanhaUncheckedUpdateManyWithoutEnfaseInput = {
-  matricula?: Prisma.StringFieldUpdateOperationsInput | string
-  dataInicio?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dataFim?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
 
 export type AcompanhaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   matricula?: boolean
-  idEnfase?: boolean
+  idEstrutura?: boolean
   dataInicio?: boolean
+  dataFim?: boolean
   aluno?: boolean | Prisma.AlunoDefaultArgs<ExtArgs>
-  enfase?: boolean | Prisma.EnfaseDefaultArgs<ExtArgs>
+  estrutura?: boolean | Prisma.EstruturaCurricularDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["acompanha"]>
 
 export type AcompanhaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   matricula?: boolean
-  idEnfase?: boolean
+  idEstrutura?: boolean
   dataInicio?: boolean
+  dataFim?: boolean
   aluno?: boolean | Prisma.AlunoDefaultArgs<ExtArgs>
-  enfase?: boolean | Prisma.EnfaseDefaultArgs<ExtArgs>
+  estrutura?: boolean | Prisma.EstruturaCurricularDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["acompanha"]>
 
 export type AcompanhaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   matricula?: boolean
-  idEnfase?: boolean
+  idEstrutura?: boolean
   dataInicio?: boolean
+  dataFim?: boolean
   aluno?: boolean | Prisma.AlunoDefaultArgs<ExtArgs>
-  enfase?: boolean | Prisma.EnfaseDefaultArgs<ExtArgs>
+  estrutura?: boolean | Prisma.EstruturaCurricularDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["acompanha"]>
 
 export type AcompanhaSelectScalar = {
   matricula?: boolean
-  idEnfase?: boolean
+  idEstrutura?: boolean
   dataInicio?: boolean
+  dataFim?: boolean
 }
 
-export type AcompanhaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"matricula" | "idEnfase" | "dataInicio", ExtArgs["result"]["acompanha"]>
+export type AcompanhaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"matricula" | "idEstrutura" | "dataInicio" | "dataFim", ExtArgs["result"]["acompanha"]>
 export type AcompanhaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   aluno?: boolean | Prisma.AlunoDefaultArgs<ExtArgs>
-  enfase?: boolean | Prisma.EnfaseDefaultArgs<ExtArgs>
+  estrutura?: boolean | Prisma.EstruturaCurricularDefaultArgs<ExtArgs>
 }
 export type AcompanhaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   aluno?: boolean | Prisma.AlunoDefaultArgs<ExtArgs>
-  enfase?: boolean | Prisma.EnfaseDefaultArgs<ExtArgs>
+  estrutura?: boolean | Prisma.EstruturaCurricularDefaultArgs<ExtArgs>
 }
 export type AcompanhaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   aluno?: boolean | Prisma.AlunoDefaultArgs<ExtArgs>
-  enfase?: boolean | Prisma.EnfaseDefaultArgs<ExtArgs>
+  estrutura?: boolean | Prisma.EstruturaCurricularDefaultArgs<ExtArgs>
 }
 
 export type $AcompanhaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Acompanha"
   objects: {
     aluno: Prisma.$AlunoPayload<ExtArgs>
-    enfase: Prisma.$EnfasePayload<ExtArgs>
+    estrutura: Prisma.$EstruturaCurricularPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     matricula: string
-    idEnfase: number
+    idEstrutura: bigint
     dataInicio: Date
+    dataFim: Date | null
   }, ExtArgs["result"]["acompanha"]>
   composites: {}
 }
@@ -985,7 +1030,7 @@ readonly fields: AcompanhaFieldRefs;
 export interface Prisma__AcompanhaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   aluno<T extends Prisma.AlunoDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AlunoDefaultArgs<ExtArgs>>): Prisma.Prisma__AlunoClient<runtime.Types.Result.GetResult<Prisma.$AlunoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  enfase<T extends Prisma.EnfaseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EnfaseDefaultArgs<ExtArgs>>): Prisma.Prisma__EnfaseClient<runtime.Types.Result.GetResult<Prisma.$EnfasePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  estrutura<T extends Prisma.EstruturaCurricularDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EstruturaCurricularDefaultArgs<ExtArgs>>): Prisma.Prisma__EstruturaCurricularClient<runtime.Types.Result.GetResult<Prisma.$EstruturaCurricularPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1016,8 +1061,9 @@ export interface Prisma__AcompanhaClient<T, Null = never, ExtArgs extends runtim
  */
 export interface AcompanhaFieldRefs {
   readonly matricula: Prisma.FieldRef<"Acompanha", 'String'>
-  readonly idEnfase: Prisma.FieldRef<"Acompanha", 'Int'>
+  readonly idEstrutura: Prisma.FieldRef<"Acompanha", 'BigInt'>
   readonly dataInicio: Prisma.FieldRef<"Acompanha", 'DateTime'>
+  readonly dataFim: Prisma.FieldRef<"Acompanha", 'DateTime'>
 }
     
 

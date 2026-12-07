@@ -36,19 +36,7 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
     get aluno(): Prisma.AlunoDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
-    get credencial(): Prisma.CredencialDelegate<ExtArgs, {
-        omit: OmitOpts;
-    }>;
-    get sessaoRefresh(): Prisma.SessaoRefreshDelegate<ExtArgs, {
-        omit: OmitOpts;
-    }>;
-    get enfase(): Prisma.EnfaseDelegate<ExtArgs, {
-        omit: OmitOpts;
-    }>;
     get componente(): Prisma.ComponenteDelegate<ExtArgs, {
-        omit: OmitOpts;
-    }>;
-    get compoe(): Prisma.CompoeDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
     get concluiu(): Prisma.ConcluiuDelegate<ExtArgs, {
@@ -61,6 +49,9 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
         omit: OmitOpts;
     }>;
     get equivalencia(): Prisma.EquivalenciaDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    get estruturaComponente(): Prisma.EstruturaComponenteDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
 }

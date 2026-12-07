@@ -13,15 +13,12 @@ export declare const AnyNull: import("@prisma/client/runtime/client").AnyNullCla
 export declare const ModelName: {
     readonly EstruturaCurricular: "EstruturaCurricular";
     readonly Aluno: "Aluno";
-    readonly Credencial: "Credencial";
-    readonly SessaoRefresh: "SessaoRefresh";
-    readonly Enfase: "Enfase";
     readonly Componente: "Componente";
-    readonly Compoe: "Compoe";
     readonly Concluiu: "Concluiu";
     readonly Acompanha: "Acompanha";
     readonly PreRequisito: "PreRequisito";
     readonly Equivalencia: "Equivalencia";
+    readonly EstruturaComponente: "EstruturaComponente";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export declare const TransactionIsolationLevel: {
@@ -39,6 +36,8 @@ export declare const EstruturaCurricularScalarFieldEnum: {
     readonly semestreConclusaoIdeal: "semestreConclusaoIdeal";
     readonly chTotalMinima: "chTotalMinima";
     readonly chOptativasMinima: "chOptativasMinima";
+    readonly idCurso: "idCurso";
+    readonly nomeCurso: "nomeCurso";
 };
 export type EstruturaCurricularScalarFieldEnum = (typeof EstruturaCurricularScalarFieldEnum)[keyof typeof EstruturaCurricularScalarFieldEnum];
 export declare const AlunoScalarFieldEnum: {
@@ -48,26 +47,6 @@ export declare const AlunoScalarFieldEnum: {
     readonly idEstrutura: "idEstrutura";
 };
 export type AlunoScalarFieldEnum = (typeof AlunoScalarFieldEnum)[keyof typeof AlunoScalarFieldEnum];
-export declare const CredencialScalarFieldEnum: {
-    readonly matricula: "matricula";
-    readonly senhaHash: "senhaHash";
-    readonly atualizadoEm: "atualizadoEm";
-};
-export type CredencialScalarFieldEnum = (typeof CredencialScalarFieldEnum)[keyof typeof CredencialScalarFieldEnum];
-export declare const SessaoRefreshScalarFieldEnum: {
-    readonly id: "id";
-    readonly matricula: "matricula";
-    readonly tokenHash: "tokenHash";
-    readonly criadoEm: "criadoEm";
-    readonly expiraEm: "expiraEm";
-    readonly revogadoEm: "revogadoEm";
-};
-export type SessaoRefreshScalarFieldEnum = (typeof SessaoRefreshScalarFieldEnum)[keyof typeof SessaoRefreshScalarFieldEnum];
-export declare const EnfaseScalarFieldEnum: {
-    readonly idEnfase: "idEnfase";
-    readonly nome: "nome";
-};
-export type EnfaseScalarFieldEnum = (typeof EnfaseScalarFieldEnum)[keyof typeof EnfaseScalarFieldEnum];
 export declare const ComponenteScalarFieldEnum: {
     readonly idComponente: "idComponente";
     readonly codigo: "codigo";
@@ -77,12 +56,6 @@ export declare const ComponenteScalarFieldEnum: {
     readonly ativo: "ativo";
 };
 export type ComponenteScalarFieldEnum = (typeof ComponenteScalarFieldEnum)[keyof typeof ComponenteScalarFieldEnum];
-export declare const CompoeScalarFieldEnum: {
-    readonly idEnfase: "idEnfase";
-    readonly idComponente: "idComponente";
-    readonly tipo: "tipo";
-};
-export type CompoeScalarFieldEnum = (typeof CompoeScalarFieldEnum)[keyof typeof CompoeScalarFieldEnum];
 export declare const ConcluiuScalarFieldEnum: {
     readonly matricula: "matricula";
     readonly idComponente: "idComponente";
@@ -91,8 +64,9 @@ export declare const ConcluiuScalarFieldEnum: {
 export type ConcluiuScalarFieldEnum = (typeof ConcluiuScalarFieldEnum)[keyof typeof ConcluiuScalarFieldEnum];
 export declare const AcompanhaScalarFieldEnum: {
     readonly matricula: "matricula";
-    readonly idEnfase: "idEnfase";
+    readonly idEstrutura: "idEstrutura";
     readonly dataInicio: "dataInicio";
+    readonly dataFim: "dataFim";
 };
 export type AcompanhaScalarFieldEnum = (typeof AcompanhaScalarFieldEnum)[keyof typeof AcompanhaScalarFieldEnum];
 export declare const PreRequisitoScalarFieldEnum: {
@@ -107,6 +81,13 @@ export declare const EquivalenciaScalarFieldEnum: {
     readonly grupoAlternativa: "grupoAlternativa";
 };
 export type EquivalenciaScalarFieldEnum = (typeof EquivalenciaScalarFieldEnum)[keyof typeof EquivalenciaScalarFieldEnum];
+export declare const EstruturaComponenteScalarFieldEnum: {
+    readonly idEstrutura: "idEstrutura";
+    readonly idComponente: "idComponente";
+    readonly semestreOferta: "semestreOferta";
+    readonly tipoVinculo: "tipoVinculo";
+};
+export type EstruturaComponenteScalarFieldEnum = (typeof EstruturaComponenteScalarFieldEnum)[keyof typeof EstruturaComponenteScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";
