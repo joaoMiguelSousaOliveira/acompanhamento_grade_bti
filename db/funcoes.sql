@@ -1,5 +1,5 @@
 -- =========================================================
--- Funções do banco (F01–F11, F13)
+-- Funções do banco (F01–F11, F13, F14)
 -- Cada função recebe os dados por parâmetro: nada fixo.
 -- Rodar este arquivo inteiro uma vez cria/atualiza todas.
 -- F12 (carga dos CSV) fica no apps/api/prisma/seed.ts.
@@ -39,12 +39,12 @@ $$;
 
 
 -- ---------------------------------------------------------
--- F02 listar_grade_enfase
+-- F02 listar_grade_estrutura
 -- p_tipo: 'OBRIGATORIO', 'OPTATIVO' ou 'TODOS'
 -- ---------------------------------------------------------
-CREATE OR REPLACE FUNCTION f02_listar_grade_enfase(p_id_enfase INT, p_tipo TEXT DEFAULT 'TODOS')
+CREATE OR REPLACE FUNCTION f02_listar_grade_estrutura(p_id_estrutura BIGINT, p_tipo TEXT DEFAULT 'TODOS')
 RETURNS TABLE (codigo TEXT, nome TEXT, ch_total INT, tipo TEXT, modalidade TEXT,
-               pre_requisitos TEXT, equivalentes TEXT)
+               semestre_oferta INT, pre_requisitos TEXT, equivalentes TEXT)
 LANGUAGE sql STABLE AS $$
     WITH pre_grupo AS (
         SELECT p.id_componente, p.grupo_alternativa,
@@ -70,35 +70,36 @@ LANGUAGE sql STABLE AS $$
                string_agg('(' || grupo || ')', ' OU ' ORDER BY grupo_alternativa) AS txt
         FROM eq_grupo GROUP BY id_componente
     )
-    SELECT c.codigo::TEXT, c.nome::TEXT, c.ch_total, cp.tipo::TEXT, c.modalidade::TEXT,
+    SELECT c.codigo::TEXT, c.nome::TEXT, c.ch_total, ec.tipo_vinculo::TEXT, c.modalidade::TEXT,
+           ec.semestre_oferta,
            pt.txt, et.txt
-    FROM compoe cp
-    JOIN componente c    ON c.id_componente  = cp.id_componente
-    LEFT JOIN pre_txt pt ON pt.id_componente = cp.id_componente
-    LEFT JOIN eq_txt  et ON et.id_componente = cp.id_componente
-    WHERE cp.id_enfase = p_id_enfase
+    FROM estrutura_componente ec
+    JOIN componente c    ON c.id_componente  = ec.id_componente
+    LEFT JOIN pre_txt pt ON pt.id_componente = ec.id_componente
+    LEFT JOIN eq_txt  et ON et.id_componente = ec.id_componente
+    WHERE ec.id_estrutura = p_id_estrutura
       AND c.ativo
-      AND (p_tipo = 'TODOS' OR cp.tipo = p_tipo)
-    ORDER BY cp.tipo, c.codigo;
+      AND (p_tipo = 'TODOS' OR ec.tipo_vinculo = p_tipo)
+    ORDER BY ec.tipo_vinculo, ec.semestre_oferta, c.codigo;
 $$;
 
 
 -- ---------------------------------------------------------
--- F03 progresso_enfase
+-- F03 progresso_estrutura
 -- ---------------------------------------------------------
-CREATE OR REPLACE FUNCTION f03_progresso_enfase(p_matricula CHAR(11), p_id_enfase INT)
+CREATE OR REPLACE FUNCTION f03_progresso_estrutura(p_matricula CHAR(11), p_id_estrutura BIGINT)
 RETURNS TABLE (ch_obrigatoria BIGINT, horas_cumpridas BIGINT,
                horas_restantes BIGINT, percentual NUMERIC)
 LANGUAGE sql STABLE AS $$
     WITH base AS (
         SELECT COALESCE(SUM(c.ch_total), 0) AS total,
                COALESCE(SUM(c.ch_total) FILTER (
-                   WHERE cp.id_componente IN (SELECT id_componente FROM fn_cumpridos(p_matricula))
+                   WHERE ec.id_componente IN (SELECT id_componente FROM fn_cumpridos(p_matricula))
                ), 0) AS feitas
-        FROM compoe cp
-        JOIN componente c ON c.id_componente = cp.id_componente
-        WHERE cp.id_enfase = p_id_enfase
-          AND cp.tipo = 'OBRIGATORIO'
+        FROM estrutura_componente ec
+        JOIN componente c ON c.id_componente = ec.id_componente
+        WHERE ec.id_estrutura = p_id_estrutura
+          AND ec.tipo_vinculo = 'OBRIGATORIO'
     )
     SELECT total, feitas, total - feitas,
            CASE WHEN total = 0 THEN 0 ELSE ROUND(feitas * 100.0 / total, 1) END
@@ -109,33 +110,33 @@ $$;
 -- ---------------------------------------------------------
 -- F04 componentes_liberados
 -- ---------------------------------------------------------
-CREATE OR REPLACE FUNCTION f04_componentes_liberados(p_matricula CHAR(11), p_id_enfase INT)
-RETURNS TABLE (codigo TEXT, nome TEXT, ch_total INT, tipo TEXT, modalidade TEXT)
+CREATE OR REPLACE FUNCTION f04_componentes_liberados(p_matricula CHAR(11), p_id_estrutura BIGINT)
+RETURNS TABLE (codigo TEXT, nome TEXT, ch_total INT, tipo TEXT, modalidade TEXT, semestre_oferta INT)
 LANGUAGE sql STABLE AS $$
     WITH cumprido AS (SELECT id_componente FROM fn_cumpridos(p_matricula))
-    SELECT c.codigo::TEXT, c.nome::TEXT, c.ch_total, cp.tipo::TEXT, c.modalidade::TEXT
-    FROM compoe cp
-    JOIN componente c ON c.id_componente = cp.id_componente
-    WHERE cp.id_enfase = p_id_enfase
+    SELECT c.codigo::TEXT, c.nome::TEXT, c.ch_total, ec.tipo_vinculo::TEXT, c.modalidade::TEXT, ec.semestre_oferta
+    FROM estrutura_componente ec
+    JOIN componente c ON c.id_componente = ec.id_componente
+    WHERE ec.id_estrutura = p_id_estrutura
       AND c.ativo
-      AND cp.id_componente NOT IN (SELECT id_componente FROM cumprido)
+      AND ec.id_componente NOT IN (SELECT id_componente FROM cumprido)
       AND (
             NOT EXISTS (SELECT 1 FROM pre_requisito p
-                        WHERE p.id_componente = cp.id_componente)
+                        WHERE p.id_componente = ec.id_componente)
          OR EXISTS (SELECT 1 FROM pre_requisito p
-                    WHERE p.id_componente = cp.id_componente
+                    WHERE p.id_componente = ec.id_componente
                     GROUP BY p.grupo_alternativa
                     HAVING bool_and(p.id_exigido IN (SELECT id_componente FROM cumprido)))
           )
-    ORDER BY cp.tipo, c.codigo;
+    ORDER BY ec.tipo_vinculo, ec.semestre_oferta, c.codigo;
 $$;
 
 
 -- ---------------------------------------------------------
 -- F05 equivalencias_aproveitadas
 -- ---------------------------------------------------------
-CREATE OR REPLACE FUNCTION f05_equivalencias_aproveitadas(p_matricula CHAR(11), p_id_enfase INT)
-RETURNS TABLE (componente_enfase TEXT, nome_enfase TEXT, tipo TEXT,
+CREATE OR REPLACE FUNCTION f05_equivalencias_aproveitadas(p_matricula CHAR(11), p_id_estrutura BIGINT)
+RETURNS TABLE (componente_estrutura TEXT, nome_estrutura TEXT, tipo TEXT,
                concluido_codigo TEXT, concluido_nome TEXT, modalidade TEXT,
                semestre_conclusao TEXT)
 LANGUAGE sql STABLE AS $$
@@ -149,54 +150,64 @@ LANGUAGE sql STABLE AS $$
         GROUP BY eq.id_componente, eq.grupo_alternativa
         HAVING bool_and(eq.id_equivalente IN (SELECT id_componente FROM concl))
     )
-    SELECT alvo.codigo::TEXT, alvo.nome::TEXT, cp.tipo::TEXT,
+    SELECT alvo.codigo::TEXT, alvo.nome::TEXT, ec.tipo_vinculo::TEXT,
            fez.codigo::TEXT, fez.nome::TEXT, fez.modalidade::TEXT,
            cc.semestre_conclusao::TEXT
-    FROM compoe cp
-    JOIN componente   alvo ON alvo.id_componente = cp.id_componente
-    JOIN grupos_ok    g    ON g.id_componente    = cp.id_componente
+    FROM estrutura_componente ec
+    JOIN componente   alvo ON alvo.id_componente = ec.id_componente
+    JOIN grupos_ok    g    ON g.id_componente    = ec.id_componente
     JOIN equivalencia eq   ON eq.id_componente   = g.id_componente
                           AND eq.grupo_alternativa = g.grupo_alternativa
     JOIN componente   fez  ON fez.id_componente  = eq.id_equivalente
     JOIN concl        cc   ON cc.id_componente   = eq.id_equivalente
-    WHERE cp.id_enfase = p_id_enfase
-      AND cp.id_componente NOT IN (SELECT id_componente FROM concl)
+    WHERE ec.id_estrutura = p_id_estrutura
+      AND ec.id_componente NOT IN (SELECT id_componente FROM concl)
     ORDER BY alvo.codigo, g.grupo_alternativa;
 $$;
 
 
 -- ---------------------------------------------------------
--- F06 comparar_enfases
+-- F06 comparar_estruturas
+-- Compara progresso do aluno em TODAS as estruturas curriculares
 -- ---------------------------------------------------------
-CREATE OR REPLACE FUNCTION f06_comparar_enfases(p_matricula CHAR(11))
-RETURNS TABLE (nome TEXT, ch_obrigatoria BIGINT, horas_cumpridas BIGINT,
-               percentual NUMERIC, faltantes BIGINT, acompanha BOOLEAN)
+CREATE OR REPLACE FUNCTION f06_comparar_estruturas(p_matricula CHAR(11))
+RETURNS TABLE (id_estrutura BIGINT, codigo TEXT, nome_matriz TEXT,
+               ch_obrigatoria BIGINT, horas_cumpridas BIGINT,
+               percentual NUMERIC, faltantes BIGINT, acompanha BOOLEAN,
+               data_inicio DATE, data_fim DATE)
 LANGUAGE sql STABLE AS $$
     WITH cumprido AS (SELECT id_componente FROM fn_cumpridos(p_matricula)),
-    por_enfase AS (
-        SELECT e.id_enfase, e.nome,
+    por_estrutura AS (
+        SELECT e.id_estrutura, e.codigo, e.nome_matriz,
                COALESCE(SUM(c.ch_total), 0) AS total,
                COALESCE(SUM(c.ch_total) FILTER (
-                   WHERE cp.id_componente IN (SELECT id_componente FROM cumprido)), 0) AS feitas,
-               COUNT(cp.id_componente) FILTER (
-                   WHERE cp.id_componente NOT IN (SELECT id_componente FROM cumprido)) AS falta
-        FROM enfase e
-        LEFT JOIN compoe cp    ON cp.id_enfase = e.id_enfase AND cp.tipo = 'OBRIGATORIO'
-        LEFT JOIN componente c ON c.id_componente = cp.id_componente
-        GROUP BY e.id_enfase, e.nome
+                   WHERE ec.id_componente IN (SELECT id_componente FROM cumprido)), 0) AS feitas,
+               COUNT(ec.id_componente) FILTER (
+                   WHERE ec.id_componente NOT IN (SELECT id_componente FROM cumprido)) AS falta
+        FROM estrutura_curricular e
+        LEFT JOIN estrutura_componente ec ON ec.id_estrutura = e.id_estrutura AND ec.tipo_vinculo = 'OBRIGATORIO'
+        LEFT JOIN componente c ON c.id_componente = ec.id_componente
+        GROUP BY e.id_estrutura, e.codigo, e.nome_matriz
     )
-    SELECT pe.nome::TEXT, pe.total, pe.feitas,
+    SELECT pe.id_estrutura, pe.codigo::TEXT, pe.nome_matriz::TEXT,
+           pe.total, pe.feitas,
            CASE WHEN pe.total = 0 THEN 0 ELSE ROUND(pe.feitas * 100.0 / pe.total, 1) END,
            pe.falta,
            EXISTS (SELECT 1 FROM acompanha a
-                   WHERE a.matricula = p_matricula AND a.id_enfase = pe.id_enfase)
-    FROM por_enfase pe
-    ORDER BY pe.nome;
+                   WHERE a.matricula = p_matricula AND a.id_estrutura = pe.id_estrutura),
+           (SELECT data_inicio FROM acompanha a
+            WHERE a.matricula = p_matricula AND a.id_estrutura = pe.id_estrutura
+            ORDER BY data_inicio DESC LIMIT 1) AS data_inicio,
+           (SELECT data_fim FROM acompanha a
+            WHERE a.matricula = p_matricula AND a.id_estrutura = pe.id_estrutura
+            ORDER BY data_inicio DESC LIMIT 1) AS data_fim
+    FROM por_estrutura pe
+    ORDER BY pe.nome_matriz;
 $$;
 
 
 -- ---------------------------------------------------------
--- F07 progresso_curso
+-- F07 progresso_curso (usa estrutura atual do aluno)
 -- ---------------------------------------------------------
 CREATE OR REPLACE FUNCTION f07_progresso_curso(p_matricula CHAR(11))
 RETURNS TABLE (horas_concluidas BIGINT, ch_total_minima INT,
@@ -251,31 +262,47 @@ $$;
 
 
 -- ---------------------------------------------------------
--- F09 acompanhar_enfase  (R10)
--- p_acao: 'ACOMPANHAR' ou 'DEIXAR'
+-- F09 acompanhar_estrutura
+-- p_acao: 'INICIAR', 'FINALIZAR', 'REATIVAR'
+-- Registra histórico de estruturas curriculares do aluno
 -- ---------------------------------------------------------
-CREATE OR REPLACE FUNCTION f09_acompanhar_enfase(p_matricula CHAR(11), p_id_enfase INT, p_acao TEXT)
-RETURNS TABLE (nome TEXT, data_inicio DATE)
+CREATE OR REPLACE FUNCTION f09_acompanhar_estrutura(p_matricula CHAR(11), p_id_estrutura BIGINT, p_acao TEXT)
+RETURNS TABLE (codigo TEXT, nome_matriz TEXT, data_inicio DATE, data_fim DATE)
 LANGUAGE plpgsql AS $$
 #variable_conflict use_column
 BEGIN
-    IF p_acao = 'ACOMPANHAR' THEN
-        INSERT INTO acompanha (matricula, id_enfase)
-        VALUES (p_matricula, p_id_enfase)
-        ON CONFLICT (matricula, id_enfase) DO NOTHING;
-    ELSIF p_acao = 'DEIXAR' THEN
-        DELETE FROM acompanha a
-        WHERE a.matricula = p_matricula AND a.id_enfase = p_id_enfase;
+    IF p_acao = 'INICIAR' THEN
+        -- Fecha estrutura atual se houver (data_fim = hoje)
+        UPDATE acompanha
+        SET data_fim = CURRENT_DATE
+        WHERE matricula = p_matricula AND data_fim IS NULL;
+
+        -- Insere nova
+        INSERT INTO acompanha (matricula, id_estrutura, data_inicio)
+        VALUES (p_matricula, p_id_estrutura, CURRENT_DATE)
+        ON CONFLICT (matricula, id_estrutura, data_inicio) DO NOTHING;
+
+    ELSIF p_acao = 'FINALIZAR' THEN
+        UPDATE acompanha
+        SET data_fim = CURRENT_DATE
+        WHERE matricula = p_matricula AND id_estrutura = p_id_estrutura AND data_fim IS NULL;
+
+    ELSIF p_acao = 'REATIVAR' THEN
+        -- Reabre uma estrutura finalizada (remove data_fim)
+        UPDATE acompanha
+        SET data_fim = NULL
+        WHERE matricula = p_matricula AND id_estrutura = p_id_estrutura;
+
     ELSE
-        RAISE EXCEPTION 'Ação inválida: use ACOMPANHAR ou DEIXAR';
+        RAISE EXCEPTION 'Ação inválida: use INICIAR, FINALIZAR ou REATIVAR';
     END IF;
 
     RETURN QUERY
-        SELECT e.nome::TEXT, a.data_inicio::DATE
+        SELECT e.codigo::TEXT, e.nome_matriz::TEXT, a.data_inicio::DATE, a.data_fim::DATE
         FROM acompanha a
-        JOIN enfase e ON e.id_enfase = a.id_enfase
+        JOIN estrutura_curricular e ON e.id_estrutura = a.id_estrutura
         WHERE a.matricula = p_matricula
-        ORDER BY e.nome;
+        ORDER BY a.data_inicio DESC;
 END;
 $$;
 
@@ -346,20 +373,19 @@ $$;
 
 
 -- ---------------------------------------------------------
--- F13 definir_grade_enfase  (R4, R5, R6)
+-- F13 definir_grade_estrutura
 -- p_codigos e p_tipos: listas na mesma ordem
 -- a função inteira é atômica: se der erro, nada muda
 -- ---------------------------------------------------------
-CREATE OR REPLACE FUNCTION f13_definir_grade_enfase(p_nome TEXT, p_codigos TEXT[], p_tipos TEXT[])
-RETURNS TABLE (codigo TEXT, nome TEXT, tipo TEXT)
+CREATE OR REPLACE FUNCTION f13_definir_grade_estrutura(p_id_estrutura BIGINT, p_codigos TEXT[], p_tipos TEXT[])
+RETURNS TABLE (codigo TEXT, nome TEXT, tipo TEXT, semestre_oferta INT)
 LANGUAGE plpgsql AS $$
 #variable_conflict use_column
 DECLARE
-    v_id        INT;
     v_faltando  TEXT;
 BEGIN
     IF coalesce(array_length(p_codigos, 1), 0) = 0 THEN
-        RAISE EXCEPTION 'A ênfase precisa de ao menos um componente (R5)';
+        RAISE EXCEPTION 'A estrutura precisa de ao menos um componente';
     END IF;
     IF array_length(p_codigos, 1) <> array_length(p_tipos, 1) THEN
         RAISE EXCEPTION 'Listas de códigos e tipos com tamanhos diferentes';
@@ -374,7 +400,7 @@ BEGIN
     END IF;
 
     -- código que aponta para mais de um componente (níveis diferentes na base):
-    -- recusa, para não ligar a ênfase ao componente errado (relatório 4.3b)
+    -- recusa, para não ligar a estrutura ao componente errado
     SELECT string_agg(x.cod, ', ') INTO v_faltando
     FROM (SELECT g.cod
           FROM unnest(p_codigos) AS g(cod)
@@ -384,24 +410,38 @@ BEGIN
         RAISE EXCEPTION 'Códigos ambíguos (mais de um componente): %', v_faltando;
     END IF;
 
-    INSERT INTO enfase (nome) VALUES (p_nome)
-    ON CONFLICT (nome) DO NOTHING;
-    SELECT e.id_enfase INTO v_id FROM enfase e WHERE e.nome = p_nome;
+    DELETE FROM estrutura_componente WHERE id_estrutura = p_id_estrutura;
 
-    DELETE FROM compoe WHERE id_enfase = v_id;
-
-    INSERT INTO compoe (id_enfase, id_componente, tipo)
-    SELECT v_id, c.id_componente, g.tipo
+    INSERT INTO estrutura_componente (id_estrutura, id_componente, semestre_oferta, tipo_vinculo)
+    SELECT p_id_estrutura, c.id_componente, 0, g.tipo
     FROM unnest(p_codigos, p_tipos) AS g(cod, tipo)
     JOIN componente c ON c.codigo = g.cod AND c.ativo;
 
     RETURN QUERY
-        SELECT c.codigo::TEXT, c.nome::TEXT, cp.tipo::TEXT
-        FROM compoe cp
-        JOIN componente c ON c.id_componente = cp.id_componente
-        WHERE cp.id_enfase = v_id
-        ORDER BY cp.tipo, c.codigo;
+        SELECT c.codigo::TEXT, c.nome::TEXT, ec.tipo_vinculo::TEXT, ec.semestre_oferta
+        FROM estrutura_componente ec
+        JOIN componente c ON c.id_componente = ec.id_componente
+        WHERE ec.id_estrutura = p_id_estrutura
+        ORDER BY ec.tipo_vinculo, ec.semestre_oferta, c.codigo;
 END;
+$$;
+
+
+-- ---------------------------------------------------------
+-- F14 listar_estruturas_aluno
+-- Retorna histórico de estruturas do aluno
+-- ---------------------------------------------------------
+CREATE OR REPLACE FUNCTION f14_listar_estruturas_aluno(p_matricula CHAR(11))
+RETURNS TABLE (id_estrutura BIGINT, codigo TEXT, nome_matriz TEXT,
+               data_inicio DATE, data_fim DATE, ativa BOOLEAN)
+LANGUAGE sql STABLE AS $$
+    SELECT e.id_estrutura, e.codigo::TEXT, e.nome_matriz::TEXT,
+           a.data_inicio::DATE, a.data_fim::DATE,
+           (a.data_fim IS NULL) AS ativa
+    FROM acompanha a
+    JOIN estrutura_curricular e ON e.id_estrutura = a.id_estrutura
+    WHERE a.matricula = p_matricula
+    ORDER BY a.data_inicio DESC;
 $$;
 
 
@@ -409,15 +449,15 @@ $$;
 -- COMO USAR (exemplos; trocar pelos dados reais)
 -- =========================================================
 -- SELECT * FROM f01_listar_estruturas();
--- SELECT * FROM f02_listar_grade_enfase(1, 'TODOS');
--- SELECT * FROM f03_progresso_enfase('20240038645', 1);
--- SELECT * FROM f04_componentes_liberados('20240038645', 1);
--- SELECT * FROM f05_equivalencias_aproveitadas('20240038645', 1);
--- SELECT * FROM f06_comparar_enfases('20240038645');
+-- SELECT * FROM f02_listar_grade_estrutura(133804382, 'TODOS');
+-- SELECT * FROM f03_progresso_estrutura('20240038645', 133804382);
+-- SELECT * FROM f04_componentes_liberados('20240038645', 133804382);
+-- SELECT * FROM f05_equivalencias_aproveitadas('20240038645', 133804382);
+-- SELECT * FROM f06_comparar_estruturas('20240038645');
 -- SELECT * FROM f07_progresso_curso('20240038645');
 -- SELECT f08_cadastrar_aluno('20240038645', 'Nome do Aluno', 'aluno@ufrn.br', 133804382);
--- SELECT * FROM f09_acompanhar_enfase('20240038645', 1, 'ACOMPANHAR');
+-- SELECT * FROM f09_acompanhar_estrutura('20240038645', 133804382, 'INICIAR');
 -- SELECT f10_registrar_conclusao('20240038645', 52790, '2025.1');
 -- SELECT f11_remover_conclusao('20240038645', 52790);
--- SELECT * FROM f13_definir_grade_enfase('ENGENHARIA DE SOFTWARE',
---          ARRAY['IMD0401','IMD0028'], ARRAY['OBRIGATORIO','OPTATIVO']);
+-- SELECT * FROM f13_definir_grade_estrutura(133804382, ARRAY['IMD0401','IMD0028'], ARRAY['OBRIGATORIO','OPTATIVO']);
+-- SELECT * FROM f14_listar_estruturas_aluno('20240038645');
