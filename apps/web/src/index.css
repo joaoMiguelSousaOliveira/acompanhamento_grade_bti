@@ -1,111 +1,40 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+* { box-sizing: border-box; margin: 0; }
+body { font-family: system-ui, sans-serif; background: #f4f6f8; color: #1f2933; }
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+.layout { display: flex; min-height: 100vh; }
+.menu { width: 220px; background: #12355b; padding: 24px 16px; display: flex; flex-direction: column; gap: 8px; }
+.menu h1 { color: #fff; font-size: 20px; margin-bottom: 16px; }
+.menu a { color: #c9d6e3; text-decoration: none; padding: 8px 12px; border-radius: 6px; }
+.menu a.active, .menu a:hover { background: #1f4e82; color: #fff; }
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.conteudo { flex: 1; padding: 32px; }
+h2 { margin-bottom: 16px; }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
+.filtros { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd2d9; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+th, td { padding: 10px; border-bottom: 1px solid #e4e7eb; text-align: left; }
+th { background: #e9eef3; }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+.tag { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.tag.obrigatorio { background: #dbeafe; color: #1e40af; }
+.tag.optativo { background: #fef3c7; color: #92400e; }
+.erro { color: #b42318; background: #fef3f2; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+.tag.complementar { background: #e0e7ff; color: #3730a3; }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+button { padding: 8px 14px; border: none; border-radius: 6px; background: #1f4e82; color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+input { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd2d9; }
 
-body {
-  margin: 0;
-}
+.info { color: #1e40af; background: #eff6ff; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.cartao { background: #fff; padding: 20px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+.cartao h3 { font-size: 15px; color: #52606d; }
+.numero { font-size: 32px; font-weight: 700; }
+.barra { height: 10px; background: #e4e7eb; border-radius: 5px; overflow: hidden; }
+.barra-preenchida { height: 100%; background: #2f855a; }
+h3 { margin: 8px 0 12px; }
+tr.destaque { background: #eff6ff; }
+.barra-aluno { display: flex; gap: 8px; margin-bottom: 24px; }
