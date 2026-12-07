@@ -47,30 +47,15 @@ export { Prisma }
  */
 export type EstruturaCurricular = Prisma.EstruturaCurricularModel
 /**
- * Model Curso
- * 
- */
-export type Curso = Prisma.CursoModel
-/**
  * Model Aluno
  * 
  */
 export type Aluno = Prisma.AlunoModel
 /**
- * Model Enfase
- * 
- */
-export type Enfase = Prisma.EnfaseModel
-/**
  * Model Componente
  * 
  */
 export type Componente = Prisma.ComponenteModel
-/**
- * Model Compoe
- * 
- */
-export type Compoe = Prisma.CompoeModel
 /**
  * Model Concluiu
  * 
@@ -91,3 +76,8 @@ export type PreRequisito = Prisma.PreRequisitoModel
  * 
  */
 export type Equivalencia = Prisma.EquivalenciaModel
+/**
+ * Model EstruturaComponente
+ * 
+ */
+export type EstruturaComponente = Prisma.EstruturaComponenteModel
