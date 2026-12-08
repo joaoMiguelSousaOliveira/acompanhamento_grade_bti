@@ -42,9 +42,9 @@ interface EstruturaComponenteRow {
 }
 
 function parseModalidade(raw: string): 'PRESENCIAL' | 'EAD' {
-  const m = raw.trim().toLowerCase();
-  if (m === 'presencial') return 'PRESENCIAL';
-  if (m === 'a distância' || m === 'ead' || m === 'a distancia') return 'EAD';
+  const m = normalize(raw);
+  if (m === 'PRESENCIAL') return 'PRESENCIAL';
+  if (m === 'A DISTANCIA' || m === 'EAD') return 'EAD';
   return 'PRESENCIAL';
 }
 
@@ -55,6 +55,14 @@ function parseChTotal(raw: string): number {
 
 function cleanCode(raw: string): string {
   return raw.trim().replace(/[()]/g, '').trim();
+}
+
+function normalize(s: string): string {
+  return s
+    .trim()
+    .toUpperCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
 }
 
 function parseRelationField(raw: string): string[][] {
@@ -176,13 +184,13 @@ async function seedEstruturaComponente(componentIds: Set<bigint>, estruturaIds: 
 
   // Filtrar só GRADUAÇÃO e onde ambos os IDs existem no nosso banco
   const validRows = rows.filter(row => {
-    const nivel = row.nivel_ensino?.trim();
+    const nivel = normalize(row.nivel_ensino ?? '');
     const idEstrutura = BigInt(row.id_curriculo);
     const idComponente = BigInt(row.id_componente_curricular);
     const semestreOferta = parseInt(row.semestre_oferta, 10);
-    const tipoVinculo = row.tipo_vinculo_componente?.trim().toUpperCase();
+    const tipoVinculo = normalize(row.tipo_vinculo_componente ?? '');
 
-    return nivel === 'GRADUAÇÃO'
+    return nivel === 'GRADUACAO'
       && estruturaIds.has(idEstrutura)
       && componentIds.has(idComponente)
       && !isNaN(semestreOferta)
@@ -192,12 +200,15 @@ async function seedEstruturaComponente(componentIds: Set<bigint>, estruturaIds: 
 
   console.log(`   Válidas (graduação + IDs existentes): ${validRows.length}`);
 
-  const data = validRows.map(row => ({
-    idEstrutura: BigInt(row.id_curriculo),
-    idComponente: BigInt(row.id_componente_curricular),
-    semestreOferta: parseInt(row.semestre_oferta, 10),
-    tipoVinculo: row.tipo_vinculo_componente.trim().toUpperCase(),
-  }));
+  const data = validRows.map(row => {
+    const tipoVinculo = normalize(row.tipo_vinculo_componente ?? '');
+    return {
+      idEstrutura: BigInt(row.id_curriculo),
+      idComponente: BigInt(row.id_componente_curricular),
+      semestreOferta: parseInt(row.semestre_oferta, 10),
+      tipoVinculo, // já normalizado (sem acento)
+    };
+  });
 
   console.log('💾 Inserindo estrutura_componente (batches)...');
   let inserted = 0;

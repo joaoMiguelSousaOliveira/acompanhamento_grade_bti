@@ -5,6 +5,20 @@ import { Pool } from 'pg';
 import { CreateAlunoDto } from './dto/create-aluno.dto.js';
 import { UpdateAlunoDto } from './dto/update-aluno.dto.js';
 
+function toJsonSafe(obj: any): any {
+  if (obj === null || obj === undefined) return obj;
+  if (typeof obj === 'bigint') return obj.toString();
+  if (Array.isArray(obj)) return obj.map(toJsonSafe);
+  if (typeof obj === 'object') {
+    const result: any = {};
+    for (const key of Object.keys(obj)) {
+      result[key] = toJsonSafe(obj[key]);
+    }
+    return result;
+  }
+  return obj;
+}
+
 @Injectable()
 export class AlunoService {
   private prisma: PrismaClient;
@@ -120,5 +134,102 @@ export class AlunoService {
       data,
       skipDuplicates: true,
     });
+  }
+
+  // F03 - Progresso da estrutura
+  async progressoEstrutura(matricula: string, idEstrutura: bigint) {
+    const result: any[] = await this.prisma.$queryRawUnsafe(
+      'SELECT * FROM f03_progresso_estrutura($1::char(11), $2::bigint)',
+      matricula,
+      idEstrutura,
+    );
+    return toJsonSafe(result[0]);
+  }
+
+  // F04 - Componentes liberados
+  async componentesLiberados(matricula: string, idEstrutura: bigint) {
+    const result: any[] = await this.prisma.$queryRawUnsafe(
+      'SELECT * FROM f04_componentes_liberados($1::char(11), $2::bigint)',
+      matricula,
+      idEstrutura,
+    );
+    return toJsonSafe(result);
+  }
+
+  // F05 - Equivalências aproveitadas
+  async equivalenciasAproveitadas(matricula: string, idEstrutura: bigint) {
+    const result: any[] = await this.prisma.$queryRawUnsafe(
+      'SELECT * FROM f05_equivalencias_aproveitadas($1::char(11), $2::bigint)',
+      matricula,
+      idEstrutura,
+    );
+    return toJsonSafe(result);
+  }
+
+  // F06 - Comparar estruturas
+  async compararEstruturas(matricula: string) {
+    const result: any[] = await this.prisma.$queryRawUnsafe(
+      'SELECT * FROM f06_comparar_estruturas($1::char(11))',
+      matricula,
+    );
+    return toJsonSafe(result);
+  }
+
+  // F07 - Progresso do curso
+  async progressoCurso(matricula: string) {
+    const result: any[] = await this.prisma.$queryRawUnsafe(
+      'SELECT * FROM f07_progresso_curso($1::char(11))',
+      matricula,
+    );
+    return toJsonSafe(result[0]);
+  }
+
+  // F09 - Acompanhar estrutura
+  async acompanharEstrutura(
+    matricula: string,
+    idEstrutura: bigint,
+    acao: string,
+  ) {
+    const result: any[] = await this.prisma.$queryRawUnsafe(
+      'SELECT * FROM f09_acompanhar_estrutura($1::char(11), $2::bigint, $3::text)',
+      matricula,
+      idEstrutura,
+      acao,
+    );
+    return toJsonSafe(result);
+  }
+
+  // F10 - Registrar conclusão
+  async registrarConclusao(
+    matricula: string,
+    idComponente: bigint,
+    semestreConclusao: string,
+  ) {
+    const result: any[] = await this.prisma.$queryRawUnsafe(
+      'SELECT * FROM f10_registrar_conclusao($1::char(11), $2::bigint, $3::text)',
+      matricula,
+      idComponente,
+      semestreConclusao,
+    );
+    return toJsonSafe(result[0]);
+  }
+
+  // F11 - Remover conclusão
+  async removerConclusao(matricula: string, idComponente: bigint) {
+    const result: any[] = await this.prisma.$queryRawUnsafe(
+      'SELECT * FROM f11_remover_conclusao($1::char(11), $2::bigint)',
+      matricula,
+      idComponente,
+    );
+    return toJsonSafe(result[0]);
+  }
+
+  // F14 - Estruturas do aluno
+  async estruturasAluno(matricula: string) {
+    const result: any[] = await this.prisma.$queryRawUnsafe(
+      'SELECT * FROM f14_listar_estruturas_aluno($1::char(11))',
+      matricula,
+    );
+    return toJsonSafe(result);
   }
 }

@@ -1,6 +1,7 @@
 import { AlunoService } from './aluno.service.js';
 import { CreateAlunoDto } from './dto/create-aluno.dto.js';
 import { UpdateAlunoDto } from './dto/update-aluno.dto.js';
+import { AcompanhamentoDto, NovaConclusaoDto } from './dto/acompanhamento.dto.js';
 export declare class AlunoController {
     private readonly alunoService;
     constructor(alunoService: AlunoService);
@@ -15,9 +16,9 @@ export declare class AlunoController {
             idEstrutura: bigint;
             codigo: string | null;
             nomeMatriz: string;
+            chTotalMinima: number;
             anoEntradaVigor: number | null;
             semestreConclusaoIdeal: number | null;
-            chTotalMinima: number;
             chOptativasMinima: number;
             idCurso: bigint | null;
             nomeCurso: string | null;
@@ -33,9 +34,9 @@ export declare class AlunoController {
             idEstrutura: bigint;
             codigo: string | null;
             nomeMatriz: string;
+            chTotalMinima: number;
             anoEntradaVigor: number | null;
             semestreConclusaoIdeal: number | null;
-            chTotalMinima: number;
             chOptativasMinima: number;
             idCurso: bigint | null;
             nomeCurso: string | null;
@@ -43,8 +44,8 @@ export declare class AlunoController {
         concluidos: ({
             componente: {
                 nome: string;
-                codigo: string;
                 idComponente: bigint;
+                codigo: string;
                 chTotal: number;
                 modalidade: string;
                 ativo: boolean;
@@ -59,9 +60,9 @@ export declare class AlunoController {
                 idEstrutura: bigint;
                 codigo: string | null;
                 nomeMatriz: string;
+                chTotalMinima: number;
                 anoEntradaVigor: number | null;
                 semestreConclusaoIdeal: number | null;
-                chTotalMinima: number;
                 chOptativasMinima: number;
                 idCurso: bigint | null;
                 nomeCurso: string | null;
@@ -90,4 +91,13 @@ export declare class AlunoController {
         email: string;
         idEstrutura: bigint;
     }>;
+    progressoEstrutura(matricula: string, idEstrutura: string): Promise<any>;
+    componentesLiberados(matricula: string, idEstrutura: string): Promise<any>;
+    equivalenciasAproveitadas(matricula: string, idEstrutura: string): Promise<any>;
+    compararEstruturas(matricula: string): Promise<any>;
+    progressoCurso(matricula: string): Promise<any>;
+    acompanharEstrutura(matricula: string, idEstrutura: string, dto: AcompanhamentoDto): Promise<any>;
+    registrarConclusao(matricula: string, dto: NovaConclusaoDto): Promise<any>;
+    removerConclusao(matricula: string, idComponente: string): Promise<any>;
+    estruturasAluno(matricula: string): Promise<any>;
 }

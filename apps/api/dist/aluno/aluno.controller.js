@@ -14,6 +14,7 @@ import { Controller, Get, Post, Put, Delete, Body, Param, HttpCode, HttpStatus, 
 import { AlunoService } from './aluno.service.js';
 import { CreateAlunoDto } from './dto/create-aluno.dto.js';
 import { UpdateAlunoDto } from './dto/update-aluno.dto.js';
+import { AcompanhamentoDto, NovaConclusaoDto } from './dto/acompanhamento.dto.js';
 let AlunoController = class AlunoController {
     alunoService;
     constructor(alunoService) {
@@ -33,6 +34,33 @@ let AlunoController = class AlunoController {
     }
     remove(matricula) {
         return this.alunoService.remove(matricula);
+    }
+    progressoEstrutura(matricula, idEstrutura) {
+        return this.alunoService.progressoEstrutura(matricula, BigInt(idEstrutura));
+    }
+    componentesLiberados(matricula, idEstrutura) {
+        return this.alunoService.componentesLiberados(matricula, BigInt(idEstrutura));
+    }
+    equivalenciasAproveitadas(matricula, idEstrutura) {
+        return this.alunoService.equivalenciasAproveitadas(matricula, BigInt(idEstrutura));
+    }
+    compararEstruturas(matricula) {
+        return this.alunoService.compararEstruturas(matricula);
+    }
+    progressoCurso(matricula) {
+        return this.alunoService.progressoCurso(matricula);
+    }
+    acompanharEstrutura(matricula, idEstrutura, dto) {
+        return this.alunoService.acompanharEstrutura(matricula, BigInt(idEstrutura), dto.acao);
+    }
+    registrarConclusao(matricula, dto) {
+        return this.alunoService.registrarConclusao(matricula, BigInt(dto.idComponente), dto.semestreConclusao);
+    }
+    removerConclusao(matricula, idComponente) {
+        return this.alunoService.removerConclusao(matricula, BigInt(idComponente));
+    }
+    estruturasAluno(matricula) {
+        return this.alunoService.estruturasAluno(matricula);
     }
 };
 __decorate([
@@ -72,6 +100,77 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], AlunoController.prototype, "remove", null);
+__decorate([
+    Get(':matricula/estruturas/:idEstrutura/progresso'),
+    __param(0, Param('matricula')),
+    __param(1, Param('idEstrutura')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String]),
+    __metadata("design:returntype", void 0)
+], AlunoController.prototype, "progressoEstrutura", null);
+__decorate([
+    Get(':matricula/estruturas/:idEstrutura/liberados'),
+    __param(0, Param('matricula')),
+    __param(1, Param('idEstrutura')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String]),
+    __metadata("design:returntype", void 0)
+], AlunoController.prototype, "componentesLiberados", null);
+__decorate([
+    Get(':matricula/estruturas/:idEstrutura/equivalencias'),
+    __param(0, Param('matricula')),
+    __param(1, Param('idEstrutura')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String]),
+    __metadata("design:returntype", void 0)
+], AlunoController.prototype, "equivalenciasAproveitadas", null);
+__decorate([
+    Get(':matricula/comparar'),
+    __param(0, Param('matricula')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], AlunoController.prototype, "compararEstruturas", null);
+__decorate([
+    Get(':matricula/progresso'),
+    __param(0, Param('matricula')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], AlunoController.prototype, "progressoCurso", null);
+__decorate([
+    Post(':matricula/estruturas/:idEstrutura/acompanhamento'),
+    __param(0, Param('matricula')),
+    __param(1, Param('idEstrutura')),
+    __param(2, Body()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String, AcompanhamentoDto]),
+    __metadata("design:returntype", void 0)
+], AlunoController.prototype, "acompanharEstrutura", null);
+__decorate([
+    Post(':matricula/conclusoes'),
+    HttpCode(HttpStatus.CREATED),
+    __param(0, Param('matricula')),
+    __param(1, Body()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, NovaConclusaoDto]),
+    __metadata("design:returntype", void 0)
+], AlunoController.prototype, "registrarConclusao", null);
+__decorate([
+    Delete(':matricula/conclusoes/:idComponente'),
+    __param(0, Param('matricula')),
+    __param(1, Param('idComponente')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String]),
+    __metadata("design:returntype", void 0)
+], AlunoController.prototype, "removerConclusao", null);
+__decorate([
+    Get(':matricula/estruturas'),
+    __param(0, Param('matricula')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], AlunoController.prototype, "estruturasAluno", null);
 AlunoController = __decorate([
     Controller('alunos'),
     __metadata("design:paramtypes", [AlunoService])

@@ -9,11 +9,12 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AlunoModule } from './aluno/aluno.module.js';
 import { HistoricoModule } from './historico/historico.module.js';
+import { EstruturasModule } from './estruturas/estruturas.module.js';
 let AppModule = class AppModule {
 };
 AppModule = __decorate([
     Module({
-        imports: [AlunoModule, HistoricoModule],
+        imports: [AlunoModule, HistoricoModule, EstruturasModule],
         controllers: [AppController],
         providers: [AppService],
     })

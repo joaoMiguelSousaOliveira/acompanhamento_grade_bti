@@ -14,9 +14,9 @@ export declare class AlunoService {
             idEstrutura: bigint;
             codigo: string | null;
             nomeMatriz: string;
+            chTotalMinima: number;
             anoEntradaVigor: number | null;
             semestreConclusaoIdeal: number | null;
-            chTotalMinima: number;
             chOptativasMinima: number;
             idCurso: bigint | null;
             nomeCurso: string | null;
@@ -32,9 +32,9 @@ export declare class AlunoService {
             idEstrutura: bigint;
             codigo: string | null;
             nomeMatriz: string;
+            chTotalMinima: number;
             anoEntradaVigor: number | null;
             semestreConclusaoIdeal: number | null;
-            chTotalMinima: number;
             chOptativasMinima: number;
             idCurso: bigint | null;
             nomeCurso: string | null;
@@ -42,8 +42,8 @@ export declare class AlunoService {
         concluidos: ({
             componente: {
                 nome: string;
-                codigo: string;
                 idComponente: bigint;
+                codigo: string;
                 chTotal: number;
                 modalidade: string;
                 ativo: boolean;
@@ -58,9 +58,9 @@ export declare class AlunoService {
                 idEstrutura: bigint;
                 codigo: string | null;
                 nomeMatriz: string;
+                chTotalMinima: number;
                 anoEntradaVigor: number | null;
                 semestreConclusaoIdeal: number | null;
-                chTotalMinima: number;
                 chOptativasMinima: number;
                 idCurso: bigint | null;
                 nomeCurso: string | null;
@@ -104,4 +104,13 @@ export declare class AlunoService {
         idComponente: bigint;
         semestreConclusao: string;
     }>): Promise<import("../generated/prisma/internal/prismaNamespace.js").BatchPayload>;
+    progressoEstrutura(matricula: string, idEstrutura: bigint): Promise<any>;
+    componentesLiberados(matricula: string, idEstrutura: bigint): Promise<any>;
+    equivalenciasAproveitadas(matricula: string, idEstrutura: bigint): Promise<any>;
+    compararEstruturas(matricula: string): Promise<any>;
+    progressoCurso(matricula: string): Promise<any>;
+    acompanharEstrutura(matricula: string, idEstrutura: bigint, acao: string): Promise<any>;
+    registrarConclusao(matricula: string, idComponente: bigint, semestreConclusao: string): Promise<any>;
+    removerConclusao(matricula: string, idComponente: bigint): Promise<any>;
+    estruturasAluno(matricula: string): Promise<any>;
 }
