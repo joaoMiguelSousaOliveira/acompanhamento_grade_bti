@@ -42,8 +42,11 @@ $$;
 -- F02 listar_grade_estrutura
 -- p_tipo: 'OBRIGATORIO', 'OPTATIVO' ou 'TODOS'
 -- ---------------------------------------------------------
+-- id_componente no retorno (o front usa para registrar conclusão);
+-- mudou o retorno, então a versão antiga precisa ser apagada antes
+DROP FUNCTION IF EXISTS f02_listar_grade_estrutura(BIGINT, TEXT);
 CREATE OR REPLACE FUNCTION f02_listar_grade_estrutura(p_id_estrutura BIGINT, p_tipo TEXT DEFAULT 'TODOS')
-RETURNS TABLE (codigo TEXT, nome TEXT, ch_total INT, tipo TEXT, modalidade TEXT,
+RETURNS TABLE (id_componente BIGINT, codigo TEXT, nome TEXT, ch_total INT, tipo TEXT, modalidade TEXT,
                semestre_oferta INT, pre_requisitos TEXT, equivalentes TEXT)
 LANGUAGE sql STABLE AS $$
     WITH pre_grupo AS (
@@ -70,8 +73,8 @@ LANGUAGE sql STABLE AS $$
                string_agg('(' || grupo || ')', ' OU ' ORDER BY grupo_alternativa) AS txt
         FROM eq_grupo GROUP BY id_componente
     )
-    SELECT c.codigo::TEXT, c.nome::TEXT, c.ch_total, ec.tipo_vinculo::TEXT, c.modalidade::TEXT,
-           ec.semestre_oferta,
+    SELECT c.id_componente, c.codigo::TEXT, c.nome::TEXT, c.ch_total, ec.tipo_vinculo::TEXT,
+           c.modalidade::TEXT, ec.semestre_oferta,
            pt.txt, et.txt
     FROM estrutura_componente ec
     JOIN componente c    ON c.id_componente  = ec.id_componente
@@ -110,11 +113,13 @@ $$;
 -- ---------------------------------------------------------
 -- F04 componentes_liberados
 -- ---------------------------------------------------------
+DROP FUNCTION IF EXISTS f04_componentes_liberados(CHAR, BIGINT);
 CREATE OR REPLACE FUNCTION f04_componentes_liberados(p_matricula CHAR(11), p_id_estrutura BIGINT)
-RETURNS TABLE (codigo TEXT, nome TEXT, ch_total INT, tipo TEXT, modalidade TEXT, semestre_oferta INT)
+RETURNS TABLE (id_componente BIGINT, codigo TEXT, nome TEXT, ch_total INT, tipo TEXT, modalidade TEXT, semestre_oferta INT)
 LANGUAGE sql STABLE AS $$
     WITH cumprido AS (SELECT id_componente FROM fn_cumpridos(p_matricula))
-    SELECT c.codigo::TEXT, c.nome::TEXT, c.ch_total, ec.tipo_vinculo::TEXT, c.modalidade::TEXT, ec.semestre_oferta
+    SELECT c.id_componente, c.codigo::TEXT, c.nome::TEXT, c.ch_total, ec.tipo_vinculo::TEXT,
+           c.modalidade::TEXT, ec.semestre_oferta
     FROM estrutura_componente ec
     JOIN componente c ON c.id_componente = ec.id_componente
     WHERE ec.id_estrutura = p_id_estrutura

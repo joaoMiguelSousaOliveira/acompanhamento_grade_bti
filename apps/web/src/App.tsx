@@ -5,6 +5,7 @@ import type { Estrutura } from './api/types.ts'
 import type { AlunoAtual } from './aluno.ts'
 import Comparar from './pages/Comparar.tsx'
 import Grade from './pages/Grade.tsx'
+import Historico from './pages/Historico.tsx'
 import Liberados from './pages/Liberados.tsx'
 import Progresso from './pages/Progresso.tsx'
 
@@ -21,12 +22,19 @@ export default function App() {
   const aluno: AlunoAtual | null =
     /^[0-9]{11}$/.test(matricula) && idEstrutura !== '' ? { matricula, idEstrutura } : null
 
-  const aviso = <p>Informe a matrícula (11 dígitos) e a estrutura no topo da página.</p>
+  const aviso = <p>Envie seu histórico em <NavLink to="/historico">Enviar histórico</NavLink>, ou informe a matrícula e a estrutura no topo.</p>
+
+  // depois do upload, já preenche a barra do topo com o aluno e a estrutura recomendada
+  function importado(mat: string, id: number) {
+    setMatricula(mat)
+    setIdEstrutura(id)
+  }
 
   return (
     <div className="layout">
       <nav className="menu">
         <h1>Grade BTI</h1>
+        <NavLink to="/historico">Enviar histórico</NavLink>
         <NavLink to="/grade">Grade</NavLink>
         <NavLink to="/progresso">Progresso</NavLink>
         <NavLink to="/liberados">O que posso cursar</NavLink>
@@ -45,7 +53,8 @@ export default function App() {
         </div>
 
         <Routes>
-          <Route path="/" element={<Navigate to="/grade" />} />
+          <Route path="/" element={<Navigate to="/historico" />} />
+          <Route path="/historico" element={<Historico onImportado={importado} />} />
           <Route path="/grade" element={<Grade />} />
           <Route path="/progresso" element={aluno ? <Progresso aluno={aluno} /> : aviso} />
           <Route path="/liberados" element={aluno ? <Liberados aluno={aluno} /> : aviso} />

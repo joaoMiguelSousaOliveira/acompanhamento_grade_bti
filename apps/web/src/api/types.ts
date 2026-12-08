@@ -100,3 +100,21 @@ export interface NovaConclusao {
 export interface Mensagem {
   mensagem: string
 }
+
+// F08 importar_historico (POST /historico/upload)
+export interface EstruturaRecomendada {
+  idEstrutura: string
+  codigo: string
+  nomeMatriz: string
+  chTotalMinima: number
+  chConcluida: number
+  pctConcluido: number
+}
+
+export interface ResultadoImportacao {
+  aluno: { matricula: string; nome: string; email: string }
+  recomendacaoPrincipal: EstruturaRecomendada
+  alternativas: EstruturaRecomendada[]
+  componentesNaoEncontrados: string[]
+  componentesIgnorados: { codigo: string; motivo: string }[]
+}

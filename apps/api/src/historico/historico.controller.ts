@@ -1,4 +1,4 @@
-import { Controller, Post, UploadedFile, UseInterceptors, HttpCode, HttpStatus } from '@nestjs/common';
+import { BadRequestException, Controller, HttpException, Post, UploadedFile, UseInterceptors, HttpCode, HttpStatus } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiTags, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { HistoricoService } from './services/historico.service.js';
@@ -19,13 +19,19 @@ export class HistoricoController {
   @ApiResponse({ status: 400, description: 'Arquivo inválido ou erro no processamento' })
   async uploadHistorico(@UploadedFile() file: any): Promise<RecomendacaoResponseDto> {
     if (!file) {
-      throw new Error('Nenhum arquivo enviado');
+      throw new BadRequestException('Nenhum arquivo enviado');
     }
 
     if (file.mimetype !== 'application/pdf') {
-      throw new Error('Apenas arquivos PDF são aceitos');
+      throw new BadRequestException('Apenas arquivos PDF são aceitos');
     }
 
-    return this.historicoService.processarHistorico(file.buffer);
+    try {
+      return await this.historicoService.processarHistorico(file.buffer);
+    } catch (erro) {
+      // devolve o motivo ao site (antes virava "Internal server error")
+      if (erro instanceof HttpException) throw erro;
+      throw new BadRequestException((erro as Error).message);
+    }
   }
 }

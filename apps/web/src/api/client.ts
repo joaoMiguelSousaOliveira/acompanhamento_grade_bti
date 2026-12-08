@@ -3,7 +3,7 @@
 import type {
   AcaoAcompanhamento, ComparacaoEstrutura, ComponenteGrade, ComponenteLiberado,
   EquivalenciaAproveitada, Estrutura, HistoricoEstrutura, Mensagem, NovaConclusao,
-  ProgressoCurso, ProgressoEstrutura, TipoVinculo,
+  ResultadoImportacao, ProgressoCurso, ProgressoEstrutura, TipoVinculo,
 } from './types.ts'
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
@@ -65,3 +65,15 @@ export const removerConclusao = (matricula: string, idComponente: number) =>
 // F14
 export const historicoEstruturas = (matricula: string) =>
   request<HistoricoEstrutura[]>(`/alunos/${matricula}/estruturas`)
+
+// F08: envia o PDF do histórico do SIGAA (multipart, campo "file")
+export async function importarHistorico(arquivo: File): Promise<ResultadoImportacao> {
+  const dados = new FormData()
+  dados.append('file', arquivo)
+  const resposta = await fetch(`${BASE_URL}/historico/upload`, { method: 'POST', body: dados })
+  if (!resposta.ok) {
+    const erro = await resposta.json().catch(() => null)
+    throw new Error(erro?.message ?? `Erro ${resposta.status}`)
+  }
+  return resposta.json() as Promise<ResultadoImportacao>
+}

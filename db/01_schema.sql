@@ -54,7 +54,7 @@ CREATE TABLE equivalencia(
 CREATE TABLE estrutura_componente (
     id_estrutura       BIGINT REFERENCES estrutura_curricular(id_estrutura),
     id_componente      BIGINT REFERENCES componente(id_componente),
-    semestre_oferta    INT NOT NULL CHECK (semestre_oferta BETWEEN 0 AND 10),
+    semestre_oferta    INT NOT NULL CHECK (semestre_oferta >= 0),
     tipo_vinculo       VARCHAR(11) NOT NULL CHECK (tipo_vinculo IN ('OBRIGATORIO','OPTATIVO')),
     PRIMARY KEY (id_estrutura, id_componente)
 );
@@ -63,7 +63,12 @@ CREATE TABLE acompanha (
     matricula           CHAR(11) REFERENCES aluno(matricula),
     id_estrutura        BIGINT REFERENCES estrutura_curricular(id_estrutura),
     data_inicio         DATE NOT NULL DEFAULT CURRENT_DATE,
-    data_fim            DATE,
+    data_fim            DATE CHECK (data_fim IS NULL OR data_fim >= data_inicio),
     PRIMARY KEY (matricula, id_estrutura, data_inicio)
 );
 
+-- Índices (além dos criados pelas chaves primárias)
+CREATE INDEX idx_componente_codigo        ON componente (codigo);            -- importação do histórico e carga: código -> id
+CREATE INDEX idx_equivalencia_equivalente ON equivalencia (id_equivalente);  -- F03 a F06
+CREATE INDEX idx_estrutura_curso          ON estrutura_curricular (id_curso); -- F01
+CREATE UNIQUE INDEX uq_acompanha_ativa    ON acompanha (matricula) WHERE data_fim IS NULL; -- R10: uma estrutura ativa

@@ -14,6 +14,8 @@ if (!process.env.DATABASE_URL) {
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  // libera o front (Vite, porta 5173) para chamar a API
+  app.enableCors({ origin: process.env.FRONT_URL ?? 'http://localhost:5173' });
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();
