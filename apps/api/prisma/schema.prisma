@@ -23,7 +23,9 @@ model EstruturaCurricular {
   idCurso                BigInt? @map("id_curso")
   nomeCurso              String? @map("nome_curso") @db.VarChar(255)
 
-  alunos Aluno[]
+  alunos                 Aluno[]
+  estruturaComponentes   EstruturaComponente[]
+  acompanhamentos        Acompanha[]
 
   @@map("estrutura_curricular")
 }
@@ -41,16 +43,6 @@ model Aluno {
   @@map("aluno")
 }
 
-model Enfase {
-  idEnfase Int    @id @default(autoincrement()) @map("id_enfase")
-  nome     String @unique @db.VarChar(120)
-
-  componentes     Compoe[]
-  acompanhamentos Acompanha[]
-
-  @@map("enfase")
-}
-
 model Componente {
   idComponente BigInt  @id @map("id_componente")
   codigo       String  @db.VarChar(10)
@@ -59,26 +51,14 @@ model Componente {
   modalidade   String  @db.VarChar(10)
   ativo        Boolean @default(true)
 
-  enfases       Compoe[]
-  concluidos    Concluiu[]
-  preRequisitos PreRequisito[] @relation("ComponentePreRequisito")
-  exigidoPor    PreRequisito[] @relation("ComponenteExigido")
-  equivalencias Equivalencia[] @relation("ComponenteEquivalencia")
-  equivalenteDe Equivalencia[] @relation("ComponenteEquivalente")
+  concluidos           Concluiu[]
+  preRequisitos        PreRequisito[]        @relation("ComponentePreRequisito")
+  exigidoPor           PreRequisito[]        @relation("ComponenteExigido")
+  equivalencias        Equivalencia[]        @relation("ComponenteEquivalencia")
+  equivalenteDe        Equivalencia[]        @relation("ComponenteEquivalente")
+  estruturaComponentes EstruturaComponente[]
 
   @@map("componente")
-}
-
-model Compoe {
-  idEnfase     Int    @map("id_enfase")
-  idComponente BigInt @map("id_componente")
-  tipo         String @db.VarChar(11)
-
-  enfase     Enfase     @relation(fields: [idEnfase], references: [idEnfase])
-  componente Componente @relation(fields: [idComponente], references: [idComponente])
-
-  @@id([idEnfase, idComponente])
-  @@map("compoe")
 }
 
 model Concluiu {
@@ -94,14 +74,15 @@ model Concluiu {
 }
 
 model Acompanha {
-  matricula  String   @db.Char(11)
-  idEnfase   Int      @map("id_enfase")
-  dataInicio DateTime @default(dbgenerated("CURRENT_DATE")) @map("data_inicio") @db.Date
+  matricula   String   @db.Char(11)
+  idEstrutura BigInt   @map("id_estrutura")
+  dataInicio  DateTime @default(dbgenerated("CURRENT_DATE")) @map("data_inicio") @db.Date
+  dataFim     DateTime? @map("data_fim") @db.Date
 
-  aluno  Aluno  @relation(fields: [matricula], references: [matricula])
-  enfase Enfase @relation(fields: [idEnfase], references: [idEnfase])
+  aluno      Aluno                 @relation(fields: [matricula], references: [matricula])
+  estrutura  EstruturaCurricular   @relation(fields: [idEstrutura], references: [idEstrutura])
 
-  @@id([matricula, idEnfase])
+  @@id([matricula, idEstrutura, dataInicio])
   @@map("acompanha")
 }
 
@@ -127,4 +108,17 @@ model Equivalencia {
 
   @@id([idComponente, idEquivalente, grupoAlternativa])
   @@map("equivalencia")
+}
+
+model EstruturaComponente {
+  idEstrutura    BigInt @map("id_estrutura")
+  idComponente   BigInt @map("id_componente")
+  semestreOferta Int    @map("semestre_oferta")
+  tipoVinculo    String @map("tipo_vinculo") @db.VarChar(11)
+
+  estrutura  EstruturaCurricular @relation(fields: [idEstrutura], references: [idEstrutura])
+  componente Componente          @relation(fields: [idComponente], references: [idComponente])
+
+  @@id([idEstrutura, idComponente])
+  @@map("estrutura_componente")
 }

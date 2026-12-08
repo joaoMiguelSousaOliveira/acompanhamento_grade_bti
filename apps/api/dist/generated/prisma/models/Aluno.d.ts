@@ -111,8 +111,6 @@ export type AlunoWhereInput = {
     estrutura?: Prisma.XOR<Prisma.EstruturaCurricularScalarRelationFilter, Prisma.EstruturaCurricularWhereInput>;
     concluidos?: Prisma.ConcluiuListRelationFilter;
     acompanhamentos?: Prisma.AcompanhaListRelationFilter;
-    credencial?: Prisma.XOR<Prisma.CredencialNullableScalarRelationFilter, Prisma.CredencialWhereInput> | null;
-    sessoes?: Prisma.SessaoRefreshListRelationFilter;
 };
 export type AlunoOrderByWithRelationInput = {
     matricula?: Prisma.SortOrder;
@@ -122,8 +120,6 @@ export type AlunoOrderByWithRelationInput = {
     estrutura?: Prisma.EstruturaCurricularOrderByWithRelationInput;
     concluidos?: Prisma.ConcluiuOrderByRelationAggregateInput;
     acompanhamentos?: Prisma.AcompanhaOrderByRelationAggregateInput;
-    credencial?: Prisma.CredencialOrderByWithRelationInput;
-    sessoes?: Prisma.SessaoRefreshOrderByRelationAggregateInput;
 };
 export type AlunoWhereUniqueInput = Prisma.AtLeast<{
     matricula?: string;
@@ -136,8 +132,6 @@ export type AlunoWhereUniqueInput = Prisma.AtLeast<{
     estrutura?: Prisma.XOR<Prisma.EstruturaCurricularScalarRelationFilter, Prisma.EstruturaCurricularWhereInput>;
     concluidos?: Prisma.ConcluiuListRelationFilter;
     acompanhamentos?: Prisma.AcompanhaListRelationFilter;
-    credencial?: Prisma.XOR<Prisma.CredencialNullableScalarRelationFilter, Prisma.CredencialWhereInput> | null;
-    sessoes?: Prisma.SessaoRefreshListRelationFilter;
 }, "matricula" | "email">;
 export type AlunoOrderByWithAggregationInput = {
     matricula?: Prisma.SortOrder;
@@ -166,8 +160,6 @@ export type AlunoCreateInput = {
     estrutura: Prisma.EstruturaCurricularCreateNestedOneWithoutAlunosInput;
     concluidos?: Prisma.ConcluiuCreateNestedManyWithoutAlunoInput;
     acompanhamentos?: Prisma.AcompanhaCreateNestedManyWithoutAlunoInput;
-    credencial?: Prisma.CredencialCreateNestedOneWithoutAlunoInput;
-    sessoes?: Prisma.SessaoRefreshCreateNestedManyWithoutAlunoInput;
 };
 export type AlunoUncheckedCreateInput = {
     matricula: string;
@@ -176,8 +168,6 @@ export type AlunoUncheckedCreateInput = {
     idEstrutura: bigint | number;
     concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutAlunoInput;
     acompanhamentos?: Prisma.AcompanhaUncheckedCreateNestedManyWithoutAlunoInput;
-    credencial?: Prisma.CredencialUncheckedCreateNestedOneWithoutAlunoInput;
-    sessoes?: Prisma.SessaoRefreshUncheckedCreateNestedManyWithoutAlunoInput;
 };
 export type AlunoUpdateInput = {
     matricula?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -186,8 +176,6 @@ export type AlunoUpdateInput = {
     estrutura?: Prisma.EstruturaCurricularUpdateOneRequiredWithoutAlunosNestedInput;
     concluidos?: Prisma.ConcluiuUpdateManyWithoutAlunoNestedInput;
     acompanhamentos?: Prisma.AcompanhaUpdateManyWithoutAlunoNestedInput;
-    credencial?: Prisma.CredencialUpdateOneWithoutAlunoNestedInput;
-    sessoes?: Prisma.SessaoRefreshUpdateManyWithoutAlunoNestedInput;
 };
 export type AlunoUncheckedUpdateInput = {
     matricula?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -196,8 +184,6 @@ export type AlunoUncheckedUpdateInput = {
     idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
     concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutAlunoNestedInput;
     acompanhamentos?: Prisma.AcompanhaUncheckedUpdateManyWithoutAlunoNestedInput;
-    credencial?: Prisma.CredencialUncheckedUpdateOneWithoutAlunoNestedInput;
-    sessoes?: Prisma.SessaoRefreshUncheckedUpdateManyWithoutAlunoNestedInput;
 };
 export type AlunoCreateManyInput = {
     matricula: string;
@@ -290,30 +276,6 @@ export type AlunoUncheckedUpdateManyWithoutEstruturaNestedInput = {
     updateMany?: Prisma.AlunoUpdateManyWithWhereWithoutEstruturaInput | Prisma.AlunoUpdateManyWithWhereWithoutEstruturaInput[];
     deleteMany?: Prisma.AlunoScalarWhereInput | Prisma.AlunoScalarWhereInput[];
 };
-export type AlunoCreateNestedOneWithoutCredencialInput = {
-    create?: Prisma.XOR<Prisma.AlunoCreateWithoutCredencialInput, Prisma.AlunoUncheckedCreateWithoutCredencialInput>;
-    connectOrCreate?: Prisma.AlunoCreateOrConnectWithoutCredencialInput;
-    connect?: Prisma.AlunoWhereUniqueInput;
-};
-export type AlunoUpdateOneRequiredWithoutCredencialNestedInput = {
-    create?: Prisma.XOR<Prisma.AlunoCreateWithoutCredencialInput, Prisma.AlunoUncheckedCreateWithoutCredencialInput>;
-    connectOrCreate?: Prisma.AlunoCreateOrConnectWithoutCredencialInput;
-    upsert?: Prisma.AlunoUpsertWithoutCredencialInput;
-    connect?: Prisma.AlunoWhereUniqueInput;
-    update?: Prisma.XOR<Prisma.XOR<Prisma.AlunoUpdateToOneWithWhereWithoutCredencialInput, Prisma.AlunoUpdateWithoutCredencialInput>, Prisma.AlunoUncheckedUpdateWithoutCredencialInput>;
-};
-export type AlunoCreateNestedOneWithoutSessoesInput = {
-    create?: Prisma.XOR<Prisma.AlunoCreateWithoutSessoesInput, Prisma.AlunoUncheckedCreateWithoutSessoesInput>;
-    connectOrCreate?: Prisma.AlunoCreateOrConnectWithoutSessoesInput;
-    connect?: Prisma.AlunoWhereUniqueInput;
-};
-export type AlunoUpdateOneRequiredWithoutSessoesNestedInput = {
-    create?: Prisma.XOR<Prisma.AlunoCreateWithoutSessoesInput, Prisma.AlunoUncheckedCreateWithoutSessoesInput>;
-    connectOrCreate?: Prisma.AlunoCreateOrConnectWithoutSessoesInput;
-    upsert?: Prisma.AlunoUpsertWithoutSessoesInput;
-    connect?: Prisma.AlunoWhereUniqueInput;
-    update?: Prisma.XOR<Prisma.XOR<Prisma.AlunoUpdateToOneWithWhereWithoutSessoesInput, Prisma.AlunoUpdateWithoutSessoesInput>, Prisma.AlunoUncheckedUpdateWithoutSessoesInput>;
-};
 export type AlunoCreateNestedOneWithoutConcluidosInput = {
     create?: Prisma.XOR<Prisma.AlunoCreateWithoutConcluidosInput, Prisma.AlunoUncheckedCreateWithoutConcluidosInput>;
     connectOrCreate?: Prisma.AlunoCreateOrConnectWithoutConcluidosInput;
@@ -344,8 +306,6 @@ export type AlunoCreateWithoutEstruturaInput = {
     email: string;
     concluidos?: Prisma.ConcluiuCreateNestedManyWithoutAlunoInput;
     acompanhamentos?: Prisma.AcompanhaCreateNestedManyWithoutAlunoInput;
-    credencial?: Prisma.CredencialCreateNestedOneWithoutAlunoInput;
-    sessoes?: Prisma.SessaoRefreshCreateNestedManyWithoutAlunoInput;
 };
 export type AlunoUncheckedCreateWithoutEstruturaInput = {
     matricula: string;
@@ -353,8 +313,6 @@ export type AlunoUncheckedCreateWithoutEstruturaInput = {
     email: string;
     concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutAlunoInput;
     acompanhamentos?: Prisma.AcompanhaUncheckedCreateNestedManyWithoutAlunoInput;
-    credencial?: Prisma.CredencialUncheckedCreateNestedOneWithoutAlunoInput;
-    sessoes?: Prisma.SessaoRefreshUncheckedCreateNestedManyWithoutAlunoInput;
 };
 export type AlunoCreateOrConnectWithoutEstruturaInput = {
     where: Prisma.AlunoWhereUniqueInput;
@@ -386,112 +344,12 @@ export type AlunoScalarWhereInput = {
     email?: Prisma.StringFilter<"Aluno"> | string;
     idEstrutura?: Prisma.BigIntFilter<"Aluno"> | bigint | number;
 };
-export type AlunoCreateWithoutCredencialInput = {
-    matricula: string;
-    nome: string;
-    email: string;
-    estrutura: Prisma.EstruturaCurricularCreateNestedOneWithoutAlunosInput;
-    concluidos?: Prisma.ConcluiuCreateNestedManyWithoutAlunoInput;
-    acompanhamentos?: Prisma.AcompanhaCreateNestedManyWithoutAlunoInput;
-    sessoes?: Prisma.SessaoRefreshCreateNestedManyWithoutAlunoInput;
-};
-export type AlunoUncheckedCreateWithoutCredencialInput = {
-    matricula: string;
-    nome: string;
-    email: string;
-    idEstrutura: bigint | number;
-    concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutAlunoInput;
-    acompanhamentos?: Prisma.AcompanhaUncheckedCreateNestedManyWithoutAlunoInput;
-    sessoes?: Prisma.SessaoRefreshUncheckedCreateNestedManyWithoutAlunoInput;
-};
-export type AlunoCreateOrConnectWithoutCredencialInput = {
-    where: Prisma.AlunoWhereUniqueInput;
-    create: Prisma.XOR<Prisma.AlunoCreateWithoutCredencialInput, Prisma.AlunoUncheckedCreateWithoutCredencialInput>;
-};
-export type AlunoUpsertWithoutCredencialInput = {
-    update: Prisma.XOR<Prisma.AlunoUpdateWithoutCredencialInput, Prisma.AlunoUncheckedUpdateWithoutCredencialInput>;
-    create: Prisma.XOR<Prisma.AlunoCreateWithoutCredencialInput, Prisma.AlunoUncheckedCreateWithoutCredencialInput>;
-    where?: Prisma.AlunoWhereInput;
-};
-export type AlunoUpdateToOneWithWhereWithoutCredencialInput = {
-    where?: Prisma.AlunoWhereInput;
-    data: Prisma.XOR<Prisma.AlunoUpdateWithoutCredencialInput, Prisma.AlunoUncheckedUpdateWithoutCredencialInput>;
-};
-export type AlunoUpdateWithoutCredencialInput = {
-    matricula?: Prisma.StringFieldUpdateOperationsInput | string;
-    nome?: Prisma.StringFieldUpdateOperationsInput | string;
-    email?: Prisma.StringFieldUpdateOperationsInput | string;
-    estrutura?: Prisma.EstruturaCurricularUpdateOneRequiredWithoutAlunosNestedInput;
-    concluidos?: Prisma.ConcluiuUpdateManyWithoutAlunoNestedInput;
-    acompanhamentos?: Prisma.AcompanhaUpdateManyWithoutAlunoNestedInput;
-    sessoes?: Prisma.SessaoRefreshUpdateManyWithoutAlunoNestedInput;
-};
-export type AlunoUncheckedUpdateWithoutCredencialInput = {
-    matricula?: Prisma.StringFieldUpdateOperationsInput | string;
-    nome?: Prisma.StringFieldUpdateOperationsInput | string;
-    email?: Prisma.StringFieldUpdateOperationsInput | string;
-    idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
-    concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutAlunoNestedInput;
-    acompanhamentos?: Prisma.AcompanhaUncheckedUpdateManyWithoutAlunoNestedInput;
-    sessoes?: Prisma.SessaoRefreshUncheckedUpdateManyWithoutAlunoNestedInput;
-};
-export type AlunoCreateWithoutSessoesInput = {
-    matricula: string;
-    nome: string;
-    email: string;
-    estrutura: Prisma.EstruturaCurricularCreateNestedOneWithoutAlunosInput;
-    concluidos?: Prisma.ConcluiuCreateNestedManyWithoutAlunoInput;
-    acompanhamentos?: Prisma.AcompanhaCreateNestedManyWithoutAlunoInput;
-    credencial?: Prisma.CredencialCreateNestedOneWithoutAlunoInput;
-};
-export type AlunoUncheckedCreateWithoutSessoesInput = {
-    matricula: string;
-    nome: string;
-    email: string;
-    idEstrutura: bigint | number;
-    concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutAlunoInput;
-    acompanhamentos?: Prisma.AcompanhaUncheckedCreateNestedManyWithoutAlunoInput;
-    credencial?: Prisma.CredencialUncheckedCreateNestedOneWithoutAlunoInput;
-};
-export type AlunoCreateOrConnectWithoutSessoesInput = {
-    where: Prisma.AlunoWhereUniqueInput;
-    create: Prisma.XOR<Prisma.AlunoCreateWithoutSessoesInput, Prisma.AlunoUncheckedCreateWithoutSessoesInput>;
-};
-export type AlunoUpsertWithoutSessoesInput = {
-    update: Prisma.XOR<Prisma.AlunoUpdateWithoutSessoesInput, Prisma.AlunoUncheckedUpdateWithoutSessoesInput>;
-    create: Prisma.XOR<Prisma.AlunoCreateWithoutSessoesInput, Prisma.AlunoUncheckedCreateWithoutSessoesInput>;
-    where?: Prisma.AlunoWhereInput;
-};
-export type AlunoUpdateToOneWithWhereWithoutSessoesInput = {
-    where?: Prisma.AlunoWhereInput;
-    data: Prisma.XOR<Prisma.AlunoUpdateWithoutSessoesInput, Prisma.AlunoUncheckedUpdateWithoutSessoesInput>;
-};
-export type AlunoUpdateWithoutSessoesInput = {
-    matricula?: Prisma.StringFieldUpdateOperationsInput | string;
-    nome?: Prisma.StringFieldUpdateOperationsInput | string;
-    email?: Prisma.StringFieldUpdateOperationsInput | string;
-    estrutura?: Prisma.EstruturaCurricularUpdateOneRequiredWithoutAlunosNestedInput;
-    concluidos?: Prisma.ConcluiuUpdateManyWithoutAlunoNestedInput;
-    acompanhamentos?: Prisma.AcompanhaUpdateManyWithoutAlunoNestedInput;
-    credencial?: Prisma.CredencialUpdateOneWithoutAlunoNestedInput;
-};
-export type AlunoUncheckedUpdateWithoutSessoesInput = {
-    matricula?: Prisma.StringFieldUpdateOperationsInput | string;
-    nome?: Prisma.StringFieldUpdateOperationsInput | string;
-    email?: Prisma.StringFieldUpdateOperationsInput | string;
-    idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
-    concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutAlunoNestedInput;
-    acompanhamentos?: Prisma.AcompanhaUncheckedUpdateManyWithoutAlunoNestedInput;
-    credencial?: Prisma.CredencialUncheckedUpdateOneWithoutAlunoNestedInput;
-};
 export type AlunoCreateWithoutConcluidosInput = {
     matricula: string;
     nome: string;
     email: string;
     estrutura: Prisma.EstruturaCurricularCreateNestedOneWithoutAlunosInput;
     acompanhamentos?: Prisma.AcompanhaCreateNestedManyWithoutAlunoInput;
-    credencial?: Prisma.CredencialCreateNestedOneWithoutAlunoInput;
-    sessoes?: Prisma.SessaoRefreshCreateNestedManyWithoutAlunoInput;
 };
 export type AlunoUncheckedCreateWithoutConcluidosInput = {
     matricula: string;
@@ -499,8 +357,6 @@ export type AlunoUncheckedCreateWithoutConcluidosInput = {
     email: string;
     idEstrutura: bigint | number;
     acompanhamentos?: Prisma.AcompanhaUncheckedCreateNestedManyWithoutAlunoInput;
-    credencial?: Prisma.CredencialUncheckedCreateNestedOneWithoutAlunoInput;
-    sessoes?: Prisma.SessaoRefreshUncheckedCreateNestedManyWithoutAlunoInput;
 };
 export type AlunoCreateOrConnectWithoutConcluidosInput = {
     where: Prisma.AlunoWhereUniqueInput;
@@ -521,8 +377,6 @@ export type AlunoUpdateWithoutConcluidosInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     estrutura?: Prisma.EstruturaCurricularUpdateOneRequiredWithoutAlunosNestedInput;
     acompanhamentos?: Prisma.AcompanhaUpdateManyWithoutAlunoNestedInput;
-    credencial?: Prisma.CredencialUpdateOneWithoutAlunoNestedInput;
-    sessoes?: Prisma.SessaoRefreshUpdateManyWithoutAlunoNestedInput;
 };
 export type AlunoUncheckedUpdateWithoutConcluidosInput = {
     matricula?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -530,8 +384,6 @@ export type AlunoUncheckedUpdateWithoutConcluidosInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
     acompanhamentos?: Prisma.AcompanhaUncheckedUpdateManyWithoutAlunoNestedInput;
-    credencial?: Prisma.CredencialUncheckedUpdateOneWithoutAlunoNestedInput;
-    sessoes?: Prisma.SessaoRefreshUncheckedUpdateManyWithoutAlunoNestedInput;
 };
 export type AlunoCreateWithoutAcompanhamentosInput = {
     matricula: string;
@@ -539,8 +391,6 @@ export type AlunoCreateWithoutAcompanhamentosInput = {
     email: string;
     estrutura: Prisma.EstruturaCurricularCreateNestedOneWithoutAlunosInput;
     concluidos?: Prisma.ConcluiuCreateNestedManyWithoutAlunoInput;
-    credencial?: Prisma.CredencialCreateNestedOneWithoutAlunoInput;
-    sessoes?: Prisma.SessaoRefreshCreateNestedManyWithoutAlunoInput;
 };
 export type AlunoUncheckedCreateWithoutAcompanhamentosInput = {
     matricula: string;
@@ -548,8 +398,6 @@ export type AlunoUncheckedCreateWithoutAcompanhamentosInput = {
     email: string;
     idEstrutura: bigint | number;
     concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutAlunoInput;
-    credencial?: Prisma.CredencialUncheckedCreateNestedOneWithoutAlunoInput;
-    sessoes?: Prisma.SessaoRefreshUncheckedCreateNestedManyWithoutAlunoInput;
 };
 export type AlunoCreateOrConnectWithoutAcompanhamentosInput = {
     where: Prisma.AlunoWhereUniqueInput;
@@ -570,8 +418,6 @@ export type AlunoUpdateWithoutAcompanhamentosInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     estrutura?: Prisma.EstruturaCurricularUpdateOneRequiredWithoutAlunosNestedInput;
     concluidos?: Prisma.ConcluiuUpdateManyWithoutAlunoNestedInput;
-    credencial?: Prisma.CredencialUpdateOneWithoutAlunoNestedInput;
-    sessoes?: Prisma.SessaoRefreshUpdateManyWithoutAlunoNestedInput;
 };
 export type AlunoUncheckedUpdateWithoutAcompanhamentosInput = {
     matricula?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -579,8 +425,6 @@ export type AlunoUncheckedUpdateWithoutAcompanhamentosInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     idEstrutura?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number;
     concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutAlunoNestedInput;
-    credencial?: Prisma.CredencialUncheckedUpdateOneWithoutAlunoNestedInput;
-    sessoes?: Prisma.SessaoRefreshUncheckedUpdateManyWithoutAlunoNestedInput;
 };
 export type AlunoCreateManyEstruturaInput = {
     matricula: string;
@@ -593,8 +437,6 @@ export type AlunoUpdateWithoutEstruturaInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     concluidos?: Prisma.ConcluiuUpdateManyWithoutAlunoNestedInput;
     acompanhamentos?: Prisma.AcompanhaUpdateManyWithoutAlunoNestedInput;
-    credencial?: Prisma.CredencialUpdateOneWithoutAlunoNestedInput;
-    sessoes?: Prisma.SessaoRefreshUpdateManyWithoutAlunoNestedInput;
 };
 export type AlunoUncheckedUpdateWithoutEstruturaInput = {
     matricula?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -602,8 +444,6 @@ export type AlunoUncheckedUpdateWithoutEstruturaInput = {
     email?: Prisma.StringFieldUpdateOperationsInput | string;
     concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutAlunoNestedInput;
     acompanhamentos?: Prisma.AcompanhaUncheckedUpdateManyWithoutAlunoNestedInput;
-    credencial?: Prisma.CredencialUncheckedUpdateOneWithoutAlunoNestedInput;
-    sessoes?: Prisma.SessaoRefreshUncheckedUpdateManyWithoutAlunoNestedInput;
 };
 export type AlunoUncheckedUpdateManyWithoutEstruturaInput = {
     matricula?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -613,12 +453,10 @@ export type AlunoUncheckedUpdateManyWithoutEstruturaInput = {
 export type AlunoCountOutputType = {
     concluidos: number;
     acompanhamentos: number;
-    sessoes: number;
 };
 export type AlunoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     concluidos?: boolean | AlunoCountOutputTypeCountConcluidosArgs;
     acompanhamentos?: boolean | AlunoCountOutputTypeCountAcompanhamentosArgs;
-    sessoes?: boolean | AlunoCountOutputTypeCountSessoesArgs;
 };
 export type AlunoCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.AlunoCountOutputTypeSelect<ExtArgs> | null;
@@ -629,9 +467,6 @@ export type AlunoCountOutputTypeCountConcluidosArgs<ExtArgs extends runtime.Type
 export type AlunoCountOutputTypeCountAcompanhamentosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     where?: Prisma.AcompanhaWhereInput;
 };
-export type AlunoCountOutputTypeCountSessoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    where?: Prisma.SessaoRefreshWhereInput;
-};
 export type AlunoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
     matricula?: boolean;
     nome?: boolean;
@@ -640,8 +475,6 @@ export type AlunoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     estrutura?: boolean | Prisma.EstruturaCurricularDefaultArgs<ExtArgs>;
     concluidos?: boolean | Prisma.Aluno$concluidosArgs<ExtArgs>;
     acompanhamentos?: boolean | Prisma.Aluno$acompanhamentosArgs<ExtArgs>;
-    credencial?: boolean | Prisma.Aluno$credencialArgs<ExtArgs>;
-    sessoes?: boolean | Prisma.Aluno$sessoesArgs<ExtArgs>;
     _count?: boolean | Prisma.AlunoCountOutputTypeDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["aluno"]>;
 export type AlunoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -669,8 +502,6 @@ export type AlunoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     estrutura?: boolean | Prisma.EstruturaCurricularDefaultArgs<ExtArgs>;
     concluidos?: boolean | Prisma.Aluno$concluidosArgs<ExtArgs>;
     acompanhamentos?: boolean | Prisma.Aluno$acompanhamentosArgs<ExtArgs>;
-    credencial?: boolean | Prisma.Aluno$credencialArgs<ExtArgs>;
-    sessoes?: boolean | Prisma.Aluno$sessoesArgs<ExtArgs>;
     _count?: boolean | Prisma.AlunoCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type AlunoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -685,8 +516,6 @@ export type $AlunoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
         estrutura: Prisma.$EstruturaCurricularPayload<ExtArgs>;
         concluidos: Prisma.$ConcluiuPayload<ExtArgs>[];
         acompanhamentos: Prisma.$AcompanhaPayload<ExtArgs>[];
-        credencial: Prisma.$CredencialPayload<ExtArgs> | null;
-        sessoes: Prisma.$SessaoRefreshPayload<ExtArgs>[];
     };
     scalars: runtime.Types.Extensions.GetPayloadResult<{
         matricula: string;
@@ -748,8 +577,6 @@ export interface Prisma__AlunoClient<T, Null = never, ExtArgs extends runtime.Ty
     estrutura<T extends Prisma.EstruturaCurricularDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EstruturaCurricularDefaultArgs<ExtArgs>>): Prisma.Prisma__EstruturaCurricularClient<runtime.Types.Result.GetResult<Prisma.$EstruturaCurricularPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>;
     concluidos<T extends Prisma.Aluno$concluidosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Aluno$concluidosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConcluiuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     acompanhamentos<T extends Prisma.Aluno$acompanhamentosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Aluno$acompanhamentosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcompanhaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
-    credencial<T extends Prisma.Aluno$credencialArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Aluno$credencialArgs<ExtArgs>>): Prisma.Prisma__CredencialClient<runtime.Types.Result.GetResult<Prisma.$CredencialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>;
-    sessoes<T extends Prisma.Aluno$sessoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Aluno$sessoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessaoRefreshPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>;
     then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): runtime.Types.Utils.JsPromise<TResult1 | TResult2>;
     catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): runtime.Types.Utils.JsPromise<T | TResult>;
     finally(onfinally?: (() => void) | undefined | null): runtime.Types.Utils.JsPromise<T>;
@@ -881,23 +708,6 @@ export type Aluno$acompanhamentosArgs<ExtArgs extends runtime.Types.Extensions.I
     take?: number;
     skip?: number;
     distinct?: Prisma.AcompanhaScalarFieldEnum | Prisma.AcompanhaScalarFieldEnum[];
-};
-export type Aluno$credencialArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    select?: Prisma.CredencialSelect<ExtArgs> | null;
-    omit?: Prisma.CredencialOmit<ExtArgs> | null;
-    include?: Prisma.CredencialInclude<ExtArgs> | null;
-    where?: Prisma.CredencialWhereInput;
-};
-export type Aluno$sessoesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-    select?: Prisma.SessaoRefreshSelect<ExtArgs> | null;
-    omit?: Prisma.SessaoRefreshOmit<ExtArgs> | null;
-    include?: Prisma.SessaoRefreshInclude<ExtArgs> | null;
-    where?: Prisma.SessaoRefreshWhereInput;
-    orderBy?: Prisma.SessaoRefreshOrderByWithRelationInput | Prisma.SessaoRefreshOrderByWithRelationInput[];
-    cursor?: Prisma.SessaoRefreshWhereUniqueInput;
-    take?: number;
-    skip?: number;
-    distinct?: Prisma.SessaoRefreshScalarFieldEnum | Prisma.SessaoRefreshScalarFieldEnum[];
 };
 export type AlunoDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     select?: Prisma.AlunoSelect<ExtArgs> | null;

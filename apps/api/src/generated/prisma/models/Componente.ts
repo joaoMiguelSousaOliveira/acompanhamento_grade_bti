@@ -228,12 +228,12 @@ export type ComponenteWhereInput = {
   chTotal?: Prisma.IntFilter<"Componente"> | number
   modalidade?: Prisma.StringFilter<"Componente"> | string
   ativo?: Prisma.BoolFilter<"Componente"> | boolean
-  enfases?: Prisma.CompoeListRelationFilter
   concluidos?: Prisma.ConcluiuListRelationFilter
   preRequisitos?: Prisma.PreRequisitoListRelationFilter
   exigidoPor?: Prisma.PreRequisitoListRelationFilter
   equivalencias?: Prisma.EquivalenciaListRelationFilter
   equivalenteDe?: Prisma.EquivalenciaListRelationFilter
+  estruturaComponentes?: Prisma.EstruturaComponenteListRelationFilter
 }
 
 export type ComponenteOrderByWithRelationInput = {
@@ -243,12 +243,12 @@ export type ComponenteOrderByWithRelationInput = {
   chTotal?: Prisma.SortOrder
   modalidade?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
-  enfases?: Prisma.CompoeOrderByRelationAggregateInput
   concluidos?: Prisma.ConcluiuOrderByRelationAggregateInput
   preRequisitos?: Prisma.PreRequisitoOrderByRelationAggregateInput
   exigidoPor?: Prisma.PreRequisitoOrderByRelationAggregateInput
   equivalencias?: Prisma.EquivalenciaOrderByRelationAggregateInput
   equivalenteDe?: Prisma.EquivalenciaOrderByRelationAggregateInput
+  estruturaComponentes?: Prisma.EstruturaComponenteOrderByRelationAggregateInput
 }
 
 export type ComponenteWhereUniqueInput = Prisma.AtLeast<{
@@ -261,12 +261,12 @@ export type ComponenteWhereUniqueInput = Prisma.AtLeast<{
   chTotal?: Prisma.IntFilter<"Componente"> | number
   modalidade?: Prisma.StringFilter<"Componente"> | string
   ativo?: Prisma.BoolFilter<"Componente"> | boolean
-  enfases?: Prisma.CompoeListRelationFilter
   concluidos?: Prisma.ConcluiuListRelationFilter
   preRequisitos?: Prisma.PreRequisitoListRelationFilter
   exigidoPor?: Prisma.PreRequisitoListRelationFilter
   equivalencias?: Prisma.EquivalenciaListRelationFilter
   equivalenteDe?: Prisma.EquivalenciaListRelationFilter
+  estruturaComponentes?: Prisma.EstruturaComponenteListRelationFilter
 }, "idComponente">
 
 export type ComponenteOrderByWithAggregationInput = {
@@ -302,12 +302,12 @@ export type ComponenteCreateInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeCreateNestedManyWithoutComponenteInput
   concluidos?: Prisma.ConcluiuCreateNestedManyWithoutComponenteInput
   preRequisitos?: Prisma.PreRequisitoCreateNestedManyWithoutComponenteInput
   exigidoPor?: Prisma.PreRequisitoCreateNestedManyWithoutExigidoInput
   equivalencias?: Prisma.EquivalenciaCreateNestedManyWithoutComponenteInput
   equivalenteDe?: Prisma.EquivalenciaCreateNestedManyWithoutEquivalenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteUncheckedCreateInput = {
@@ -317,12 +317,12 @@ export type ComponenteUncheckedCreateInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeUncheckedCreateNestedManyWithoutComponenteInput
   concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutComponenteInput
   preRequisitos?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutComponenteInput
   exigidoPor?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutExigidoInput
   equivalencias?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutComponenteInput
   equivalenteDe?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutEquivalenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteUpdateInput = {
@@ -332,12 +332,12 @@ export type ComponenteUpdateInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUpdateManyWithoutComponenteNestedInput
   concluidos?: Prisma.ConcluiuUpdateManyWithoutComponenteNestedInput
   preRequisitos?: Prisma.PreRequisitoUpdateManyWithoutComponenteNestedInput
   exigidoPor?: Prisma.PreRequisitoUpdateManyWithoutExigidoNestedInput
   equivalencias?: Prisma.EquivalenciaUpdateManyWithoutComponenteNestedInput
   equivalenteDe?: Prisma.EquivalenciaUpdateManyWithoutEquivalenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteUncheckedUpdateInput = {
@@ -347,12 +347,12 @@ export type ComponenteUncheckedUpdateInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUncheckedUpdateManyWithoutComponenteNestedInput
   concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutComponenteNestedInput
   preRequisitos?: Prisma.PreRequisitoUncheckedUpdateManyWithoutComponenteNestedInput
   exigidoPor?: Prisma.PreRequisitoUncheckedUpdateManyWithoutExigidoNestedInput
   equivalencias?: Prisma.EquivalenciaUncheckedUpdateManyWithoutComponenteNestedInput
   equivalenteDe?: Prisma.EquivalenciaUncheckedUpdateManyWithoutEquivalenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteCreateManyInput = {
@@ -428,20 +428,6 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
-export type ComponenteCreateNestedOneWithoutEnfasesInput = {
-  create?: Prisma.XOR<Prisma.ComponenteCreateWithoutEnfasesInput, Prisma.ComponenteUncheckedCreateWithoutEnfasesInput>
-  connectOrCreate?: Prisma.ComponenteCreateOrConnectWithoutEnfasesInput
-  connect?: Prisma.ComponenteWhereUniqueInput
-}
-
-export type ComponenteUpdateOneRequiredWithoutEnfasesNestedInput = {
-  create?: Prisma.XOR<Prisma.ComponenteCreateWithoutEnfasesInput, Prisma.ComponenteUncheckedCreateWithoutEnfasesInput>
-  connectOrCreate?: Prisma.ComponenteCreateOrConnectWithoutEnfasesInput
-  upsert?: Prisma.ComponenteUpsertWithoutEnfasesInput
-  connect?: Prisma.ComponenteWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ComponenteUpdateToOneWithWhereWithoutEnfasesInput, Prisma.ComponenteUpdateWithoutEnfasesInput>, Prisma.ComponenteUncheckedUpdateWithoutEnfasesInput>
-}
-
 export type ComponenteCreateNestedOneWithoutConcluidosInput = {
   create?: Prisma.XOR<Prisma.ComponenteCreateWithoutConcluidosInput, Prisma.ComponenteUncheckedCreateWithoutConcluidosInput>
   connectOrCreate?: Prisma.ComponenteCreateOrConnectWithoutConcluidosInput
@@ -512,76 +498,18 @@ export type ComponenteUpdateOneRequiredWithoutEquivalenteDeNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ComponenteUpdateToOneWithWhereWithoutEquivalenteDeInput, Prisma.ComponenteUpdateWithoutEquivalenteDeInput>, Prisma.ComponenteUncheckedUpdateWithoutEquivalenteDeInput>
 }
 
-export type ComponenteCreateWithoutEnfasesInput = {
-  idComponente: bigint | number
-  codigo: string
-  nome: string
-  chTotal: number
-  modalidade: string
-  ativo?: boolean
-  concluidos?: Prisma.ConcluiuCreateNestedManyWithoutComponenteInput
-  preRequisitos?: Prisma.PreRequisitoCreateNestedManyWithoutComponenteInput
-  exigidoPor?: Prisma.PreRequisitoCreateNestedManyWithoutExigidoInput
-  equivalencias?: Prisma.EquivalenciaCreateNestedManyWithoutComponenteInput
-  equivalenteDe?: Prisma.EquivalenciaCreateNestedManyWithoutEquivalenteInput
+export type ComponenteCreateNestedOneWithoutEstruturaComponentesInput = {
+  create?: Prisma.XOR<Prisma.ComponenteCreateWithoutEstruturaComponentesInput, Prisma.ComponenteUncheckedCreateWithoutEstruturaComponentesInput>
+  connectOrCreate?: Prisma.ComponenteCreateOrConnectWithoutEstruturaComponentesInput
+  connect?: Prisma.ComponenteWhereUniqueInput
 }
 
-export type ComponenteUncheckedCreateWithoutEnfasesInput = {
-  idComponente: bigint | number
-  codigo: string
-  nome: string
-  chTotal: number
-  modalidade: string
-  ativo?: boolean
-  concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutComponenteInput
-  preRequisitos?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutComponenteInput
-  exigidoPor?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutExigidoInput
-  equivalencias?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutComponenteInput
-  equivalenteDe?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutEquivalenteInput
-}
-
-export type ComponenteCreateOrConnectWithoutEnfasesInput = {
-  where: Prisma.ComponenteWhereUniqueInput
-  create: Prisma.XOR<Prisma.ComponenteCreateWithoutEnfasesInput, Prisma.ComponenteUncheckedCreateWithoutEnfasesInput>
-}
-
-export type ComponenteUpsertWithoutEnfasesInput = {
-  update: Prisma.XOR<Prisma.ComponenteUpdateWithoutEnfasesInput, Prisma.ComponenteUncheckedUpdateWithoutEnfasesInput>
-  create: Prisma.XOR<Prisma.ComponenteCreateWithoutEnfasesInput, Prisma.ComponenteUncheckedCreateWithoutEnfasesInput>
-  where?: Prisma.ComponenteWhereInput
-}
-
-export type ComponenteUpdateToOneWithWhereWithoutEnfasesInput = {
-  where?: Prisma.ComponenteWhereInput
-  data: Prisma.XOR<Prisma.ComponenteUpdateWithoutEnfasesInput, Prisma.ComponenteUncheckedUpdateWithoutEnfasesInput>
-}
-
-export type ComponenteUpdateWithoutEnfasesInput = {
-  idComponente?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  codigo?: Prisma.StringFieldUpdateOperationsInput | string
-  nome?: Prisma.StringFieldUpdateOperationsInput | string
-  chTotal?: Prisma.IntFieldUpdateOperationsInput | number
-  modalidade?: Prisma.StringFieldUpdateOperationsInput | string
-  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  concluidos?: Prisma.ConcluiuUpdateManyWithoutComponenteNestedInput
-  preRequisitos?: Prisma.PreRequisitoUpdateManyWithoutComponenteNestedInput
-  exigidoPor?: Prisma.PreRequisitoUpdateManyWithoutExigidoNestedInput
-  equivalencias?: Prisma.EquivalenciaUpdateManyWithoutComponenteNestedInput
-  equivalenteDe?: Prisma.EquivalenciaUpdateManyWithoutEquivalenteNestedInput
-}
-
-export type ComponenteUncheckedUpdateWithoutEnfasesInput = {
-  idComponente?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  codigo?: Prisma.StringFieldUpdateOperationsInput | string
-  nome?: Prisma.StringFieldUpdateOperationsInput | string
-  chTotal?: Prisma.IntFieldUpdateOperationsInput | number
-  modalidade?: Prisma.StringFieldUpdateOperationsInput | string
-  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutComponenteNestedInput
-  preRequisitos?: Prisma.PreRequisitoUncheckedUpdateManyWithoutComponenteNestedInput
-  exigidoPor?: Prisma.PreRequisitoUncheckedUpdateManyWithoutExigidoNestedInput
-  equivalencias?: Prisma.EquivalenciaUncheckedUpdateManyWithoutComponenteNestedInput
-  equivalenteDe?: Prisma.EquivalenciaUncheckedUpdateManyWithoutEquivalenteNestedInput
+export type ComponenteUpdateOneRequiredWithoutEstruturaComponentesNestedInput = {
+  create?: Prisma.XOR<Prisma.ComponenteCreateWithoutEstruturaComponentesInput, Prisma.ComponenteUncheckedCreateWithoutEstruturaComponentesInput>
+  connectOrCreate?: Prisma.ComponenteCreateOrConnectWithoutEstruturaComponentesInput
+  upsert?: Prisma.ComponenteUpsertWithoutEstruturaComponentesInput
+  connect?: Prisma.ComponenteWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ComponenteUpdateToOneWithWhereWithoutEstruturaComponentesInput, Prisma.ComponenteUpdateWithoutEstruturaComponentesInput>, Prisma.ComponenteUncheckedUpdateWithoutEstruturaComponentesInput>
 }
 
 export type ComponenteCreateWithoutConcluidosInput = {
@@ -591,11 +519,11 @@ export type ComponenteCreateWithoutConcluidosInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeCreateNestedManyWithoutComponenteInput
   preRequisitos?: Prisma.PreRequisitoCreateNestedManyWithoutComponenteInput
   exigidoPor?: Prisma.PreRequisitoCreateNestedManyWithoutExigidoInput
   equivalencias?: Prisma.EquivalenciaCreateNestedManyWithoutComponenteInput
   equivalenteDe?: Prisma.EquivalenciaCreateNestedManyWithoutEquivalenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteUncheckedCreateWithoutConcluidosInput = {
@@ -605,11 +533,11 @@ export type ComponenteUncheckedCreateWithoutConcluidosInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeUncheckedCreateNestedManyWithoutComponenteInput
   preRequisitos?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutComponenteInput
   exigidoPor?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutExigidoInput
   equivalencias?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutComponenteInput
   equivalenteDe?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutEquivalenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteCreateOrConnectWithoutConcluidosInput = {
@@ -635,11 +563,11 @@ export type ComponenteUpdateWithoutConcluidosInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUpdateManyWithoutComponenteNestedInput
   preRequisitos?: Prisma.PreRequisitoUpdateManyWithoutComponenteNestedInput
   exigidoPor?: Prisma.PreRequisitoUpdateManyWithoutExigidoNestedInput
   equivalencias?: Prisma.EquivalenciaUpdateManyWithoutComponenteNestedInput
   equivalenteDe?: Prisma.EquivalenciaUpdateManyWithoutEquivalenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteUncheckedUpdateWithoutConcluidosInput = {
@@ -649,11 +577,11 @@ export type ComponenteUncheckedUpdateWithoutConcluidosInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUncheckedUpdateManyWithoutComponenteNestedInput
   preRequisitos?: Prisma.PreRequisitoUncheckedUpdateManyWithoutComponenteNestedInput
   exigidoPor?: Prisma.PreRequisitoUncheckedUpdateManyWithoutExigidoNestedInput
   equivalencias?: Prisma.EquivalenciaUncheckedUpdateManyWithoutComponenteNestedInput
   equivalenteDe?: Prisma.EquivalenciaUncheckedUpdateManyWithoutEquivalenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteCreateWithoutPreRequisitosInput = {
@@ -663,11 +591,11 @@ export type ComponenteCreateWithoutPreRequisitosInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeCreateNestedManyWithoutComponenteInput
   concluidos?: Prisma.ConcluiuCreateNestedManyWithoutComponenteInput
   exigidoPor?: Prisma.PreRequisitoCreateNestedManyWithoutExigidoInput
   equivalencias?: Prisma.EquivalenciaCreateNestedManyWithoutComponenteInput
   equivalenteDe?: Prisma.EquivalenciaCreateNestedManyWithoutEquivalenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteUncheckedCreateWithoutPreRequisitosInput = {
@@ -677,11 +605,11 @@ export type ComponenteUncheckedCreateWithoutPreRequisitosInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeUncheckedCreateNestedManyWithoutComponenteInput
   concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutComponenteInput
   exigidoPor?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutExigidoInput
   equivalencias?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutComponenteInput
   equivalenteDe?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutEquivalenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteCreateOrConnectWithoutPreRequisitosInput = {
@@ -696,11 +624,11 @@ export type ComponenteCreateWithoutExigidoPorInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeCreateNestedManyWithoutComponenteInput
   concluidos?: Prisma.ConcluiuCreateNestedManyWithoutComponenteInput
   preRequisitos?: Prisma.PreRequisitoCreateNestedManyWithoutComponenteInput
   equivalencias?: Prisma.EquivalenciaCreateNestedManyWithoutComponenteInput
   equivalenteDe?: Prisma.EquivalenciaCreateNestedManyWithoutEquivalenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteUncheckedCreateWithoutExigidoPorInput = {
@@ -710,11 +638,11 @@ export type ComponenteUncheckedCreateWithoutExigidoPorInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeUncheckedCreateNestedManyWithoutComponenteInput
   concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutComponenteInput
   preRequisitos?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutComponenteInput
   equivalencias?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutComponenteInput
   equivalenteDe?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutEquivalenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteCreateOrConnectWithoutExigidoPorInput = {
@@ -740,11 +668,11 @@ export type ComponenteUpdateWithoutPreRequisitosInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUpdateManyWithoutComponenteNestedInput
   concluidos?: Prisma.ConcluiuUpdateManyWithoutComponenteNestedInput
   exigidoPor?: Prisma.PreRequisitoUpdateManyWithoutExigidoNestedInput
   equivalencias?: Prisma.EquivalenciaUpdateManyWithoutComponenteNestedInput
   equivalenteDe?: Prisma.EquivalenciaUpdateManyWithoutEquivalenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteUncheckedUpdateWithoutPreRequisitosInput = {
@@ -754,11 +682,11 @@ export type ComponenteUncheckedUpdateWithoutPreRequisitosInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUncheckedUpdateManyWithoutComponenteNestedInput
   concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutComponenteNestedInput
   exigidoPor?: Prisma.PreRequisitoUncheckedUpdateManyWithoutExigidoNestedInput
   equivalencias?: Prisma.EquivalenciaUncheckedUpdateManyWithoutComponenteNestedInput
   equivalenteDe?: Prisma.EquivalenciaUncheckedUpdateManyWithoutEquivalenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteUpsertWithoutExigidoPorInput = {
@@ -779,11 +707,11 @@ export type ComponenteUpdateWithoutExigidoPorInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUpdateManyWithoutComponenteNestedInput
   concluidos?: Prisma.ConcluiuUpdateManyWithoutComponenteNestedInput
   preRequisitos?: Prisma.PreRequisitoUpdateManyWithoutComponenteNestedInput
   equivalencias?: Prisma.EquivalenciaUpdateManyWithoutComponenteNestedInput
   equivalenteDe?: Prisma.EquivalenciaUpdateManyWithoutEquivalenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteUncheckedUpdateWithoutExigidoPorInput = {
@@ -793,11 +721,11 @@ export type ComponenteUncheckedUpdateWithoutExigidoPorInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUncheckedUpdateManyWithoutComponenteNestedInput
   concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutComponenteNestedInput
   preRequisitos?: Prisma.PreRequisitoUncheckedUpdateManyWithoutComponenteNestedInput
   equivalencias?: Prisma.EquivalenciaUncheckedUpdateManyWithoutComponenteNestedInput
   equivalenteDe?: Prisma.EquivalenciaUncheckedUpdateManyWithoutEquivalenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteCreateWithoutEquivalenciasInput = {
@@ -807,11 +735,11 @@ export type ComponenteCreateWithoutEquivalenciasInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeCreateNestedManyWithoutComponenteInput
   concluidos?: Prisma.ConcluiuCreateNestedManyWithoutComponenteInput
   preRequisitos?: Prisma.PreRequisitoCreateNestedManyWithoutComponenteInput
   exigidoPor?: Prisma.PreRequisitoCreateNestedManyWithoutExigidoInput
   equivalenteDe?: Prisma.EquivalenciaCreateNestedManyWithoutEquivalenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteUncheckedCreateWithoutEquivalenciasInput = {
@@ -821,11 +749,11 @@ export type ComponenteUncheckedCreateWithoutEquivalenciasInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeUncheckedCreateNestedManyWithoutComponenteInput
   concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutComponenteInput
   preRequisitos?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutComponenteInput
   exigidoPor?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutExigidoInput
   equivalenteDe?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutEquivalenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteCreateOrConnectWithoutEquivalenciasInput = {
@@ -840,11 +768,11 @@ export type ComponenteCreateWithoutEquivalenteDeInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeCreateNestedManyWithoutComponenteInput
   concluidos?: Prisma.ConcluiuCreateNestedManyWithoutComponenteInput
   preRequisitos?: Prisma.PreRequisitoCreateNestedManyWithoutComponenteInput
   exigidoPor?: Prisma.PreRequisitoCreateNestedManyWithoutExigidoInput
   equivalencias?: Prisma.EquivalenciaCreateNestedManyWithoutComponenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteUncheckedCreateWithoutEquivalenteDeInput = {
@@ -854,11 +782,11 @@ export type ComponenteUncheckedCreateWithoutEquivalenteDeInput = {
   chTotal: number
   modalidade: string
   ativo?: boolean
-  enfases?: Prisma.CompoeUncheckedCreateNestedManyWithoutComponenteInput
   concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutComponenteInput
   preRequisitos?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutComponenteInput
   exigidoPor?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutExigidoInput
   equivalencias?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutComponenteInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedCreateNestedManyWithoutComponenteInput
 }
 
 export type ComponenteCreateOrConnectWithoutEquivalenteDeInput = {
@@ -884,11 +812,11 @@ export type ComponenteUpdateWithoutEquivalenciasInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUpdateManyWithoutComponenteNestedInput
   concluidos?: Prisma.ConcluiuUpdateManyWithoutComponenteNestedInput
   preRequisitos?: Prisma.PreRequisitoUpdateManyWithoutComponenteNestedInput
   exigidoPor?: Prisma.PreRequisitoUpdateManyWithoutExigidoNestedInput
   equivalenteDe?: Prisma.EquivalenciaUpdateManyWithoutEquivalenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteUncheckedUpdateWithoutEquivalenciasInput = {
@@ -898,11 +826,11 @@ export type ComponenteUncheckedUpdateWithoutEquivalenciasInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUncheckedUpdateManyWithoutComponenteNestedInput
   concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutComponenteNestedInput
   preRequisitos?: Prisma.PreRequisitoUncheckedUpdateManyWithoutComponenteNestedInput
   exigidoPor?: Prisma.PreRequisitoUncheckedUpdateManyWithoutExigidoNestedInput
   equivalenteDe?: Prisma.EquivalenciaUncheckedUpdateManyWithoutEquivalenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteUpsertWithoutEquivalenteDeInput = {
@@ -923,11 +851,11 @@ export type ComponenteUpdateWithoutEquivalenteDeInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUpdateManyWithoutComponenteNestedInput
   concluidos?: Prisma.ConcluiuUpdateManyWithoutComponenteNestedInput
   preRequisitos?: Prisma.PreRequisitoUpdateManyWithoutComponenteNestedInput
   exigidoPor?: Prisma.PreRequisitoUpdateManyWithoutExigidoNestedInput
   equivalencias?: Prisma.EquivalenciaUpdateManyWithoutComponenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUpdateManyWithoutComponenteNestedInput
 }
 
 export type ComponenteUncheckedUpdateWithoutEquivalenteDeInput = {
@@ -937,11 +865,83 @@ export type ComponenteUncheckedUpdateWithoutEquivalenteDeInput = {
   chTotal?: Prisma.IntFieldUpdateOperationsInput | number
   modalidade?: Prisma.StringFieldUpdateOperationsInput | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  enfases?: Prisma.CompoeUncheckedUpdateManyWithoutComponenteNestedInput
   concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutComponenteNestedInput
   preRequisitos?: Prisma.PreRequisitoUncheckedUpdateManyWithoutComponenteNestedInput
   exigidoPor?: Prisma.PreRequisitoUncheckedUpdateManyWithoutExigidoNestedInput
   equivalencias?: Prisma.EquivalenciaUncheckedUpdateManyWithoutComponenteNestedInput
+  estruturaComponentes?: Prisma.EstruturaComponenteUncheckedUpdateManyWithoutComponenteNestedInput
+}
+
+export type ComponenteCreateWithoutEstruturaComponentesInput = {
+  idComponente: bigint | number
+  codigo: string
+  nome: string
+  chTotal: number
+  modalidade: string
+  ativo?: boolean
+  concluidos?: Prisma.ConcluiuCreateNestedManyWithoutComponenteInput
+  preRequisitos?: Prisma.PreRequisitoCreateNestedManyWithoutComponenteInput
+  exigidoPor?: Prisma.PreRequisitoCreateNestedManyWithoutExigidoInput
+  equivalencias?: Prisma.EquivalenciaCreateNestedManyWithoutComponenteInput
+  equivalenteDe?: Prisma.EquivalenciaCreateNestedManyWithoutEquivalenteInput
+}
+
+export type ComponenteUncheckedCreateWithoutEstruturaComponentesInput = {
+  idComponente: bigint | number
+  codigo: string
+  nome: string
+  chTotal: number
+  modalidade: string
+  ativo?: boolean
+  concluidos?: Prisma.ConcluiuUncheckedCreateNestedManyWithoutComponenteInput
+  preRequisitos?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutComponenteInput
+  exigidoPor?: Prisma.PreRequisitoUncheckedCreateNestedManyWithoutExigidoInput
+  equivalencias?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutComponenteInput
+  equivalenteDe?: Prisma.EquivalenciaUncheckedCreateNestedManyWithoutEquivalenteInput
+}
+
+export type ComponenteCreateOrConnectWithoutEstruturaComponentesInput = {
+  where: Prisma.ComponenteWhereUniqueInput
+  create: Prisma.XOR<Prisma.ComponenteCreateWithoutEstruturaComponentesInput, Prisma.ComponenteUncheckedCreateWithoutEstruturaComponentesInput>
+}
+
+export type ComponenteUpsertWithoutEstruturaComponentesInput = {
+  update: Prisma.XOR<Prisma.ComponenteUpdateWithoutEstruturaComponentesInput, Prisma.ComponenteUncheckedUpdateWithoutEstruturaComponentesInput>
+  create: Prisma.XOR<Prisma.ComponenteCreateWithoutEstruturaComponentesInput, Prisma.ComponenteUncheckedCreateWithoutEstruturaComponentesInput>
+  where?: Prisma.ComponenteWhereInput
+}
+
+export type ComponenteUpdateToOneWithWhereWithoutEstruturaComponentesInput = {
+  where?: Prisma.ComponenteWhereInput
+  data: Prisma.XOR<Prisma.ComponenteUpdateWithoutEstruturaComponentesInput, Prisma.ComponenteUncheckedUpdateWithoutEstruturaComponentesInput>
+}
+
+export type ComponenteUpdateWithoutEstruturaComponentesInput = {
+  idComponente?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  chTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  modalidade?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  concluidos?: Prisma.ConcluiuUpdateManyWithoutComponenteNestedInput
+  preRequisitos?: Prisma.PreRequisitoUpdateManyWithoutComponenteNestedInput
+  exigidoPor?: Prisma.PreRequisitoUpdateManyWithoutExigidoNestedInput
+  equivalencias?: Prisma.EquivalenciaUpdateManyWithoutComponenteNestedInput
+  equivalenteDe?: Prisma.EquivalenciaUpdateManyWithoutEquivalenteNestedInput
+}
+
+export type ComponenteUncheckedUpdateWithoutEstruturaComponentesInput = {
+  idComponente?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  codigo?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  chTotal?: Prisma.IntFieldUpdateOperationsInput | number
+  modalidade?: Prisma.StringFieldUpdateOperationsInput | string
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  concluidos?: Prisma.ConcluiuUncheckedUpdateManyWithoutComponenteNestedInput
+  preRequisitos?: Prisma.PreRequisitoUncheckedUpdateManyWithoutComponenteNestedInput
+  exigidoPor?: Prisma.PreRequisitoUncheckedUpdateManyWithoutExigidoNestedInput
+  equivalencias?: Prisma.EquivalenciaUncheckedUpdateManyWithoutComponenteNestedInput
+  equivalenteDe?: Prisma.EquivalenciaUncheckedUpdateManyWithoutEquivalenteNestedInput
 }
 
 
@@ -950,21 +950,21 @@ export type ComponenteUncheckedUpdateWithoutEquivalenteDeInput = {
  */
 
 export type ComponenteCountOutputType = {
-  enfases: number
   concluidos: number
   preRequisitos: number
   exigidoPor: number
   equivalencias: number
   equivalenteDe: number
+  estruturaComponentes: number
 }
 
 export type ComponenteCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  enfases?: boolean | ComponenteCountOutputTypeCountEnfasesArgs
   concluidos?: boolean | ComponenteCountOutputTypeCountConcluidosArgs
   preRequisitos?: boolean | ComponenteCountOutputTypeCountPreRequisitosArgs
   exigidoPor?: boolean | ComponenteCountOutputTypeCountExigidoPorArgs
   equivalencias?: boolean | ComponenteCountOutputTypeCountEquivalenciasArgs
   equivalenteDe?: boolean | ComponenteCountOutputTypeCountEquivalenteDeArgs
+  estruturaComponentes?: boolean | ComponenteCountOutputTypeCountEstruturaComponentesArgs
 }
 
 /**
@@ -975,13 +975,6 @@ export type ComponenteCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
    * Select specific fields to fetch from the ComponenteCountOutputType
    */
   select?: Prisma.ComponenteCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * ComponenteCountOutputType without action
- */
-export type ComponenteCountOutputTypeCountEnfasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CompoeWhereInput
 }
 
 /**
@@ -1019,6 +1012,13 @@ export type ComponenteCountOutputTypeCountEquivalenteDeArgs<ExtArgs extends runt
   where?: Prisma.EquivalenciaWhereInput
 }
 
+/**
+ * ComponenteCountOutputType without action
+ */
+export type ComponenteCountOutputTypeCountEstruturaComponentesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EstruturaComponenteWhereInput
+}
+
 
 export type ComponenteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   idComponente?: boolean
@@ -1027,12 +1027,12 @@ export type ComponenteSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   chTotal?: boolean
   modalidade?: boolean
   ativo?: boolean
-  enfases?: boolean | Prisma.Componente$enfasesArgs<ExtArgs>
   concluidos?: boolean | Prisma.Componente$concluidosArgs<ExtArgs>
   preRequisitos?: boolean | Prisma.Componente$preRequisitosArgs<ExtArgs>
   exigidoPor?: boolean | Prisma.Componente$exigidoPorArgs<ExtArgs>
   equivalencias?: boolean | Prisma.Componente$equivalenciasArgs<ExtArgs>
   equivalenteDe?: boolean | Prisma.Componente$equivalenteDeArgs<ExtArgs>
+  estruturaComponentes?: boolean | Prisma.Componente$estruturaComponentesArgs<ExtArgs>
   _count?: boolean | Prisma.ComponenteCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["componente"]>
 
@@ -1065,12 +1065,12 @@ export type ComponenteSelectScalar = {
 
 export type ComponenteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idComponente" | "codigo" | "nome" | "chTotal" | "modalidade" | "ativo", ExtArgs["result"]["componente"]>
 export type ComponenteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  enfases?: boolean | Prisma.Componente$enfasesArgs<ExtArgs>
   concluidos?: boolean | Prisma.Componente$concluidosArgs<ExtArgs>
   preRequisitos?: boolean | Prisma.Componente$preRequisitosArgs<ExtArgs>
   exigidoPor?: boolean | Prisma.Componente$exigidoPorArgs<ExtArgs>
   equivalencias?: boolean | Prisma.Componente$equivalenciasArgs<ExtArgs>
   equivalenteDe?: boolean | Prisma.Componente$equivalenteDeArgs<ExtArgs>
+  estruturaComponentes?: boolean | Prisma.Componente$estruturaComponentesArgs<ExtArgs>
   _count?: boolean | Prisma.ComponenteCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ComponenteIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1079,12 +1079,12 @@ export type ComponenteIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 export type $ComponentePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Componente"
   objects: {
-    enfases: Prisma.$CompoePayload<ExtArgs>[]
     concluidos: Prisma.$ConcluiuPayload<ExtArgs>[]
     preRequisitos: Prisma.$PreRequisitoPayload<ExtArgs>[]
     exigidoPor: Prisma.$PreRequisitoPayload<ExtArgs>[]
     equivalencias: Prisma.$EquivalenciaPayload<ExtArgs>[]
     equivalenteDe: Prisma.$EquivalenciaPayload<ExtArgs>[]
+    estruturaComponentes: Prisma.$EstruturaComponentePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     idComponente: bigint
@@ -1487,12 +1487,12 @@ readonly fields: ComponenteFieldRefs;
  */
 export interface Prisma__ComponenteClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  enfases<T extends Prisma.Componente$enfasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Componente$enfasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompoePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   concluidos<T extends Prisma.Componente$concluidosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Componente$concluidosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConcluiuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   preRequisitos<T extends Prisma.Componente$preRequisitosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Componente$preRequisitosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PreRequisitoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   exigidoPor<T extends Prisma.Componente$exigidoPorArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Componente$exigidoPorArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PreRequisitoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   equivalencias<T extends Prisma.Componente$equivalenciasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Componente$equivalenciasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquivalenciaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   equivalenteDe<T extends Prisma.Componente$equivalenteDeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Componente$equivalenteDeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EquivalenciaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  estruturaComponentes<T extends Prisma.Componente$estruturaComponentesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Componente$estruturaComponentesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EstruturaComponentePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1921,30 +1921,6 @@ export type ComponenteDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * Componente.enfases
- */
-export type Componente$enfasesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Compoe
-   */
-  select?: Prisma.CompoeSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Compoe
-   */
-  omit?: Prisma.CompoeOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CompoeInclude<ExtArgs> | null
-  where?: Prisma.CompoeWhereInput
-  orderBy?: Prisma.CompoeOrderByWithRelationInput | Prisma.CompoeOrderByWithRelationInput[]
-  cursor?: Prisma.CompoeWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.CompoeScalarFieldEnum | Prisma.CompoeScalarFieldEnum[]
-}
-
-/**
  * Componente.concluidos
  */
 export type Componente$concluidosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2062,6 +2038,30 @@ export type Componente$equivalenteDeArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.EquivalenciaScalarFieldEnum | Prisma.EquivalenciaScalarFieldEnum[]
+}
+
+/**
+ * Componente.estruturaComponentes
+ */
+export type Componente$estruturaComponentesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EstruturaComponente
+   */
+  select?: Prisma.EstruturaComponenteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EstruturaComponente
+   */
+  omit?: Prisma.EstruturaComponenteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstruturaComponenteInclude<ExtArgs> | null
+  where?: Prisma.EstruturaComponenteWhereInput
+  orderBy?: Prisma.EstruturaComponenteOrderByWithRelationInput | Prisma.EstruturaComponenteOrderByWithRelationInput[]
+  cursor?: Prisma.EstruturaComponenteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EstruturaComponenteScalarFieldEnum | Prisma.EstruturaComponenteScalarFieldEnum[]
 }
 
 /**

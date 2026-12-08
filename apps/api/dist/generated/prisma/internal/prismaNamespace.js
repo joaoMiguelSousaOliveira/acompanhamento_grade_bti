@@ -26,15 +26,12 @@ export const AnyNull = runtime.AnyNull;
 export const ModelName = {
     EstruturaCurricular: 'EstruturaCurricular',
     Aluno: 'Aluno',
-    Credencial: 'Credencial',
-    SessaoRefresh: 'SessaoRefresh',
-    Enfase: 'Enfase',
     Componente: 'Componente',
-    Compoe: 'Compoe',
     Concluiu: 'Concluiu',
     Acompanha: 'Acompanha',
     PreRequisito: 'PreRequisito',
-    Equivalencia: 'Equivalencia'
+    Equivalencia: 'Equivalencia',
+    EstruturaComponente: 'EstruturaComponente'
 };
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
     ReadUncommitted: 'ReadUncommitted',
@@ -49,30 +46,15 @@ export const EstruturaCurricularScalarFieldEnum = {
     anoEntradaVigor: 'anoEntradaVigor',
     semestreConclusaoIdeal: 'semestreConclusaoIdeal',
     chTotalMinima: 'chTotalMinima',
-    chOptativasMinima: 'chOptativasMinima'
+    chOptativasMinima: 'chOptativasMinima',
+    idCurso: 'idCurso',
+    nomeCurso: 'nomeCurso'
 };
 export const AlunoScalarFieldEnum = {
     matricula: 'matricula',
     nome: 'nome',
     email: 'email',
     idEstrutura: 'idEstrutura'
-};
-export const CredencialScalarFieldEnum = {
-    matricula: 'matricula',
-    senhaHash: 'senhaHash',
-    atualizadoEm: 'atualizadoEm'
-};
-export const SessaoRefreshScalarFieldEnum = {
-    id: 'id',
-    matricula: 'matricula',
-    tokenHash: 'tokenHash',
-    criadoEm: 'criadoEm',
-    expiraEm: 'expiraEm',
-    revogadoEm: 'revogadoEm'
-};
-export const EnfaseScalarFieldEnum = {
-    idEnfase: 'idEnfase',
-    nome: 'nome'
 };
 export const ComponenteScalarFieldEnum = {
     idComponente: 'idComponente',
@@ -82,11 +64,6 @@ export const ComponenteScalarFieldEnum = {
     modalidade: 'modalidade',
     ativo: 'ativo'
 };
-export const CompoeScalarFieldEnum = {
-    idEnfase: 'idEnfase',
-    idComponente: 'idComponente',
-    tipo: 'tipo'
-};
 export const ConcluiuScalarFieldEnum = {
     matricula: 'matricula',
     idComponente: 'idComponente',
@@ -94,8 +71,9 @@ export const ConcluiuScalarFieldEnum = {
 };
 export const AcompanhaScalarFieldEnum = {
     matricula: 'matricula',
-    idEnfase: 'idEnfase',
-    dataInicio: 'dataInicio'
+    idEstrutura: 'idEstrutura',
+    dataInicio: 'dataInicio',
+    dataFim: 'dataFim'
 };
 export const PreRequisitoScalarFieldEnum = {
     idComponente: 'idComponente',
@@ -106,6 +84,12 @@ export const EquivalenciaScalarFieldEnum = {
     idComponente: 'idComponente',
     idEquivalente: 'idEquivalente',
     grupoAlternativa: 'grupoAlternativa'
+};
+export const EstruturaComponenteScalarFieldEnum = {
+    idEstrutura: 'idEstrutura',
+    idComponente: 'idComponente',
+    semestreOferta: 'semestreOferta',
+    tipoVinculo: 'tipoVinculo'
 };
 export const SortOrder = {
     asc: 'asc',

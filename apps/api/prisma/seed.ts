@@ -32,6 +32,15 @@ interface ComponenteRow {
   co_requisito: string;
 }
 
+interface EstruturaComponenteRow {
+  id_curriculo_componente: string;
+  id_curriculo: string;
+  id_componente_curricular: string;
+  semestre_oferta: string;
+  tipo_vinculo_componente: string;
+  nivel_ensino: string;
+}
+
 function parseModalidade(raw: string): 'PRESENCIAL' | 'EAD' {
   const m = raw.trim().toLowerCase();
   if (m === 'presencial') return 'PRESENCIAL';
@@ -84,31 +93,35 @@ interface EstruturaRow {
 
 async function seedEstruturas() {
   console.log('📥 Lendo estruturas curriculares...');
-  const rows = await readCsv(join(__dirname, '../../../seed/estruturas-curriculares.csv')) as EstruturaRow[];
+  const rows = await readCsv(join(__dirname, '../../../seed/estruturas-curriculares.csv')) as unknown as EstruturaRow[];
   console.log(`   Total de linhas: ${rows.length}`);
 
-  const data = rows.map(row => {
-    const nomeMatriz = row.nome_matriz.trim();
-    const chTotalMinima = parseInt(row.ch_total_minima, 10) || 0;
-    const chOptativasMinima = parseInt(row.ch_optativas_minima, 10) || 0;
-    const semestreConclusaoIdeal = row.semestre_conclusao_ideal ? parseInt(row.semestre_conclusao_ideal, 10) : null;
-    const anoEntradaVigor = row.ano_entrada_vigor ? parseInt(row.ano_entrada_vigor, 10) : null;
-    const idCurso = row.id_curso.trim() ? BigInt(row.id_curso.trim()) : null;
-    const nomeCurso = row.nome_curso.trim() || null;
-    
-    return {
-      idEstrutura: BigInt(row.id_curriculo),
-      codigo: row.codigo.trim().slice(0, 10),
-      nomeMatriz: nomeMatriz || `Estrutura ${row.id_curriculo}`,
-      semestreConclusaoIdeal,
-      anoEntradaVigor,
-      chTotalMinima,
-      chOptativasMinima,
-      idCurso,
-      nomeCurso,
-    };
-  });
+  const data = rows
+    .map(row => {
+      const nomeMatriz = row.nome_matriz.trim();
+      const chTotalMinima = parseInt(row.ch_total_minima, 10) || 0;
+      const chOptativasMinima = parseInt(row.ch_optativas_minima, 10) || 0;
+      const semestreConclusaoIdeal = row.semestre_conclusao_ideal ? parseInt(row.semestre_conclusao_ideal, 10) : null;
+      const anoEntradaVigor = row.ano_entrada_vigor ? parseInt(row.ano_entrada_vigor, 10) : null;
+      const idCurso = row.id_curso.trim() ? BigInt(row.id_curso.trim()) : null;
+      const nomeCurso = row.nome_curso.trim() || null;
+      
+      return {
+        idEstrutura: BigInt(row.id_curriculo),
+        codigo: row.codigo.trim().slice(0, 10),
+        nomeMatriz: nomeMatriz || `Estrutura ${row.id_curriculo}`,
+        semestreConclusaoIdeal,
+        anoEntradaVigor,
+        chTotalMinima,
+        chOptativasMinima,
+        idCurso,
+        nomeCurso,
+      };
+    })
+    .filter(row => row.chTotalMinima > 0); // CHECK constraint: ch_total_minima > 0
 
+  console.log(`   Válidas (ch_total_minima > 0): ${data.length}`);
+  
   console.log('💾 Inserindo estruturas curriculares...');
   await prisma.estruturaCurricular.createMany({ data, skipDuplicates: true });
   console.log(`✅ Estruturas curriculares inseridas: ${data.length}`);
@@ -117,8 +130,8 @@ async function seedEstruturas() {
 async function seedComponentes() {
   console.log('📥 Lendo CSVs...');
   const [presenciais, ead] = await Promise.all([
-    readCsv(join(__dirname, '../../../seed/componentes-curriculares-presenciais.csv')) as Promise<ComponenteRow[]>,
-    readCsv(join(__dirname, '../../../seed/componentes-curriculares-ead.csv')) as Promise<ComponenteRow[]>,
+    readCsv(join(__dirname, '../../../seed/componentes-curriculares-presenciais.csv')) as unknown as ComponenteRow[],
+    readCsv(join(__dirname, '../../../seed/componentes-curriculares-ead.csv')) as unknown as ComponenteRow[],
   ]);
 
   // só graduação (nivel = G): fora dela o mesmo código se repete em
@@ -128,14 +141,18 @@ async function seedComponentes() {
   console.log(`   Total de linhas: ${todas.length} (graduação: ${allRows.length})`);
 
   console.log('🔧 Preparando dados...');
-  const componentesData = allRows.map(row => ({
-    idComponente: BigInt(row.id_componente),
-    codigo: row.codigo.trim().slice(0, 10),
-    nome: row.nome.trim().slice(0, 120),
-    chTotal: parseChTotal(row.ch_total),
-    modalidade: parseModalidade(row.modalidade),
-    ativo: true,
-  }));
+  const componentesData = allRows
+    .map(row => ({
+      idComponente: BigInt(row.id_componente),
+      codigo: row.codigo.trim().slice(0, 10),
+      nome: row.nome.trim().slice(0, 120),
+      chTotal: parseChTotal(row.ch_total),
+      modalidade: parseModalidade(row.modalidade),
+      ativo: true,
+    }))
+    .filter(row => row.chTotal > 0); // CHECK constraint: ch_total > 0
+
+  console.log(`   Válidos (ch_total > 0): ${componentesData.length}`);
 
   console.log('💾 Inserindo componentes (batches)...');
   for (let i = 0; i < componentesData.length; i += BATCH_SIZE) {
@@ -147,14 +164,61 @@ async function seedComponentes() {
     console.log(`   Inseridos ${Math.min(i + BATCH_SIZE, componentesData.length)}/${componentesData.length}`);
   }
   console.log('✅ Componentes inseridos');
-  return allRows;
+  // Build set of actually inserted component IDs for FK validation
+  const insertedComponentIds = new Set(componentesData.map(r => r.idComponente));
+  return { allRows, insertedComponentIds };
 }
 
-function buildCodigoMap(rows: ComponenteRow[]): Map<string, bigint> {
+async function seedEstruturaComponente(componentIds: Set<bigint>, estruturaIds: Set<bigint>) {
+  console.log('📥 Lendo relacionamentos estrutura-componente (graduação)...');
+  const rows = await readCsv(join(__dirname, '../../../seed/curriculo-componente-graduacao.csv')) as unknown as EstruturaComponenteRow[];
+  console.log(`   Total de linhas: ${rows.length}`);
+
+  // Filtrar só GRADUAÇÃO e onde ambos os IDs existem no nosso banco
+  const validRows = rows.filter(row => {
+    const nivel = row.nivel_ensino?.trim();
+    const idEstrutura = BigInt(row.id_curriculo);
+    const idComponente = BigInt(row.id_componente_curricular);
+    const semestreOferta = parseInt(row.semestre_oferta, 10);
+    const tipoVinculo = row.tipo_vinculo_componente?.trim().toUpperCase();
+
+    return nivel === 'GRADUAÇÃO'
+      && estruturaIds.has(idEstrutura)
+      && componentIds.has(idComponente)
+      && !isNaN(semestreOferta)
+      && semestreOferta >= 0 && semestreOferta <= 10
+      && (tipoVinculo === 'OBRIGATORIO' || tipoVinculo === 'OPTATIVO');
+  });
+
+  console.log(`   Válidas (graduação + IDs existentes): ${validRows.length}`);
+
+  const data = validRows.map(row => ({
+    idEstrutura: BigInt(row.id_curriculo),
+    idComponente: BigInt(row.id_componente_curricular),
+    semestreOferta: parseInt(row.semestre_oferta, 10),
+    tipoVinculo: row.tipo_vinculo_componente.trim().toUpperCase(),
+  }));
+
+  console.log('💾 Inserindo estrutura_componente (batches)...');
+  let inserted = 0;
+  for (let i = 0; i < data.length; i += BATCH_SIZE) {
+    const batch = data.slice(i, i + BATCH_SIZE);
+    await prisma.estruturaComponente.createMany({
+      data: batch,
+      skipDuplicates: true,
+    });
+    inserted += batch.length;
+    console.log(`   Inseridos ${Math.min(i + BATCH_SIZE, data.length)}/${data.length}`);
+  }
+  console.log(`✅ Estrutura-Componente inseridos: ${inserted}`);
+}
+
+function buildCodigoMap(rows: ComponenteRow[], insertedComponentIds: Set<bigint>): Map<string, bigint> {
   const map = new Map<string, bigint>();
   for (const row of rows) {
-    const codigo = row.codigo.trim();
     const id = BigInt(row.id_componente);
+    if (!insertedComponentIds.has(id)) continue; // só componentes efetivamente inseridos
+    const codigo = row.codigo.trim();
     if (!map.has(codigo)) {
       map.set(codigo, id);
     }
@@ -241,13 +305,23 @@ async function seedEquivalencias(codigoMap: Map<string, bigint>, rows: Component
 async function main() {
   try {
     await seedEstruturas();
-    const allRows = await seedComponentes();
+    const { allRows, insertedComponentIds } = await seedComponentes();
 
-    const codigoMap = buildCodigoMap(allRows);
+    // Build sets of valid IDs for filtering
+    const componentIds = insertedComponentIds;
+    const estruturaRows = await readCsv(join(__dirname, '../../../seed/estruturas-curriculares.csv')) as unknown as EstruturaRow[];
+    const estruturaIds = new Set(estruturaRows.map(r => BigInt(r.id_curriculo)));
+
+    await seedEstruturaComponente(componentIds, estruturaIds);
+
+    // Filtrar allRows para só componentes efetivamente inseridos (para pre_req/equivalencia)
+    const insertedRows = allRows.filter(r => insertedComponentIds.has(BigInt(r.id_componente)));
+
+    const codigoMap = buildCodigoMap(allRows, insertedComponentIds);
     console.log(`🗺️ Mapa código → id: ${codigoMap.size} entradas`);
 
-    await seedPreRequisitos(codigoMap, allRows);
-    await seedEquivalencias(codigoMap, allRows);
+    await seedPreRequisitos(codigoMap, insertedRows);
+    await seedEquivalencias(codigoMap, insertedRows);
     // co-requisitos ficam fora do escopo (relatório 2.1d)
     console.log(`⚠️ Grupos descartados por código inexistente: ${gruposDescartados}`);
 

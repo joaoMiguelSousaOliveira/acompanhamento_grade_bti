@@ -19,6 +19,8 @@ export declare class AlunoController {
             semestreConclusaoIdeal: number | null;
             chTotalMinima: number;
             chOptativasMinima: number;
+            idCurso: bigint | null;
+            nomeCurso: string | null;
         };
     } & {
         matricula: string;
@@ -35,6 +37,8 @@ export declare class AlunoController {
             semestreConclusaoIdeal: number | null;
             chTotalMinima: number;
             chOptativasMinima: number;
+            idCurso: bigint | null;
+            nomeCurso: string | null;
         };
         concluidos: ({
             componente: {
@@ -51,28 +55,23 @@ export declare class AlunoController {
             semestreConclusao: string;
         })[];
         acompanhamentos: ({
-            enfase: {
-                nome: string;
-                idEnfase: number;
+            estrutura: {
+                idEstrutura: bigint;
+                codigo: string | null;
+                nomeMatriz: string;
+                anoEntradaVigor: number | null;
+                semestreConclusaoIdeal: number | null;
+                chTotalMinima: number;
+                chOptativasMinima: number;
+                idCurso: bigint | null;
+                nomeCurso: string | null;
             };
         } & {
             matricula: string;
-            idEnfase: number;
+            idEstrutura: bigint;
             dataInicio: Date;
+            dataFim: Date | null;
         })[];
-        credencial: {
-            matricula: string;
-            senhaHash: string;
-            atualizadoEm: Date;
-        } | null;
-        sessoes: {
-            matricula: string;
-            id: string;
-            tokenHash: string;
-            criadoEm: Date;
-            expiraEm: Date;
-            revogadoEm: Date | null;
-        }[];
     } & {
         matricula: string;
         nome: string;
