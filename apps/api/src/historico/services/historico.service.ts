@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { PrismaClient } from '../../generated/prisma/client.js';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Pool } from 'pg';
@@ -56,12 +56,9 @@ export class HistoricoService {
       chTotal: m.componenteBanco!.chTotal,
     }));
 
-    // 4b. Resolve estrutura pelo código do currículo do PDF
-    let idEstrutura: bigint = 0n;
-    if (parsed.curriculoCodigo !== '00') {
-      const estrutura = await this.recomendacaoService.buscarEstruturaPorCodigo(parsed.curriculoCodigo);
-      if (estrutura) idEstrutura = estrutura.idEstrutura;
-    }
+    // 4b. Resolve a estrutura que o aluno segue (R3) pelo currículo E pelo curso do PDF:
+    //     o código sozinho ("03") existe em dezenas de estruturas da UFRN
+    const idEstrutura = await this.resolverEstrutura(parsed.curriculoCodigo, parsed.curso);
 
     // 5. Upsert Aluno (cria ou atualiza)
     const aluno = await this.alunoService.upsertAluno({
@@ -85,14 +82,9 @@ export class HistoricoService {
       componentesParaRecomendacao
     );
 
-    // 8. Atualiza Aluno com estrutura recomendada
-    await this.prisma.aluno.update({
-      where: { matricula: aluno.matricula },
-      data: { idEstrutura: BigInt(principal.idEstrutura) },
-    });
-
-    // 9. Cria/atualiza Acompanha
-    await this.criarAcompanha(aluno.matricula, BigInt(principal.idEstrutura));
+    // 8. A estrutura seguida é a do PDF (R3); a recomendada é só sugestão.
+    // 9. Acompanhamento: a estrutura do PDF fica como a ativa (R10)
+    await this.criarAcompanha(aluno.matricula, idEstrutura);
     this.logger.log('Acompanha criado/atualizado');
 
     // 10. Retorna resposta (converte BigInt para string para serialização JSON)
@@ -118,17 +110,38 @@ export class HistoricoService {
     });
   }
 
-  private async criarAcompanha(matricula: string, idEstrutura: bigint) {
-    await this.prisma.acompanha.upsert({
-      where: {
-        matricula_idEstrutura_dataInicio: { matricula, idEstrutura, dataInicio: new Date() },
-      },
-      update: { dataInicio: new Date() },
-      create: {
-        matricula,
-        idEstrutura,
-        dataInicio: new Date(),
-      },
+  // Escolhe a estrutura do PDF: mesmo código de currículo, mesmo curso e mesmo turno.
+  private async resolverEstrutura(curriculoCodigo: string, curso: string): Promise<bigint> {
+    const candidatas = await this.prisma.estruturaCurricular.findMany({
+      where: { codigo: curriculoCodigo },
+      select: { idEstrutura: true, nomeMatriz: true, nomeCurso: true },
+      orderBy: { idEstrutura: 'asc' },
     });
+    const cursoPdf = curso.toUpperCase();
+    const turno = cursoPdf.match(/-\s*(MT|M|T|N|MTN)\s*$/)?.[1];
+    const doCurso = candidatas.filter(e => e.nomeCurso && cursoPdf.startsWith(e.nomeCurso.toUpperCase()));
+    const doTurno = turno ? doCurso.filter(e => e.nomeMatriz.toUpperCase().includes(` - ${turno} - `)) : [];
+    const escolhida = doTurno[0] ?? doCurso[0];
+    if (!escolhida) {
+      throw new BadRequestException(
+        `Currículo ${curriculoCodigo || '(não lido)'} do curso "${curso}" não encontrado na base`);
+    }
+    return escolhida.idEstrutura;
+  }
+
+  // Fecha a estrutura ativa, se for outra, e abre a do PDF (no máximo uma ativa, R10).
+  private async criarAcompanha(matricula: string, idEstrutura: bigint) {
+    const ativa = await this.prisma.acompanha.findFirst({ where: { matricula, dataFim: null } });
+    if (ativa && ativa.idEstrutura === idEstrutura) return;
+    const agora = new Date();
+    const hoje = new Date(Date.UTC(agora.getFullYear(), agora.getMonth(), agora.getDate())); // data local
+    await this.prisma.$transaction([
+      this.prisma.acompanha.updateMany({ where: { matricula, dataFim: null }, data: { dataFim: hoje } }),
+      this.prisma.acompanha.upsert({
+        where: { matricula_idEstrutura_dataInicio: { matricula, idEstrutura, dataInicio: hoje } },
+        update: { dataFim: null },
+        create: { matricula, idEstrutura, dataInicio: hoje },
+      }),
+    ]);
   }
 }

@@ -4,3 +4,6 @@
 *agents
 *historico.pdf
 *ALTERACOES_FUNCOES_SQL.md
+apps/api/dist/
+apps/api/src/generated/
+*.tsbuildinfo

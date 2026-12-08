@@ -38,3 +38,10 @@ input { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd2d9; }
 h3 { margin: 8px 0 12px; }
 tr.destaque { background: #eff6ff; }
 .barra-aluno { display: flex; gap: 8px; margin-bottom: 24px; }
+
+.ajuda { color: #52606d; margin-bottom: 16px; max-width: 640px; }
+.upload { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.resultado { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+.resultado .cartao strong { font-size: 16px; }
+details { background: #fff; padding: 10px 14px; border-radius: 6px; }
+details summary { cursor: pointer; }

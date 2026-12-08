@@ -56,7 +56,8 @@ export class PdfExtractorService {
 
   private async runPdftotext(pdfPath: string, txtPath: string): Promise<void> {
     try {
-      await execFileAsync('pdftotext', [
+      // PDFTOTEXT_PATH permite apontar o executável quando ele não está no PATH (Windows)
+      await execFileAsync(process.env.PDFTOTEXT_PATH || 'pdftotext', [
         '-layout',
         '-nopgbrk',
         pdfPath,
