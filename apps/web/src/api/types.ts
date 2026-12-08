@@ -30,7 +30,7 @@ export interface ProgressoEstrutura {
   ch_obrigatoria: number
   horas_cumpridas: number
   horas_restantes: number
-  percentual: number
+  // percentual calculado no frontend
 }
 
 // F04 componentes_liberados
@@ -62,7 +62,6 @@ export interface ComparacaoEstrutura {
   nome_matriz: string
   ch_obrigatoria: number
   horas_cumpridas: number
-  percentual: number
   faltantes: number
   acompanha: boolean
   data_inicio: string | null
@@ -74,7 +73,7 @@ export interface ProgressoCurso {
   horas_concluidas: number
   ch_total_minima: number
   horas_restantes: number
-  percentual: number
+  // percentual calculado no frontend
 }
 
 // F09 acompanhar_estrutura
@@ -99,4 +98,46 @@ export interface NovaConclusao {
 // F10 e F11 devolvem um texto de confirmação/aviso
 export interface Mensagem {
   mensagem: string
+}
+
+// Upload de histórico (PDF)
+export interface ComponenteIgnoradoDto {
+  codigo: string
+  motivo: string
+}
+
+export interface EstruturaRecomendadaDto {
+  idEstrutura: string
+  codigo: string
+  nomeMatriz: string
+  chTotalMinima: number
+  chConcluida: number
+  // pctConcluido calculado no frontend
+}
+
+export interface RecomendacaoResponseDto {
+  aluno: { matricula: string; nome: string; email: string }
+  recomendacaoPrincipal: EstruturaRecomendadaDto
+  alternativas: EstruturaRecomendadaDto[]
+  componentesNaoEncontrados: string[]
+  componentesIgnorados: ComponenteIgnoradoDto[]
+}
+
+/**
+ * Calcula porcentagem de forma segura (evita NaN, division by zero)
+ * Retorna 0 se denominador for 0 ou valores inválidos
+ */
+export function calcularPercentual(numerador: number, denominador: number): number {
+  const num = Number(numerador) || 0
+  const den = Number(denominador) || 0
+  if (den === 0) return 0
+  const pct = (num / den) * 100
+  return Number.isFinite(pct) ? Math.min(Math.max(pct, 0), 100) : 0
+}
+
+/**
+ * Arredonda para 1 casa decimal (padrão das funções SQL)
+ */
+export function formatarPercentual(valor: number): number {
+  return Math.round(valor * 10) / 10
 }

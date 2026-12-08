@@ -3,14 +3,15 @@
 import type {
   AcaoAcompanhamento, ComparacaoEstrutura, ComponenteGrade, ComponenteLiberado,
   EquivalenciaAproveitada, Estrutura, HistoricoEstrutura, Mensagem, NovaConclusao,
-  ProgressoCurso, ProgressoEstrutura, TipoVinculo,
+  ProgressoCurso, ProgressoEstrutura, RecomendacaoResponseDto, TipoVinculo,
 } from './types.ts'
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
 
 async function request<T>(caminho: string, opcoes?: RequestInit): Promise<T> {
   const resposta = await fetch(`${BASE_URL}${caminho}`, {
-    headers: { 'Content-Type': 'application/json' },
+    // Não define Content-Type para FormData (o navegador define com boundary)
+    headers: opcoes?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' },
     ...opcoes,
   })
   if (!resposta.ok) {
@@ -65,3 +66,13 @@ export const removerConclusao = (matricula: string, idComponente: number) =>
 // F14
 export const historicoEstruturas = (matricula: string) =>
   request<HistoricoEstrutura[]>(`/alunos/${matricula}/estruturas`)
+
+// Upload de histórico escolar (PDF)
+export const uploadHistorico = (file: File) => {
+  const formData = new FormData()
+  formData.append('file', file)
+  return request<RecomendacaoResponseDto>('/historico/upload', {
+    method: 'POST',
+    body: formData,
+  })
+}
