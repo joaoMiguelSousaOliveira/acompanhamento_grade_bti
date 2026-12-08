@@ -57,6 +57,11 @@ function cleanCode(raw: string): string {
   return raw.trim().replace(/[()]/g, '').trim();
 }
 
+// o CSV traz 'OBRIGATÓRIO' com acento; o banco usa 'OBRIGATORIO'
+function semAcento(texto: string): string {
+  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
 function parseRelationField(raw: string): string[][] {
   const cleaned = raw.trim();
   if (!cleaned) return [];
@@ -109,7 +114,7 @@ async function seedEstruturas() {
       return {
         idEstrutura: BigInt(row.id_curriculo),
         codigo: row.codigo.trim().slice(0, 10),
-        nomeMatriz: nomeMatriz || `Estrutura ${row.id_curriculo}`,
+        nomeMatriz,
         semestreConclusaoIdeal,
         anoEntradaVigor,
         chTotalMinima,
@@ -118,7 +123,8 @@ async function seedEstruturas() {
         nomeCurso,
       };
     })
-    .filter(row => row.chTotalMinima > 0); // CHECK constraint: ch_total_minima > 0
+    // linhas sem nome da matriz ou com carga horária zero são rejeitadas (relatório 4.3)
+    .filter(row => row.chTotalMinima > 0 && row.nomeMatriz !== '');
 
   console.log(`   Válidas (ch_total_minima > 0): ${data.length}`);
   
@@ -150,7 +156,7 @@ async function seedComponentes() {
       modalidade: parseModalidade(row.modalidade),
       ativo: true,
     }))
-    .filter(row => row.chTotal > 0); // CHECK constraint: ch_total > 0
+    .filter(row => row.chTotal > 0 && row.nome.length >= 3); // CHECKs de ch_total e nome
 
   console.log(`   Válidos (ch_total > 0): ${componentesData.length}`);
 
@@ -180,13 +186,13 @@ async function seedEstruturaComponente(componentIds: Set<bigint>, estruturaIds: 
     const idEstrutura = BigInt(row.id_curriculo);
     const idComponente = BigInt(row.id_componente_curricular);
     const semestreOferta = parseInt(row.semestre_oferta, 10);
-    const tipoVinculo = row.tipo_vinculo_componente?.trim().toUpperCase();
+    const tipoVinculo = semAcento(row.tipo_vinculo_componente?.trim().toUpperCase() ?? '');
 
     return nivel === 'GRADUAÇÃO'
       && estruturaIds.has(idEstrutura)
       && componentIds.has(idComponente)
       && !isNaN(semestreOferta)
-      && semestreOferta >= 0 && semestreOferta <= 10
+      && semestreOferta >= 0
       && (tipoVinculo === 'OBRIGATORIO' || tipoVinculo === 'OPTATIVO');
   });
 
@@ -196,7 +202,7 @@ async function seedEstruturaComponente(componentIds: Set<bigint>, estruturaIds: 
     idEstrutura: BigInt(row.id_curriculo),
     idComponente: BigInt(row.id_componente_curricular),
     semestreOferta: parseInt(row.semestre_oferta, 10),
-    tipoVinculo: row.tipo_vinculo_componente.trim().toUpperCase(),
+    tipoVinculo: semAcento(row.tipo_vinculo_componente.trim().toUpperCase()),
   }));
 
   console.log('💾 Inserindo estrutura_componente (batches)...');
